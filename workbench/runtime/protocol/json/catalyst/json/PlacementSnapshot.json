@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PlacementSnapshot",
+  "type": "object",
+  "required": [
+    "revision",
+    "target",
+    "threadId",
+    "updatedAt"
+  ],
+  "properties": {
+    "revision": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "target": {
+      "$ref": "#/definitions/PlacementTargetSnapshot"
+    },
+    "threadId": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "integer",
+      "format": "int64"
+    }
+  },
+  "definitions": {
+    "PlacementTargetSnapshot": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "temporary"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "projectId",
+            "type"
+          ],
+          "properties": {
+            "projectId": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "projectRoot"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "projectId",
+            "taskId",
+            "type"
+          ],
+          "properties": {
+            "projectId": {
+              "type": "string"
+            },
+            "taskId": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "task"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

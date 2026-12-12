@@ -1,0 +1,32 @@
+/* Boundary: product component-owned presentation. */
+
+.product-feature-boundary {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.product-feature-boundary[hidden] {
+  display: none;
+}
+
+.product-back-button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  background: transparent;
+  border-radius: 7px;
+  place-items: center;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.product-back-button:hover {
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+}

@@ -1,0 +1,30 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+
+# Rust build outputs
+target/
+**/target/
+
+# Node / Electron / Frontend build outputs
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+out/
+**/out/
+.vite/
+apps/desktop/vendor/
+apps/desktop/build/cata-office/
+
+# Python caches
+__pycache__/
+*.pyc
+.ruff_cache/
+
+# Local environment & logs
+.env
+.env.local
+*.log

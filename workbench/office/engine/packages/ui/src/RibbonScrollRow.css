@@ -1,0 +1,74 @@
+.ribbon-scroll-row.ribbon-scroll-row {
+  min-width: 0;
+  gap: 0;
+  overflow: visible;
+}
+
+.ribbon-scroll-row > .ribbon-scroll-viewport {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  align-items: inherit;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  /* Arrows provide the visible affordance; avoid a second heavy scroll track. */
+  scrollbar-width: none;
+}
+
+.ribbon-scroll-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.ribbon-scroll-content {
+  display: flex;
+  flex: 1 0 max-content;
+  min-width: max-content;
+  align-items: inherit;
+}
+
+.ribbon-scroll-row > .ribbon-scroll-button {
+  display: flex;
+  flex: 0 0 28px;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+  -webkit-app-region: no-drag;
+}
+
+.ribbon-scroll-button > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ribbon-scroll-row > .ribbon-scroll-button:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.06);
+  color: #242424;
+}
+.ribbon-scroll-row > .ribbon-scroll-button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+.ribbon-scroll-row > .ribbon-scroll-button:disabled {
+  /* Keep the gutter stable without showing an unusable arrow. */
+  visibility: hidden;
+  cursor: default;
+}
+.ribbon-scroll-row > .ribbon-scroll-button[hidden] {
+  display: none;
+}

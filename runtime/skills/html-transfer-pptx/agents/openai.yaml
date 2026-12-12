@@ -1,0 +1,7 @@
+interface:
+  display_name: "DOM to PPTX"
+  short_description: "Convert existing HTML slides into editable PowerPoint files"
+  default_prompt: "Use $html-transfer-pptx to mechanically convert this HTML presentation into an editable PPTX and verify fidelity."
+
+policy:
+  allow_implicit_invocation: true

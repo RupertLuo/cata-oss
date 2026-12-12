@@ -1,0 +1,21 @@
+# Boundary: Catalyst private-Skill packaging metadata for due-diligence-report; the synchronized Skill body remains authoritative.
+schema_version = 2
+skill_id = "due-diligence-report"
+version = "1.0.7"
+required_capability = "skill.due-diligence-report"
+dependencies = []
+
+[runtime]
+files = [
+  "agents/openai.yaml",
+  "assets/documents-profile.json",
+  "assets/docx-profile.yaml",
+  "examples/format-fixture.md",
+  "references/quality_gates.md",
+  "references/information-request-data.schema.json",
+  "references/production_workflow.md",
+  "references/report_structure_and_content.md",
+  "references/source_material_workflow.md",
+  "references/word_delivery_format.md",
+  "scripts/validate_information_request_data.py",
+]

@@ -1,0 +1,9 @@
+[data-catalyst-popover-positioner] {
+  z-index: var(--catalyst-z-popover);
+  outline: 0;
+}
+
+[data-catalyst-popover-popup] {
+  outline: 0;
+  transform-origin: var(--transform-origin);
+}

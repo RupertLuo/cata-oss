@@ -1,0 +1,77 @@
+{
+  "_boundary": "Standalone Skill policy overlay. Defaults apply only when the user, brand, or reference template has not supplied a value; this file never mutates the frozen presentation engine.",
+  "schema_version": 1,
+  "profile": "catalyst-finance-dense",
+  "precedence": [
+    "explicit_user_preference",
+    "approved_brand_or_reference_template",
+    "task_specific_design_decision",
+    "catalyst_finance_default"
+  ],
+  "typography": {
+    "east_asian": "KaiTi",
+    "latin_and_digits": "Arial",
+    "page_title_px": 36,
+    "page_title_min_px": 28,
+    "body_px": 16,
+    "body_min_px": 13,
+    "annotation_px": 13,
+    "annotation_min_px": 12,
+    "footnote_px": 10,
+    "footnote_min_px": 9,
+    "mixed_script_rule": "Use explicit East Asian and Latin font attributes or separate runs; never rely on one Latin family for Chinese text."
+  },
+  "content": {
+    "default_density": "finance-dense",
+    "default_conclusion_label_zh": "核心结论",
+    "legacy_english_conclusion_label_forbidden_in_zh": true,
+    "one_page_one_logic_line": true,
+    "evidence_trace_required": true,
+    "numeric_period_unit_source_required": true,
+    "text_box_assembly_forbidden": true
+  },
+  "image_rendering": {
+    "default_candidate_ids": [
+      "minimalist-swiss",
+      "editorial",
+      "corporate-photo",
+      "digital-dashboard",
+      "blueprint",
+      "vector-illustration",
+      "3d-isometric",
+      "warm-scene"
+    ],
+    "explicit_user_request_may_use_full_runtime_catalog": true,
+    "distribution_preview_width_px": 640,
+    "distribution_preview_height_px": 360,
+    "distribution_preview_ids": [
+      "minimalist-swiss",
+      "editorial",
+      "corporate-photo",
+      "digital-dashboard",
+      "blueprint",
+      "vector-illustration",
+      "3d-isometric",
+      "warm-scene"
+    ]
+  },
+  "visual": {
+    "editable_native_pptx_required": true,
+    "page_family_diversity_required": true,
+    "web_card_grid_as_default_forbidden": true,
+    "final_render_is_authoritative": true,
+    "module_title_and_body_left_edge_alignment_required": true,
+    "parallel_modules_shared_baseline_required": true,
+    "functional_whitespace_only": true,
+    "fill_available_content_area_before_font_reduction": true,
+    "layout_alignment_tolerance_px": 8,
+    "layout_contract_version": 2,
+    "container_integrity_required": true,
+    "container_text_clearance_px": 3,
+    "effective_content_occupancy_min": 0.75,
+    "content_box_width_min_ratio": 0.88,
+    "content_box_side_margin_max_ratio": 0.08,
+    "content_box_bottom_min_ratio": 0.9,
+    "bottom_dead_zone_max_ratio": 0.03
+  }
+}

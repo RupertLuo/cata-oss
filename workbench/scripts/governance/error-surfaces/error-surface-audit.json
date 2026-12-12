@@ -1,0 +1,3311 @@
+{
+  "version": 2,
+  "baselineRevision": "fcc2c4983d16cdd4e7cbc2674d56e8bb600adb4d",
+  "candidateCount": 354,
+  "candidateSha256": "35d2230c0fa0e16c2e69c1ae96f73a26d2d9977fca84e07ea8ddc162689e4909",
+  "classificationSha256": "cbf0f8e0c5a662ac60c58352622b93c33a510c437464a638234d1bd560cdaf13",
+  "entries": [
+    {
+      "path": "apps/desktop/electron/browser-tool-server.mjs",
+      "line": 93,
+      "construct": "muted-catch-side-effect",
+      "operation": "resolve",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "9dcb16f759af1c018126064faf849363be9118dc9e3ae3173fc78410c9f4607c",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/electron/local-backend-process.mjs",
+      "line": 248,
+      "construct": "empty-catch-clause",
+      "operation": "BrowserWindow.getAllWindows",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "b11517c3b7dfcfb9b888d49a53d4cde3887492c7a620d489a7f7aaadea8295bf",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/local-backend-process.mjs",
+      "line": 265,
+      "construct": "empty-catch-clause",
+      "operation": "onStage",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "b11517c3b7dfcfb9b888d49a53d4cde3887492c7a620d489a7f7aaadea8295bf",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/local-backend-process.mjs",
+      "line": 291,
+      "construct": "muted-catch-side-effect",
+      "operation": "statSync",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "b11517c3b7dfcfb9b888d49a53d4cde3887492c7a620d489a7f7aaadea8295bf",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Core log size probing is diagnostic-only; its sanitized warning cannot prevent Core startup."
+    },
+    {
+      "path": "apps/desktop/electron/local-backend-process.mjs",
+      "line": 304,
+      "construct": "empty-catch-clause",
+      "operation": "renameSync",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "b11517c3b7dfcfb9b888d49a53d4cde3887492c7a620d489a7f7aaadea8295bf",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/local-backend-process.mjs",
+      "line": 411,
+      "construct": "empty-promise-catch",
+      "operation": "response.json",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "b11517c3b7dfcfb9b888d49a53d4cde3887492c7a620d489a7f7aaadea8295bf",
+      "disposition": "user-visible"
+    },
+    {
+      "path": "apps/desktop/electron/data-root.mjs",
+      "line": 39,
+      "construct": "empty-catch-clause",
+      "operation": "JSON.parse",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "6f581fac11605b9dda25b2776005cbc369ba11fe8a47a26ddb8948f2e62fbb0c",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/data-root.mjs",
+      "line": 73,
+      "construct": "empty-catch-clause",
+      "operation": "mkdirSync",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "6f581fac11605b9dda25b2776005cbc369ba11fe8a47a26ddb8948f2e62fbb0c",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/data-root.mjs",
+      "line": 99,
+      "construct": "empty-catch-clause",
+      "operation": "unlinkSync",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "6f581fac11605b9dda25b2776005cbc369ba11fe8a47a26ddb8948f2e62fbb0c",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 719,
+      "construct": "muted-catch-side-effect",
+      "operation": "fileSystem.mkdir",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Diagnostic-directory creation is part of the sink itself; failure returns a false persistence status and can only emit static sink-failure metadata."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 777,
+      "construct": "muted-catch-side-effect",
+      "operation": "fileSystem.unlink",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Oversized diagnostic-generation cleanup is internal sink maintenance; failure returns a false persistence status and emits static sink-failure metadata."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 807,
+      "construct": "muted-catch-side-effect",
+      "operation": "inspectGeneration",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Diagnostic-generation rotation is internal sink maintenance; failure preserves the existing generation, returns false, and emits static sink-failure metadata."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 839,
+      "construct": "muted-catch-side-effect",
+      "operation": "lockfile.lock",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Diagnostic lock acquisition and guarded append are internal sink operations; failure returns a false persistence status and emits static sink-failure metadata."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 843,
+      "construct": "empty-catch-clause",
+      "operation": "release",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 878,
+      "construct": "empty-catch-clause",
+      "operation": "handle.close",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 946,
+      "construct": "empty-catch-clause",
+      "operation": "handle.truncate",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 953,
+      "construct": "empty-catch-clause",
+      "operation": "handle.close",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 1021,
+      "construct": "muted-promise-rejection",
+      "operation": "initialize",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Diagnostic-log initialization failure cannot be user-visible through the sink that failed; only static sink metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 1035,
+      "construct": "empty-catch-clause",
+      "operation": "appendBatch",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 1094,
+      "construct": "empty-catch-clause",
+      "operation": "JSON.stringify",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 1115,
+      "construct": "empty-catch-clause",
+      "operation": "isRecord",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 1139,
+      "construct": "empty-catch-clause",
+      "operation": "write",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 1145,
+      "construct": "empty-catch-clause",
+      "operation": "persistFatal",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/electron/error-log.mjs",
+      "line": 1214,
+      "construct": "empty-catch-clause",
+      "operation": "write",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "c05c06b64bf37cdd9f7f554343d07df1f1de44929e728ee8782515636273be0a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/electron/fatal-error-log-helper.mjs",
+      "line": 22,
+      "construct": "muted-catch-side-effect",
+      "operation": "path.isAbsolute",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "1d4b66c35fbf7b9996edb4a766a0b8b9bee8e492fc1db876c57a3d8fe5131782",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Detached fatal-record persistence has no status consumer: the helper runs with ignored stdio and an unref'ed parent, so failure can only emit static sink metadata."
+    },
+    {
+      "path": "apps/desktop/electron/main.mjs",
+      "line": 1391,
+      "construct": "muted-promise-rejection",
+      "operation": "bootstrapDesktop",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "084534aa59aaf5ff3287cd122e5da4333f2cb7aaeeca61802c89731ecd11019e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/electron/migration-ipc.mjs",
+      "line": 121,
+      "construct": "empty-catch-clause",
+      "operation": "event.sender.send",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "d61c5cc43519b0302b41c6c37b8343e9efdc8776064c83eedc15a05dc98dbf77",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/migration-ipc.mjs",
+      "line": 134,
+      "construct": "empty-catch-clause",
+      "operation": "startCore",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "d61c5cc43519b0302b41c6c37b8343e9efdc8776064c83eedc15a05dc98dbf77",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/migration/chat-history.mjs",
+      "line": 136,
+      "construct": "empty-catch-clause",
+      "operation": "db.exec",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "014808a1e4e50f329e2477ae503f9ea1b826873e44f7589dfa869469260f90ed",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/migration/chat-history.mjs",
+      "line": 244,
+      "construct": "empty-catch-clause",
+      "operation": "target.exec",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "014808a1e4e50f329e2477ae503f9ea1b826873e44f7589dfa869469260f90ed",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/migration/index.mjs",
+      "line": 40,
+      "construct": "muted-catch-side-effect",
+      "operation": "stat",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "1cc2ec623a799f435cb4b6232a9b1102d164eaba3509d604cd0eb21fc59299f2",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "An absent legacy session identity is an expected migration probe result represented by a null source fingerprint."
+    },
+    {
+      "path": "apps/desktop/electron/migration/index.mjs",
+      "line": 48,
+      "construct": "muted-catch-side-effect",
+      "operation": "JSON.parse",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "1cc2ec623a799f435cb4b6232a9b1102d164eaba3509d604cd0eb21fc59299f2",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "An absent or invalid migration manifest is an expected probe result that safely forces a verified migration rerun."
+    },
+    {
+      "path": "apps/desktop/electron/migration/index.mjs",
+      "line": 72,
+      "construct": "empty-promise-catch",
+      "operation": "rm",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "1cc2ec623a799f435cb4b6232a9b1102d164eaba3509d604cd0eb21fc59299f2",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/migration/index.mjs",
+      "line": 103,
+      "construct": "empty-catch-clause",
+      "operation": "onProgress",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "1cc2ec623a799f435cb4b6232a9b1102d164eaba3509d604cd0eb21fc59299f2",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/migration/reclaim.mjs",
+      "line": 30,
+      "construct": "muted-catch-side-effect",
+      "operation": "stat",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "aa49f35f00d606c3949ce6ad94443fd77c3b0314e733a5b35f142e4f7970116f",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Legacy size probing is informational cleanup telemetry; a sanitized warning is retained while the guarded reclaim outcome remains authoritative."
+    },
+    {
+      "path": "apps/desktop/electron/migration/reclaim.mjs",
+      "line": 37,
+      "construct": "muted-catch-side-effect",
+      "operation": "readdir",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "aa49f35f00d606c3949ce6ad94443fd77c3b0314e733a5b35f142e4f7970116f",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Legacy directory enumeration is informational cleanup telemetry; a sanitized warning is retained while the guarded reclaim outcome remains authoritative."
+    },
+    {
+      "path": "apps/desktop/electron/migration/reclaim.mjs",
+      "line": 84,
+      "construct": "muted-catch-side-effect",
+      "operation": "JSON.parse",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "aa49f35f00d606c3949ce6ad94443fd77c3b0314e733a5b35f142e4f7970116f",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "An unreadable or invalid migration manifest fails the deletion safety probe closed and cannot initiate destructive reclaim."
+    },
+    {
+      "path": "apps/desktop/electron/native-operation-failure.mjs",
+      "line": 52,
+      "construct": "empty-catch-clause",
+      "operation": "write",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "86636a35f93bdfa0b761173453b04ce2ad6b8d4af02b259746ef83da42cb9c64",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/electron/officecli-watch.mjs",
+      "line": 201,
+      "construct": "empty-promise-catch",
+      "operation": "pendingPromise",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "f94876ce9a9e1380defbf3cb809bcd4c0834cfd90b2673c8a7a979fa7ad45667",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 87,
+      "construct": "empty-catch-clause",
+      "operation": "this.ws.close",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 134,
+      "construct": "empty-catch-clause",
+      "operation": "page.view.webContents.setZoomFactor",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 246,
+      "construct": "muted-catch-side-effect",
+      "operation": "fetchImpl",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "BrowserHost connection polling records a sanitized warning and schedules the next bounded attempt without replacing browser workflow status."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 283,
+      "construct": "empty-catch-clause",
+      "operation": "socket.close",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 285,
+      "construct": "muted-catch-side-effect",
+      "operation": "this.resolveWebSocketClass",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "BrowserHost socket connection failure retains bounded retry state and records a sanitized warning without replacing browser workflow status."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 480,
+      "construct": "muted-catch-side-effect",
+      "operation": "mkdir",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Screenshot persistence failure falls back to the complete inline image and records a sanitized warning without losing the capture result."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 510,
+      "construct": "empty-promise-catch",
+      "operation": "webContents.capturePage",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 510,
+      "construct": "eager-promise-invocation",
+      "operation": "webContents.capturePage",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 539,
+      "construct": "empty-promise-catch",
+      "operation": "debug.sendCommand",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 561,
+      "construct": "empty-promise-catch",
+      "operation": "debug.sendCommand",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 564,
+      "construct": "empty-catch-clause",
+      "operation": "debug.detach",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 729,
+      "construct": "empty-promise-catch",
+      "operation": "dbg.sendCommand",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 886,
+      "construct": "empty-catch-clause",
+      "operation": "view.webContents.setZoomFactor",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 934,
+      "construct": "empty-catch-clause",
+      "operation": "page.view.webContents.getURL",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 1127,
+      "construct": "empty-catch-clause",
+      "operation": "page.view.webContents.debugger.removeListener",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/browser-host.mjs",
+      "line": 1130,
+      "construct": "empty-catch-clause",
+      "operation": "page.view.webContents.close",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "2a65ff5e007ce8f7176e676c0a6383c0c31bc8d6068f8aae28c63d316ceaedeb",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/opencli/visible-browser-surface.mjs",
+      "line": 86,
+      "construct": "empty-catch-clause",
+      "operation": "includes",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "d358463209de50eedf372dc37cab74ccb82c91a721fb5d8c3bc1a7850c8a424e",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/renderer-crash-recovery.mjs",
+      "line": 96,
+      "construct": "muted-catch-side-effect",
+      "operation": "prompt",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "90e9c1da8c339f957919e1e34916614e5133df01450cda59bcf47ffb7f42ac1c",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Native crash-prompt failure is durably recorded as prompt-failed and emits a sanitized diagnostic without replacing the persisted crash outcome."
+    },
+    {
+      "path": "apps/desktop/electron/startup-failure-reporter.mjs",
+      "line": 32,
+      "construct": "empty-catch-clause",
+      "operation": "report",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "01469fb741af802dfaa9d308f1a02bd201bab7ba9e242e0714a6444e76f2edf6",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/startup-failure-reporter.mjs",
+      "line": 37,
+      "construct": "empty-catch-clause",
+      "operation": "openDoctor",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "01469fb741af802dfaa9d308f1a02bd201bab7ba9e242e0714a6444e76f2edf6",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/startup-stage-client.mjs",
+      "line": 65,
+      "construct": "eager-promise-invocation",
+      "operation": "connect",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "69a61bc8953550c46ec246aad3b8df135b7b08fa75ab7b7405bf15a12c16ea7f",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Startup-stage delivery falls back to its bounded spool and cannot replace the authoritative startup outcome."
+    },
+    {
+      "path": "apps/desktop/electron/startup-stage-client.mjs",
+      "line": 69,
+      "construct": "muted-catch-side-effect",
+      "operation": "Promise.resolve",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "69a61bc8953550c46ec246aad3b8df135b7b08fa75ab7b7405bf15a12c16ea7f",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Startup pipe failure records a sanitized warning and falls back to the authoritative bounded spool without replacing product startup status."
+    },
+    {
+      "path": "apps/desktop/electron/startup-stage-client.mjs",
+      "line": 83,
+      "construct": "empty-catch-clause",
+      "operation": "connection.end",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "69a61bc8953550c46ec246aad3b8df135b7b08fa75ab7b7405bf15a12c16ea7f",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/startup-stage-client.mjs",
+      "line": 99,
+      "construct": "empty-catch-clause",
+      "operation": "client.publish",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "69a61bc8953550c46ec246aad3b8df135b7b08fa75ab7b7405bf15a12c16ea7f",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/electron/vendor-layout.mjs",
+      "line": 50,
+      "construct": "empty-promise-catch",
+      "operation": "contained",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "5b65d93ca95fb57a63c0c253b7617a517021dd4efb2751e05734ad18f3969059",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Electron cleanup, fallback, or transport work cannot replace the authoritative workflow outcome; a sanitized warning is retained by the durable sink."
+    },
+    {
+      "path": "apps/desktop/src/app/session/use-workbench-session.ts",
+      "line": 52,
+      "construct": "muted-catch-side-effect",
+      "operation": "startCore",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "53c41a170b01ce337309ca67db495593ad0c671012a72142fd997c9e0da757b5",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/app/session/use-workbench-session.ts",
+      "line": 91,
+      "construct": "muted-catch-side-effect",
+      "operation": "replaceCore",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "53c41a170b01ce337309ca67db495593ad0c671012a72142fd997c9e0da757b5",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/app/session/use-workbench-session.ts",
+      "line": 99,
+      "construct": "muted-promise-rejection",
+      "operation": "boundary",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "53c41a170b01ce337309ca67db495593ad0c671012a72142fd997c9e0da757b5",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/local-backend/client/local-api-transport.ts",
+      "line": 82,
+      "construct": "muted-catch-side-effect",
+      "operation": "parseJson",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "a8731cd144a819199ace9ac0c91464b2eeba3e05ed7a73f63ca4665ba8ed0634",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/local-backend/client/local-api-transport.ts",
+      "line": 91,
+      "construct": "muted-catch-side-effect",
+      "operation": "decode",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "a8731cd144a819199ace9ac0c91464b2eeba3e05ed7a73f63ca4665ba8ed0634",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/local-backend/client/local-api-transport.ts",
+      "line": 136,
+      "construct": "muted-catch-side-effect",
+      "operation": "parseJson",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "a8731cd144a819199ace9ac0c91464b2eeba3e05ed7a73f63ca4665ba8ed0634",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/local-backend/client/local-api-transport.ts",
+      "line": 148,
+      "construct": "muted-catch-side-effect",
+      "operation": "response.blob",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "a8731cd144a819199ace9ac0c91464b2eeba3e05ed7a73f63ca4665ba8ed0634",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/local-backend/client/local-api-transport.ts",
+      "line": 163,
+      "construct": "empty-catch-clause",
+      "operation": "options.onFailure",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "a8731cd144a819199ace9ac0c91464b2eeba3e05ed7a73f63ca4665ba8ed0634",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/src/local-backend/local-api-client.ts",
+      "line": 151,
+      "construct": "muted-catch-side-effect",
+      "operation": "parseJson",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "5a324d30ec1be98a0bd30e5fa3099d7c721b7b30cec95d9d27a5fb29e1c36445",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/local-backend/local-api-client.ts",
+      "line": 158,
+      "construct": "muted-catch-side-effect",
+      "operation": "response.arrayBuffer",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "5a324d30ec1be98a0bd30e5fa3099d7c721b7b30cec95d9d27a5fb29e1c36445",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/local-backend/local-api-client.ts",
+      "line": 171,
+      "construct": "empty-catch-clause",
+      "operation": "options.onFailure",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "5a324d30ec1be98a0bd30e5fa3099d7c721b7b30cec95d9d27a5fb29e1c36445",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/src/features/account/AccountForms.tsx",
+      "line": 48,
+      "construct": "muted-catch-side-effect",
+      "operation": "onSubmit",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "1dc8622638a552f741c0c3fe5b43ce4ffac9faf797d686b928aefdf6c2af1e5a",
+      "disposition": "user-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/account/AccountForms.tsx",
+      "line": 85,
+      "construct": "muted-catch-side-effect",
+      "operation": "onSubmit",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "1dc8622638a552f741c0c3fe5b43ce4ffac9faf797d686b928aefdf6c2af1e5a",
+      "disposition": "user-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/account/AccountForms.tsx",
+      "line": 134,
+      "construct": "muted-catch-side-effect",
+      "operation": "onSubmit",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "1dc8622638a552f741c0c3fe5b43ce4ffac9faf797d686b928aefdf6c2af1e5a",
+      "disposition": "user-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/artifacts/ArtifactSurface.tsx",
+      "line": 38,
+      "construct": "muted-promise-rejection",
+      "operation": "onDownload",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "389346bd3d6e43ecbfc8066b3b92cd356c05cb0217deea3220f5f24ebe077524",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/automations/AutomationEditor.tsx",
+      "line": 79,
+      "construct": "empty-promise-catch",
+      "operation": "onSubmit",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "7bbea749edae7b71d96244bb0bc968fdb0f65d6d9704e9fbecca35d5f81396e0",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/automations/AutomationEditor.tsx",
+      "line": 79,
+      "construct": "eager-promise-invocation",
+      "operation": "onSubmit",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "7bbea749edae7b71d96244bb0bc968fdb0f65d6d9704e9fbecca35d5f81396e0",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/common/alert-sounds.ts",
+      "line": 29,
+      "construct": "best-effort-recorder",
+      "operation": "alert-sound.load",
+      "ruleId": "CW-ERROR-007",
+      "sourceSha256": "daf584548fdcde4139b367dc258239922d9f3bc6f7cbdaf837d224eed2f73801",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/common/alert-sounds.ts",
+      "line": 54,
+      "construct": "best-effort-recorder",
+      "operation": "alert-sound.rewind",
+      "ruleId": "CW-ERROR-007",
+      "sourceSha256": "daf584548fdcde4139b367dc258239922d9f3bc6f7cbdaf837d224eed2f73801",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/common/alert-sounds.ts",
+      "line": 61,
+      "construct": "best-effort-recorder",
+      "operation": "alert-sound.play",
+      "ruleId": "CW-ERROR-007",
+      "sourceSha256": "daf584548fdcde4139b367dc258239922d9f3bc6f7cbdaf837d224eed2f73801",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/composer/Composer.tsx",
+      "line": 358,
+      "construct": "best-effort-recorder",
+      "operation": "composer.skill.prewarm",
+      "ruleId": "CW-ERROR-007",
+      "sourceSha256": "c98c057aec2239b5729ce885739586b588491cfd7d8f72697783d8cc5cdbed74",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/composer/Composer.tsx",
+      "line": 391,
+      "construct": "best-effort-recorder",
+      "operation": "composer.skill.prewarm",
+      "ruleId": "CW-ERROR-007",
+      "sourceSha256": "c98c057aec2239b5729ce885739586b588491cfd7d8f72697783d8cc5cdbed74",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/composer/Composer.tsx",
+      "line": 451,
+      "construct": "muted-promise-rejection",
+      "operation": "onImportAttachments",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "c98c057aec2239b5729ce885739586b588491cfd7d8f72697783d8cc5cdbed74",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/composer/Composer.tsx",
+      "line": 474,
+      "construct": "muted-promise-rejection",
+      "operation": "Promise.all",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "c98c057aec2239b5729ce885739586b588491cfd7d8f72697783d8cc5cdbed74",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/composer/Composer.tsx",
+      "line": 538,
+      "construct": "muted-catch-side-effect",
+      "operation": "onResolveTransferStationItem",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "c98c057aec2239b5729ce885739586b588491cfd7d8f72697783d8cc5cdbed74",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/composer/Composer.tsx",
+      "line": 592,
+      "construct": "best-effort-recorder",
+      "operation": "composer.skill.prewarm",
+      "ruleId": "CW-ERROR-007",
+      "sourceSha256": "c98c057aec2239b5729ce885739586b588491cfd7d8f72697783d8cc5cdbed74",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/composer/Composer.tsx",
+      "line": 730,
+      "construct": "muted-promise-rejection",
+      "operation": "onPickAttachments",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "c98c057aec2239b5729ce885739586b588491cfd7d8f72697783d8cc5cdbed74",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/composer/Composer.tsx",
+      "line": 743,
+      "construct": "muted-promise-rejection",
+      "operation": "onPickDirectories",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "c98c057aec2239b5729ce885739586b588491cfd7d8f72697783d8cc5cdbed74",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/composer/ModelReasoningControls.tsx",
+      "line": 104,
+      "construct": "muted-catch-side-effect",
+      "operation": "onModelChange",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "66b872c8e8b667d02af52d46323ed10fcc4ada9f121b11e1ec1dbf2a7e0ff7c2",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/AttachmentPreviewDialog.tsx",
+      "line": 40,
+      "construct": "best-effort-recorder",
+      "operation": "attachment.preview.fullSource",
+      "ruleId": "CW-ERROR-007",
+      "sourceSha256": "07c3bafeae8e7e23cfce8ed55ecdaa22836607134f80d0339e427bf8ae1ff336",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/AttachmentPreviewDialog.tsx",
+      "line": 81,
+      "construct": "muted-promise-rejection",
+      "operation": "copyImage",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "07c3bafeae8e7e23cfce8ed55ecdaa22836607134f80d0339e427bf8ae1ff336",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/conversation-navigator-position.ts",
+      "line": 23,
+      "construct": "empty-catch-clause",
+      "operation": "window.localStorage.getItem",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "b657ec38fdf133821b7e30dd23d0cbf2d8e11bab3c4552d213d1dd581a884a6e",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Local preference restoration or persistence cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/conversation-navigator-position.ts",
+      "line": 34,
+      "construct": "empty-catch-clause",
+      "operation": "window.localStorage.setItem",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "b657ec38fdf133821b7e30dd23d0cbf2d8e11bab3c4552d213d1dd581a884a6e",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Local preference restoration or persistence cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/ConversationItem.tsx",
+      "line": 490,
+      "construct": "muted-promise-rejection",
+      "operation": "navigator.clipboard.writeText",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "f8136d13e64b26bb8335b6304253478e7e82d9748ec08729a09503308c28e146",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Selection-copy failure leaves the selected message and toolbar authoritative and records only a sanitized warning."
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/ConversationNavigator.tsx",
+      "line": 206,
+      "construct": "eager-promise-invocation",
+      "operation": "onDownloadArtifact",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "211d198ddd8ce806369d2f8fd9555cf7945e7c9fb5f8a3a68844b78d9d95d5dd",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/ConversationTimeline.tsx",
+      "line": 391,
+      "construct": "empty-promise-catch",
+      "operation": "onHistoricalRerun",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "b3c6b07287470ef4c343add00d7a9461424049667874bd6ed03d871905d9c8c6",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/ConversationTimeline.tsx",
+      "line": 462,
+      "construct": "muted-promise-rejection",
+      "operation": "onDownload",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "b3c6b07287470ef4c343add00d7a9461424049667874bd6ed03d871905d9c8c6",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/GeneratedImagePreview.tsx",
+      "line": 69,
+      "construct": "muted-catch-side-effect",
+      "operation": "loadFull",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "d76454af38d6b23fbee813777f458a56f0fc3ffa0e91b96ae291553cd07d5880",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/GeneratedImagePreview.tsx",
+      "line": 82,
+      "construct": "muted-catch-side-effect",
+      "operation": "loadFull",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "d76454af38d6b23fbee813777f458a56f0fc3ffa0e91b96ae291553cd07d5880",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/GeneratedImagePreview.tsx",
+      "line": 103,
+      "construct": "muted-catch-side-effect",
+      "operation": "revealTurnAttachment",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "d76454af38d6b23fbee813777f458a56f0fc3ffa0e91b96ae291553cd07d5880",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/GeneratedImagePreview.tsx",
+      "line": 122,
+      "construct": "muted-catch-side-effect",
+      "operation": "copyImage",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "d76454af38d6b23fbee813777f458a56f0fc3ffa0e91b96ae291553cd07d5880",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/ImageAnnotationDialog.tsx",
+      "line": 204,
+      "construct": "muted-catch-side-effect",
+      "operation": "document.createElement",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "24afbbd17d52bc4a335840b2d38863cfbbba8326864a31ccedcd0d47adca39e9",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/MainChatCodeBlock.tsx",
+      "line": 50,
+      "construct": "muted-promise-rejection",
+      "operation": "unknown.operation",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "2b0361010f55679f5e99f38008fbde1720205a03339e99fced660affe885c83f",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Syntax-highlighting failure falls back to the complete plain code block and records only a sanitized warning."
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/MainChatCodeBlock.tsx",
+      "line": 71,
+      "construct": "muted-catch-side-effect",
+      "operation": "navigator.clipboard.writeText",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "2b0361010f55679f5e99f38008fbde1720205a03339e99fced660affe885c83f",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/MainChatCodeBlock.tsx",
+      "line": 108,
+      "construct": "muted-promise-rejection",
+      "operation": "unknown.operation",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "2b0361010f55679f5e99f38008fbde1720205a03339e99fced660affe885c83f",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/useConversationImage.ts",
+      "line": 35,
+      "construct": "muted-promise-rejection",
+      "operation": "loadConversationThumbnail",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "bddcb52b83131f09594e928664657f0a73735f952a57d3aab1195f6730f4b01d",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Thumbnail failure falls back to the existing image placeholder and is recorded once by the shared thumbnail loader."
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/useConversationWorkspace.ts",
+      "line": 110,
+      "construct": "muted-promise-rejection",
+      "operation": "list",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "8da0b413455abd5ba4b22a88556c1d27fc264edc3b367f18fce7ea1d0aad8018",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/useConversationWorkspace.ts",
+      "line": 293,
+      "construct": "muted-catch-side-effect",
+      "operation": "actions.onGuideFollowUp",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "8da0b413455abd5ba4b22a88556c1d27fc264edc3b367f18fce7ea1d0aad8018",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/useConversationWorkspace.ts",
+      "line": 344,
+      "construct": "muted-promise-rejection",
+      "operation": "start",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "8da0b413455abd5ba4b22a88556c1d27fc264edc3b367f18fce7ea1d0aad8018",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/conversation/UserMessageAttachments.tsx",
+      "line": 52,
+      "construct": "muted-promise-rejection",
+      "operation": "action",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "878c4e551d7f41715bdf53c76d94ffba2f02ed9ce6b3173cdbbd5deb390b2139",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/files/ConversationFileWorkspace.tsx",
+      "line": 109,
+      "construct": "empty-catch-clause",
+      "operation": "workspace.actions.refreshFileInvalidations",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "0d78ac16fc0f1ff1a6b235543a15aef7c6e933a1ff845a2f0840631ba95f69bc",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/files/explorer-width.ts",
+      "line": 21,
+      "construct": "empty-catch-clause",
+      "operation": "window.localStorage.setItem",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "ff87ee6ea348ed337d75f17a07fee64c1a14ddfe1f6a8ac1cbc442e93e8f81df",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Local preference restoration or persistence cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/files/FileExplorer.tsx",
+      "line": 143,
+      "construct": "muted-promise-rejection",
+      "operation": "onLoadPage",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "20d45df5503a3f78b7dbf591ce11128580b72b22ed06286a7886d62d8aa89bbc",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/files/FileExplorer.tsx",
+      "line": 143,
+      "construct": "eager-promise-invocation",
+      "operation": "onLoadPage",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "20d45df5503a3f78b7dbf591ce11128580b72b22ed06286a7886d62d8aa89bbc",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/files/FileExplorer.tsx",
+      "line": 234,
+      "construct": "muted-promise-rejection",
+      "operation": "action",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "20d45df5503a3f78b7dbf591ce11128580b72b22ed06286a7886d62d8aa89bbc",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/files/FileExplorer.tsx",
+      "line": 234,
+      "construct": "eager-promise-invocation",
+      "operation": "action",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "20d45df5503a3f78b7dbf591ce11128580b72b22ed06286a7886d62d8aa89bbc",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/files/FileSearchDialog.tsx",
+      "line": 79,
+      "construct": "muted-promise-rejection",
+      "operation": "onSearch",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "3af14a942c87c353fac77fe48f0922be41521d85c170c57859245ef3cbaf5c71",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/integrations/IntegrationsPage.tsx",
+      "line": 104,
+      "construct": "empty-promise-catch",
+      "operation": "Promise.resolve",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "332e165e011e65498183936a0b63c691c959f5ea63c80f1f88ed06b0100ff646",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/integrations/IntegrationsPage.tsx",
+      "line": 115,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.onUpdateThreadSkillDefaults",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "332e165e011e65498183936a0b63c691c959f5ea63c80f1f88ed06b0100ff646",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/integrations/IntegrationsPage.tsx",
+      "line": 119,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.onUpdateThreadSkillDefaults",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "332e165e011e65498183936a0b63c691c959f5ea63c80f1f88ed06b0100ff646",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/integrations/IntegrationsPage.tsx",
+      "line": 129,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.onUpdateThreadPluginGrants",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "332e165e011e65498183936a0b63c691c959f5ea63c80f1f88ed06b0100ff646",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/integrations/IntegrationsPage.tsx",
+      "line": 133,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.onUpdateThreadPluginGrants",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "332e165e011e65498183936a0b63c691c959f5ea63c80f1f88ed06b0100ff646",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/integrations/IntegrationsPage.tsx",
+      "line": 231,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.onReloadMcpServers",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "332e165e011e65498183936a0b63c691c959f5ea63c80f1f88ed06b0100ff646",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/integrations/IntegrationsPage.tsx",
+      "line": 245,
+      "construct": "eager-promise-invocation",
+      "operation": "confirmation.action",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "332e165e011e65498183936a0b63c691c959f5ea63c80f1f88ed06b0100ff646",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/integrations/IntegrationsPage.tsx",
+      "line": 256,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.onUpsertMcpServer",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "332e165e011e65498183936a0b63c691c959f5ea63c80f1f88ed06b0100ff646",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/integrations/useMcpOauthController.ts",
+      "line": 110,
+      "construct": "empty-catch-clause",
+      "operation": "onStartMcpOauth",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "27e6530987927372d433609faea3488d301a48a712e4b0225848123db8fc0342",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/live/LiveMeetingPage.tsx",
+      "line": 110,
+      "construct": "muted-catch-side-effect",
+      "operation": "requestMicrophoneAccess",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "c7d330a7459c3803a7b1220163b60df121dc839d630bb94c559832cb8f5f40d3",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/live/LiveMeetingPage.tsx",
+      "line": 136,
+      "construct": "muted-catch-side-effect",
+      "operation": "onStart",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "c7d330a7459c3803a7b1220163b60df121dc839d630bb94c559832cb8f5f40d3",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/live/LiveMeetingPage.tsx",
+      "line": 164,
+      "construct": "muted-catch-side-effect",
+      "operation": "onCancelStart",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "c7d330a7459c3803a7b1220163b60df121dc839d630bb94c559832cb8f5f40d3",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/live/LiveMeetingPage.tsx",
+      "line": 187,
+      "construct": "muted-catch-side-effect",
+      "operation": "onStop",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "c7d330a7459c3803a7b1220163b60df121dc839d630bb94c559832cb8f5f40d3",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/live/LiveMeetingPage.tsx",
+      "line": 209,
+      "construct": "muted-catch-side-effect",
+      "operation": "action",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "c7d330a7459c3803a7b1220163b60df121dc839d630bb94c559832cb8f5f40d3",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/MeetingFeature.tsx",
+      "line": 62,
+      "construct": "empty-promise-catch",
+      "operation": "binding.actions.visit",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "f5f1ec4db72fd9d96e7be4c97061223c5f289c3e86a08df6d0d66e70910dfabb",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingGenerationForm.tsx",
+      "line": 77,
+      "construct": "muted-catch-side-effect",
+      "operation": "onGenerate",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "e40cbb558a9827cad6d30b2ceae6b9f83fccb66631356aa8dfc5d6d8b2a3c617",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingImportDialog.tsx",
+      "line": 50,
+      "construct": "muted-catch-side-effect",
+      "operation": "onPick",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "40c09cd30a93f43306f88e561bd71437d96b9f2220a3f71e00344a11ae7910c1",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingImportDialog.tsx",
+      "line": 78,
+      "construct": "muted-catch-side-effect",
+      "operation": "onImport",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "40c09cd30a93f43306f88e561bd71437d96b9f2220a3f71e00344a11ae7910c1",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingJobStatus.tsx",
+      "line": 71,
+      "construct": "empty-promise-catch",
+      "operation": "onStop",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "e09ad04a85a26a2e1ffc4f12ac00ae3b4bfc35901a86857a415c2af9ef84d152",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingJobStatus.tsx",
+      "line": 71,
+      "construct": "eager-promise-invocation",
+      "operation": "onStop",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "e09ad04a85a26a2e1ffc4f12ac00ae3b4bfc35901a86857a415c2af9ef84d152",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingJobStatus.tsx",
+      "line": 83,
+      "construct": "empty-promise-catch",
+      "operation": "onContinue",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "e09ad04a85a26a2e1ffc4f12ac00ae3b4bfc35901a86857a415c2af9ef84d152",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingJobStatus.tsx",
+      "line": 83,
+      "construct": "eager-promise-invocation",
+      "operation": "onContinue",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "e09ad04a85a26a2e1ffc4f12ac00ae3b4bfc35901a86857a415c2af9ef84d152",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingJobStatus.tsx",
+      "line": 124,
+      "construct": "empty-promise-catch",
+      "operation": "onReply",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "e09ad04a85a26a2e1ffc4f12ac00ae3b4bfc35901a86857a415c2af9ef84d152",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingJobStatus.tsx",
+      "line": 124,
+      "construct": "eager-promise-invocation",
+      "operation": "onReply",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "e09ad04a85a26a2e1ffc4f12ac00ae3b4bfc35901a86857a415c2af9ef84d152",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingJobStatus.tsx",
+      "line": 161,
+      "construct": "empty-promise-catch",
+      "operation": "Promise.resolve",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "e09ad04a85a26a2e1ffc4f12ac00ae3b4bfc35901a86857a415c2af9ef84d152",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingList.tsx",
+      "line": 150,
+      "construct": "muted-catch-side-effect",
+      "operation": "onRename",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "fcf8c0b6a9785cfbb87611964f7c6e6c7a01154cbc256cfe0a39558af97332f6",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingList.tsx",
+      "line": 243,
+      "construct": "empty-promise-catch",
+      "operation": "onMoveToTrash",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "fcf8c0b6a9785cfbb87611964f7c6e6c7a01154cbc256cfe0a39558af97332f6",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingList.tsx",
+      "line": 279,
+      "construct": "empty-catch-clause",
+      "operation": "onConfirm",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "fcf8c0b6a9785cfbb87611964f7c6e6c7a01154cbc256cfe0a39558af97332f6",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingMinutesPage.tsx",
+      "line": 110,
+      "construct": "empty-promise-catch",
+      "operation": "actions.select",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "6a36c930086ee936b9888358d48c495a8ef383ec47656474b96c9c0173485a8a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingMinutesPage.tsx",
+      "line": 186,
+      "construct": "muted-promise-rejection",
+      "operation": "exportMeetingFile",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "6a36c930086ee936b9888358d48c495a8ef383ec47656474b96c9c0173485a8a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingMinutesPage.tsx",
+      "line": 236,
+      "construct": "empty-promise-catch",
+      "operation": "actions.setTrash",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "6a36c930086ee936b9888358d48c495a8ef383ec47656474b96c9c0173485a8a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingMinutesPage.tsx",
+      "line": 306,
+      "construct": "empty-promise-catch",
+      "operation": "actions.setQuery",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "6a36c930086ee936b9888358d48c495a8ef383ec47656474b96c9c0173485a8a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingMinutesPage.tsx",
+      "line": 308,
+      "construct": "empty-promise-catch",
+      "operation": "actions.select",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "6a36c930086ee936b9888358d48c495a8ef383ec47656474b96c9c0173485a8a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingMinutesPage.tsx",
+      "line": 309,
+      "construct": "empty-promise-catch",
+      "operation": "actions.setTrash",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "6a36c930086ee936b9888358d48c495a8ef383ec47656474b96c9c0173485a8a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingTrash.tsx",
+      "line": 49,
+      "construct": "empty-promise-catch",
+      "operation": "onSelect",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "97b7f48142d0bce157e66cefd37b4e4ca4437c5bbf59a03f0aded344b469516e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingTrash.tsx",
+      "line": 49,
+      "construct": "eager-promise-invocation",
+      "operation": "onSelect",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "97b7f48142d0bce157e66cefd37b4e4ca4437c5bbf59a03f0aded344b469516e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingTrash.tsx",
+      "line": 80,
+      "construct": "empty-promise-catch",
+      "operation": "onSelect",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "97b7f48142d0bce157e66cefd37b4e4ca4437c5bbf59a03f0aded344b469516e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingTrash.tsx",
+      "line": 80,
+      "construct": "eager-promise-invocation",
+      "operation": "onSelect",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "97b7f48142d0bce157e66cefd37b4e4ca4437c5bbf59a03f0aded344b469516e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingTrash.tsx",
+      "line": 107,
+      "construct": "empty-promise-catch",
+      "operation": "onRestore",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "97b7f48142d0bce157e66cefd37b4e4ca4437c5bbf59a03f0aded344b469516e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingTrash.tsx",
+      "line": 107,
+      "construct": "eager-promise-invocation",
+      "operation": "onRestore",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "97b7f48142d0bce157e66cefd37b4e4ca4437c5bbf59a03f0aded344b469516e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingTrash.tsx",
+      "line": 192,
+      "construct": "empty-promise-catch",
+      "operation": "onConfirm",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "97b7f48142d0bce157e66cefd37b4e4ca4437c5bbf59a03f0aded344b469516e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingWorkflowNotice.tsx",
+      "line": 77,
+      "construct": "empty-promise-catch",
+      "operation": "onRetrySave",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "0f7bd2012bff81ace4dba6df78422cbbb517782ede8b908cae47d4aa26f2263b",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/MeetingWorkflowNotice.tsx",
+      "line": 77,
+      "construct": "eager-promise-invocation",
+      "operation": "onRetrySave",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "0f7bd2012bff81ace4dba6df78422cbbb517782ede8b908cae47d4aa26f2263b",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/SourceOrderDialog.tsx",
+      "line": 89,
+      "construct": "muted-catch-side-effect",
+      "operation": "slice",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "ea46c441a9961770e346c495a15cead8b7c615e10d658b37139ddced58c7873f",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/SourceOrderDialog.tsx",
+      "line": 112,
+      "construct": "muted-catch-side-effect",
+      "operation": "onRemoveSource",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "ea46c441a9961770e346c495a15cead8b7c615e10d658b37139ddced58c7873f",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/meeting/minutes/SourceOrderDialog.tsx",
+      "line": 163,
+      "construct": "muted-catch-side-effect",
+      "operation": "onConfirm",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "ea46c441a9961770e346c495a15cead8b7c615e10d658b37139ddced58c7873f",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/ppt-pro/binding.ts",
+      "line": 95,
+      "construct": "best-effort-recorder",
+      "operation": "pptPro.openThread",
+      "ruleId": "CW-ERROR-007",
+      "sourceSha256": "e0b3fd353e8fd8bd2b5e9eb9da4579dc68129e0969a507d69045984b91321b8d",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/ppt-pro/PptProFeature.tsx",
+      "line": 55,
+      "construct": "muted-promise-rejection",
+      "operation": "onListTemplates",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "e29925c326edde6a7e977be4fd2e2af04260ff58ba72d1036d10e4765ffa7a17",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/ppt-pro/PptProFeature.tsx",
+      "line": 118,
+      "construct": "muted-catch-side-effect",
+      "operation": "onPickTemplate",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "e29925c326edde6a7e977be4fd2e2af04260ff58ba72d1036d10e4765ffa7a17",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/ppt-pro/PptProFeature.tsx",
+      "line": 146,
+      "construct": "muted-catch-side-effect",
+      "operation": "onRemoveTemplate",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "e29925c326edde6a7e977be4fd2e2af04260ff58ba72d1036d10e4765ffa7a17",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/ppt-pro/PptProFeature.tsx",
+      "line": 188,
+      "construct": "muted-catch-side-effect",
+      "operation": "onPickReferences",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "e29925c326edde6a7e977be4fd2e2af04260ff58ba72d1036d10e4765ffa7a17",
+      "disposition": "user-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/preview/DocumentPreview.tsx",
+      "line": 184,
+      "construct": "muted-promise-rejection",
+      "operation": "onOpenWithDefault",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "8b373521ac6121c70eae0548941c6663ac3a12268bad86e68adf29f542726f4a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/preview/DocumentPreview.tsx",
+      "line": 184,
+      "construct": "eager-promise-invocation",
+      "operation": "onOpenWithDefault",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "8b373521ac6121c70eae0548941c6663ac3a12268bad86e68adf29f542726f4a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/preview/DocumentPreview.tsx",
+      "line": 282,
+      "construct": "muted-promise-rejection",
+      "operation": "starting",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "8b373521ac6121c70eae0548941c6663ac3a12268bad86e68adf29f542726f4a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/preview/DocumentPreview.tsx",
+      "line": 302,
+      "construct": "empty-promise-catch",
+      "operation": "starting",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "8b373521ac6121c70eae0548941c6663ac3a12268bad86e68adf29f542726f4a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/preview/DocumentPreview.tsx",
+      "line": 310,
+      "construct": "best-effort-recorder",
+      "operation": "preview.officecli.stop",
+      "ruleId": "CW-ERROR-007",
+      "sourceSha256": "8b373521ac6121c70eae0548941c6663ac3a12268bad86e68adf29f542726f4a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/preview/DocumentPreview.tsx",
+      "line": 318,
+      "construct": "muted-promise-rejection",
+      "operation": "unknown.operation",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "8b373521ac6121c70eae0548941c6663ac3a12268bad86e68adf29f542726f4a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Stale presentation cleanup cannot replace preview state and observes the start owner's settled outcome without a second record."
+    },
+    {
+      "path": "apps/desktop/src/features/preview/DocumentPreview.tsx",
+      "line": 382,
+      "construct": "muted-catch-side-effect",
+      "operation": "setState",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "8b373521ac6121c70eae0548941c6663ac3a12268bad86e68adf29f542726f4a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/preview/FileActionMenu.tsx",
+      "line": 49,
+      "construct": "eager-promise-invocation",
+      "operation": "action",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "45a8485fd0ea03bad814e17beb75340868655e600b4ad3c597c25982fb6644ad",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/preview/OfficecliWatchWebview.tsx",
+      "line": 57,
+      "construct": "best-effort-recorder",
+      "operation": "preview.webview.reload",
+      "ruleId": "CW-ERROR-007",
+      "sourceSha256": "4dada8379f2c22f40eaaa3c97b89e81718ec2295995846f3f413228f4d072168",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/preview/OfficecliWatchWebview.tsx",
+      "line": 73,
+      "construct": "best-effort-recorder",
+      "operation": "preview.webview.zoom",
+      "ruleId": "CW-ERROR-007",
+      "sourceSha256": "4dada8379f2c22f40eaaa3c97b89e81718ec2295995846f3f413228f4d072168",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/preview/OfficecliWatchWebview.tsx",
+      "line": 92,
+      "construct": "best-effort-recorder",
+      "operation": "preview.webview.attachZoom",
+      "ruleId": "CW-ERROR-007",
+      "sourceSha256": "4dada8379f2c22f40eaaa3c97b89e81718ec2295995846f3f413228f4d072168",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/preview/OfficecliWatchWebview.tsx",
+      "line": 98,
+      "construct": "best-effort-recorder",
+      "operation": "preview.webview.attachZoom",
+      "ruleId": "CW-ERROR-007",
+      "sourceSha256": "4dada8379f2c22f40eaaa3c97b89e81718ec2295995846f3f413228f4d072168",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/preview/OfficecliWatchWebview.tsx",
+      "line": 137,
+      "construct": "best-effort-recorder",
+      "operation": "preview.webview.zoom",
+      "ruleId": "CW-ERROR-007",
+      "sourceSha256": "4dada8379f2c22f40eaaa3c97b89e81718ec2295995846f3f413228f4d072168",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/BrokerReportList.tsx",
+      "line": 40,
+      "construct": "empty-promise-catch",
+      "operation": "Promise.resolve",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "fe8ee37008f9f52c36700446b58a637c8911ddc0b395fd1e439ef93b52776618",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/BrokerReportsHistoryMenu.tsx",
+      "line": 43,
+      "construct": "empty-promise-catch",
+      "operation": "onLoad",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "23e8ffea10a971b54ebb431dfe1b006e24e532e2d88acb01dce190e5975e7613",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/BrokerReportsHistoryMenu.tsx",
+      "line": 43,
+      "construct": "eager-promise-invocation",
+      "operation": "onLoad",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "23e8ffea10a971b54ebb431dfe1b006e24e532e2d88acb01dce190e5975e7613",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/BrokerReportsHistoryMenu.tsx",
+      "line": 75,
+      "construct": "empty-promise-catch",
+      "operation": "onLoad",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "23e8ffea10a971b54ebb431dfe1b006e24e532e2d88acb01dce190e5975e7613",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/BrokerReportsHistoryMenu.tsx",
+      "line": 75,
+      "construct": "eager-promise-invocation",
+      "operation": "onLoad",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "23e8ffea10a971b54ebb431dfe1b006e24e532e2d88acb01dce190e5975e7613",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/BrokerReportsHistoryMenu.tsx",
+      "line": 115,
+      "construct": "empty-promise-catch",
+      "operation": "onLoadMore",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "23e8ffea10a971b54ebb431dfe1b006e24e532e2d88acb01dce190e5975e7613",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/BrokerReportsHistoryMenu.tsx",
+      "line": 115,
+      "construct": "eager-promise-invocation",
+      "operation": "onLoadMore",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "23e8ffea10a971b54ebb431dfe1b006e24e532e2d88acb01dce190e5975e7613",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/BrokerReportsHistoryMenu.tsx",
+      "line": 125,
+      "construct": "empty-promise-catch",
+      "operation": "onLoadMore",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "23e8ffea10a971b54ebb431dfe1b006e24e532e2d88acb01dce190e5975e7613",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/BrokerReportsHistoryMenu.tsx",
+      "line": 125,
+      "construct": "eager-promise-invocation",
+      "operation": "onLoadMore",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "23e8ffea10a971b54ebb431dfe1b006e24e532e2d88acb01dce190e5975e7613",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/BrokerReportsPage.tsx",
+      "line": 74,
+      "construct": "empty-promise-catch",
+      "operation": "actions.refresh",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "bce82cc3ca2d0beb997c8d74f5d322fe25d553883f19df9a06fbd3bccf65031e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/BrokerReportsPage.tsx",
+      "line": 74,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.refresh",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "bce82cc3ca2d0beb997c8d74f5d322fe25d553883f19df9a06fbd3bccf65031e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/BrokerReportsPage.tsx",
+      "line": 75,
+      "construct": "empty-promise-catch",
+      "operation": "actions.search",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "bce82cc3ca2d0beb997c8d74f5d322fe25d553883f19df9a06fbd3bccf65031e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/BrokerReportsPage.tsx",
+      "line": 75,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.search",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "bce82cc3ca2d0beb997c8d74f5d322fe25d553883f19df9a06fbd3bccf65031e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/reader/BrokerReportReader.tsx",
+      "line": 83,
+      "construct": "empty-promise-catch",
+      "operation": "onMarkRead",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "43ea275d74ac820b4625373fb4c7e19a3bbc9ae6416f1810ae56cc15c6722a35",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/reader/BrokerReportReader.tsx",
+      "line": 83,
+      "construct": "eager-promise-invocation",
+      "operation": "onMarkRead",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "43ea275d74ac820b4625373fb4c7e19a3bbc9ae6416f1810ae56cc15c6722a35",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/reader/BrokerReportReader.tsx",
+      "line": 98,
+      "construct": "muted-promise-rejection",
+      "operation": "loadPdf",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "43ea275d74ac820b4625373fb4c7e19a3bbc9ae6416f1810ae56cc15c6722a35",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/reader/BrokerReportReader.tsx",
+      "line": 98,
+      "construct": "eager-promise-invocation",
+      "operation": "loadPdf",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "43ea275d74ac820b4625373fb4c7e19a3bbc9ae6416f1810ae56cc15c6722a35",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/reader/BrokerReportReader.tsx",
+      "line": 147,
+      "construct": "empty-promise-catch",
+      "operation": "onDownload",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "43ea275d74ac820b4625373fb4c7e19a3bbc9ae6416f1810ae56cc15c6722a35",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/broker-reports/reader/PdfPageCanvas.tsx",
+      "line": 29,
+      "construct": "muted-promise-rejection",
+      "operation": "document.getPage",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "dc44b4ccf74b69d1f8968e4809f2a2b2656e3db901f87e990e53c7840f6b2c02",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/ResearchRepositoryFeature.tsx",
+      "line": 34,
+      "construct": "empty-promise-catch",
+      "operation": "binding.brokerReports.actions.load",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "fb546d61d3ee54074484573710ddd53474c615fb6ee8bdaf827f98aa029cba1e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/research-repository/ResearchRepositoryFeature.tsx",
+      "line": 34,
+      "construct": "eager-promise-invocation",
+      "operation": "binding.brokerReports.actions.load",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "fb546d61d3ee54074484573710ddd53474c615fb6ee8bdaf827f98aa029cba1e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/detail/FollowedCompanyReader.tsx",
+      "line": 60,
+      "construct": "empty-promise-catch",
+      "operation": "loadModuleRows",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "8cd02cae785e260d9b0bf4565cd0ea3623d1778449797b66a7dd2792de6bd1ae",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/detail/FollowedCompanyReader.tsx",
+      "line": 60,
+      "construct": "eager-promise-invocation",
+      "operation": "loadModuleRows",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "8cd02cae785e260d9b0bf4565cd0ea3623d1778449797b66a7dd2792de6bd1ae",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/FollowedCompaniesLogin.tsx",
+      "line": 40,
+      "construct": "empty-promise-catch",
+      "operation": "setQccBrowserZoom",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "9424db17e966cd4d4c707633e0e0e33acda547ec862aad504831bcb437e6e92d",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/FollowedCompaniesLogin.tsx",
+      "line": 44,
+      "construct": "empty-promise-catch",
+      "operation": "finishLoginRef.current",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "9424db17e966cd4d4c707633e0e0e33acda547ec862aad504831bcb437e6e92d",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/FollowedCompaniesLogin.tsx",
+      "line": 44,
+      "construct": "eager-promise-invocation",
+      "operation": "finishLoginRef.current",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "9424db17e966cd4d4c707633e0e0e33acda547ec862aad504831bcb437e6e92d",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/FollowedCompaniesLogin.tsx",
+      "line": 88,
+      "construct": "muted-catch-side-effect",
+      "operation": "checkLogin",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "9424db17e966cd4d4c707633e0e0e33acda547ec862aad504831bcb437e6e92d",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/FollowedCompaniesPage.tsx",
+      "line": 46,
+      "construct": "eager-promise-invocation",
+      "operation": "finishLoginRef.current",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "278f2c54a4a125a9462af302523dcf7fc4db4a1e9803821a2975c66402985f37",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/FollowedCompaniesPage.tsx",
+      "line": 50,
+      "construct": "empty-promise-catch",
+      "operation": "request",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "278f2c54a4a125a9462af302523dcf7fc4db4a1e9803821a2975c66402985f37",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/FollowedCompaniesPage.tsx",
+      "line": 62,
+      "construct": "muted-promise-rejection",
+      "operation": "pendingPrepare",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "278f2c54a4a125a9462af302523dcf7fc4db4a1e9803821a2975c66402985f37",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/FollowedCompaniesPage.tsx",
+      "line": 72,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.prepareLogin",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "278f2c54a4a125a9462af302523dcf7fc4db4a1e9803821a2975c66402985f37",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/FollowedCompaniesPage.tsx",
+      "line": 79,
+      "construct": "empty-catch-clause",
+      "operation": "setLoginOpen",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "278f2c54a4a125a9462af302523dcf7fc4db4a1e9803821a2975c66402985f37",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/FollowedCompaniesPage.tsx",
+      "line": 96,
+      "construct": "muted-promise-rejection",
+      "operation": "actions.loadCompany",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "278f2c54a4a125a9462af302523dcf7fc4db4a1e9803821a2975c66402985f37",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/FollowedCompaniesPage.tsx",
+      "line": 96,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.loadCompany",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "278f2c54a4a125a9462af302523dcf7fc4db4a1e9803821a2975c66402985f37",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/FollowedCompaniesPage.tsx",
+      "line": 154,
+      "construct": "empty-promise-catch",
+      "operation": "actions.load",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "278f2c54a4a125a9462af302523dcf7fc4db4a1e9803821a2975c66402985f37",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/FollowedCompaniesPage.tsx",
+      "line": 154,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.load",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "278f2c54a4a125a9462af302523dcf7fc4db4a1e9803821a2975c66402985f37",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/list/FollowedCompaniesAddDrawer.tsx",
+      "line": 75,
+      "construct": "muted-catch-side-effect",
+      "operation": "search",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "f4624b6684e0da8a2d7d11ccf2971249e890792eda9bf0b8ea6991763ce9f350",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/list/FollowedCompaniesAddDrawer.tsx",
+      "line": 104,
+      "construct": "muted-catch-side-effect",
+      "operation": "confirm",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "f4624b6684e0da8a2d7d11ccf2971249e890792eda9bf0b8ea6991763ce9f350",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/list/FollowedCompaniesDashboard.tsx",
+      "line": 54,
+      "construct": "empty-promise-catch",
+      "operation": "actions.startUpdate",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "fa3b9af7c40c475031d20efd194a826b16eadbd2b637487762ecde98777b4d27",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/list/FollowedCompaniesDashboard.tsx",
+      "line": 54,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.startUpdate",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "fa3b9af7c40c475031d20efd194a826b16eadbd2b637487762ecde98777b4d27",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/list/FollowedCompaniesDashboard.tsx",
+      "line": 55,
+      "construct": "empty-promise-catch",
+      "operation": "actions.stopUpdate",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "fa3b9af7c40c475031d20efd194a826b16eadbd2b637487762ecde98777b4d27",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/list/FollowedCompaniesDashboard.tsx",
+      "line": 55,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.stopUpdate",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "fa3b9af7c40c475031d20efd194a826b16eadbd2b637487762ecde98777b4d27",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/list/FollowedCompanyEvents.tsx",
+      "line": 45,
+      "construct": "empty-promise-catch",
+      "operation": "Promise.resolve",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "6ec67ca6fb4c97d4614da020445392a9a77b2a32ed46f270dc4e62d00fae3a8e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/list/FollowedCompanyList.tsx",
+      "line": 39,
+      "construct": "empty-promise-catch",
+      "operation": "Promise.resolve",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "536356e928fdc66da7ab7e1944ea6690519cbdd802ce4a42b6a7059a65a1d6fe",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/list/FollowedCompanyList.tsx",
+      "line": 135,
+      "construct": "empty-promise-catch",
+      "operation": "onUnfollow",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "536356e928fdc66da7ab7e1944ea6690519cbdd802ce4a42b6a7059a65a1d6fe",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/list/FollowedCompanyList.tsx",
+      "line": 135,
+      "construct": "eager-promise-invocation",
+      "operation": "onUnfollow",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "536356e928fdc66da7ab7e1944ea6690519cbdd802ce4a42b6a7059a65a1d6fe",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/followed-companies/verification/VerificationView.tsx",
+      "line": 35,
+      "construct": "muted-catch-side-effect",
+      "operation": "resumeUpdate",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "0aed9d23d67071a7cd97b90202d59fdd06050dac091e550f4cfdf5b6578b180a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/home/HomeConversationHistory.tsx",
+      "line": 45,
+      "construct": "muted-catch-side-effect",
+      "operation": "action",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "889331c6f34f446a030d3f9ccf0ee9d883bf5d2a4b68295b74a920e6d0145406",
+      "disposition": "user-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/home/HomeConversationWorkspace.tsx",
+      "line": 127,
+      "construct": "empty-promise-catch",
+      "operation": "home.actions.load",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "83e6ca52e6dc651bb22bbe11655ac78a7a55557e5564b65d36f6fe1fa7f0f427",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/rss/RssArticleList.tsx",
+      "line": 61,
+      "construct": "empty-catch-clause",
+      "operation": "onLoadMore",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "01457b273af2d7cca1db44a18929475b69f47845e3026ed373be0acd4083f9bf",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/rss/RssChannelPage.tsx",
+      "line": 66,
+      "construct": "empty-catch-clause",
+      "operation": "actions.setCategory",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "d5827b8544a3f4c48951b4c79c5dc29feec13dc64097e9c6451eeed8c7472800",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/rss/RssChannelPage.tsx",
+      "line": 81,
+      "construct": "empty-catch-clause",
+      "operation": "actions.setSourceGroup",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "d5827b8544a3f4c48951b4c79c5dc29feec13dc64097e9c6451eeed8c7472800",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/rss/RssChannelPage.tsx",
+      "line": 117,
+      "construct": "empty-promise-catch",
+      "operation": "actions.load",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "d5827b8544a3f4c48951b4c79c5dc29feec13dc64097e9c6451eeed8c7472800",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/rss/RssChannelPage.tsx",
+      "line": 117,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.load",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "d5827b8544a3f4c48951b4c79c5dc29feec13dc64097e9c6451eeed8c7472800",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/rss/RssChannelPage.tsx",
+      "line": 129,
+      "construct": "empty-promise-catch",
+      "operation": "actions.load",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "d5827b8544a3f4c48951b4c79c5dc29feec13dc64097e9c6451eeed8c7472800",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/rss/RssChannelPage.tsx",
+      "line": 129,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.load",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "d5827b8544a3f4c48951b4c79c5dc29feec13dc64097e9c6451eeed8c7472800",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/SelectedChannelFeature.tsx",
+      "line": 55,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.load",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "511aa807343a56a203bab34b11bc5d6cf44b434b2d3712c878903bafc5155a3c",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/SelectedChannelFeature.tsx",
+      "line": 62,
+      "construct": "empty-promise-catch",
+      "operation": "loadTab",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "511aa807343a56a203bab34b11bc5d6cf44b434b2d3712c878903bafc5155a3c",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/SelectedChannelFeature.tsx",
+      "line": 112,
+      "construct": "empty-promise-catch",
+      "operation": "loadTab",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "511aa807343a56a203bab34b11bc5d6cf44b434b2d3712c878903bafc5155a3c",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/SelectedChannelFeature.tsx",
+      "line": 129,
+      "construct": "empty-promise-catch",
+      "operation": "loadTab",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "511aa807343a56a203bab34b11bc5d6cf44b434b2d3712c878903bafc5155a3c",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/SelectedChannelFeature.tsx",
+      "line": 145,
+      "construct": "empty-promise-catch",
+      "operation": "loadTab",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "511aa807343a56a203bab34b11bc5d6cf44b434b2d3712c878903bafc5155a3c",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/wechat/useWechatConfigurationController.ts",
+      "line": 108,
+      "construct": "muted-catch-side-effect",
+      "operation": "operation",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "b2127c82373281c7e12b4f1fe6091b0a2ab2c7b5d077a25f00164ebdaca93407",
+      "disposition": "user-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/wechat/useWechatConfigurationController.ts",
+      "line": 125,
+      "construct": "muted-catch-side-effect",
+      "operation": "operation",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "b2127c82373281c7e12b4f1fe6091b0a2ab2c7b5d077a25f00164ebdaca93407",
+      "disposition": "user-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/wechat/WechatAccountAvatar.tsx",
+      "line": 44,
+      "construct": "muted-promise-rejection",
+      "operation": "load",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "0a274658b174c64f690af730d033fa9c17bc37d03fd631c2f341f6909dc34875",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Avatar loading falls back to account initials and records only a sanitized warning."
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/wechat/WechatArticleRow.tsx",
+      "line": 38,
+      "construct": "empty-catch-clause",
+      "operation": "onDownload",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "54b345550050ded8f78f044b507b0cc366f25fb256f33c44b7cc358c55bec32b",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/wechat/WechatChannelPage.tsx",
+      "line": 99,
+      "construct": "empty-catch-clause",
+      "operation": "actions.setFilters",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "3ee938621eb10474b15a21f84b356f332b92bba91465f8ac336f61b5b57f02ca",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/wechat/WechatChannelPage.tsx",
+      "line": 104,
+      "construct": "empty-promise-catch",
+      "operation": "actions.loadMore",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "3ee938621eb10474b15a21f84b356f332b92bba91465f8ac336f61b5b57f02ca",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/wechat/WechatChannelPage.tsx",
+      "line": 104,
+      "construct": "eager-promise-invocation",
+      "operation": "actions.loadMore",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "3ee938621eb10474b15a21f84b356f332b92bba91465f8ac336f61b5b57f02ca",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/wechat/WechatEmbeddedReader.tsx",
+      "line": 48,
+      "construct": "muted-catch-side-effect",
+      "operation": "onDownload",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "e73e3ec40b041e81d7fb079b065695b75f138658bc90b09f2011de5524f81152",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/selected-channel/wechat/WechatOfflineReader.tsx",
+      "line": 29,
+      "construct": "muted-promise-rejection",
+      "operation": "onLoadContent",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "6fdddb14323082e213635f2fd1d1d0f1390f0d36e10dee5cd0ff80e53a996518",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/settings/action-confirmation-preference-storage.ts",
+      "line": 14,
+      "construct": "empty-catch-clause",
+      "operation": "window.localStorage.setItem",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "e6c68665a63d43a3437b3e6045131a18c67489d036d4fe78e2bbda4dd3e35844",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Local preference restoration or persistence cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/settings/CredentialDialog.tsx",
+      "line": 61,
+      "construct": "muted-catch-side-effect",
+      "operation": "onStore",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "dde72d0d658cb6bf27fcff120d77d57563fbf115312bc9cb6b6db29d2d8f27b2",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/settings/DataMigrationSettings.tsx",
+      "line": 44,
+      "construct": "muted-promise-rejection",
+      "operation": "refresh",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "b5c4efa4ffb695dc31fb727726603cba8b8bee0a689943168cdaf96acabed467",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/settings/DataMigrationSettings.tsx",
+      "line": 60,
+      "construct": "generic-fixed-catch-copy",
+      "operation": "action",
+      "ruleId": "CW-ERROR-004",
+      "sourceSha256": "b5c4efa4ffb695dc31fb727726603cba8b8bee0a689943168cdaf96acabed467",
+      "disposition": "user-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/settings/notification-preferences.ts",
+      "line": 62,
+      "construct": "empty-catch-clause",
+      "operation": "window.localStorage.setItem",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "0d69c8c20552c9be1260c25afc168ea1cf5692241b8cd9754f0565e82a041acc",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Local preference restoration or persistence cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/settings/ProviderCredentialsPage.tsx",
+      "line": 226,
+      "construct": "muted-catch-side-effect",
+      "operation": "action",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "904ca43cf274070946ab094eb2d74c2f86d74d335e82fc6ee0da5ba48c3ea9b7",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/settings/SettingsPage.tsx",
+      "line": 353,
+      "construct": "empty-catch-clause",
+      "operation": "action",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "a7b43b036e2c5e291e3826f74c48f14ff235bb711a82799a221f0203a0f431c2",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/shell/binding.ts",
+      "line": 64,
+      "construct": "empty-promise-catch",
+      "operation": "commands.readMeetingTranscription",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "fca488da1cc5cd073cb4517a1e9afa62248555046ef9be180795f86fb89f540d",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/shell/binding.ts",
+      "line": 84,
+      "construct": "empty-promise-catch",
+      "operation": "onAccountEpochChange",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "fca488da1cc5cd073cb4517a1e9afa62248555046ef9be180795f86fb89f540d",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/shell/controllers/useDesktopUpdateCoordinator.ts",
+      "line": 50,
+      "construct": "muted-catch-side-effect",
+      "operation": "prepareInstall",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "7ce4d70bb25b4384c12ccd2b3d92052c8685c967d74816b57d912ee75d733c68",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/shell/WorkbenchShell.tsx",
+      "line": 324,
+      "construct": "empty-promise-catch",
+      "operation": "settings.actions.refreshRuntimeDiagnostics",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "7d866732f1148f578478a03eee10dbea9f7072876963dd923350bde356219376",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/side-panel/panel-width.ts",
+      "line": 41,
+      "construct": "empty-catch-clause",
+      "operation": "window.localStorage.setItem",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "47ba585d4dc2e5addc18576ab48f978c161a4598f493ab6dcbacebb68e2bcb95",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Local side-panel width persistence is optional UI preference state; a durable sanitized warning records failure while the visible panel keeps its safe fallback width."
+    },
+    {
+      "path": "apps/desktop/src/features/side-panel/SideConversationPanel.tsx",
+      "line": 93,
+      "construct": "muted-promise-rejection",
+      "operation": "Promise.resolve",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "f7b6680ddbacdaeb207ea5fe881d2627367bdc6b754b6eb2548548c2c8acc6c1",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/side-panel/SideConversationPanel.tsx",
+      "line": 108,
+      "construct": "muted-promise-rejection",
+      "operation": "onSend",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "f7b6680ddbacdaeb207ea5fe881d2627367bdc6b754b6eb2548548c2c8acc6c1",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/transfer-station/binding.ts",
+      "line": 28,
+      "construct": "empty-promise-catch",
+      "operation": "commands.load",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "2d239eb0ecced236950742c5d1974bfb8d0485d203d340971b62d8b36bdf0443",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/transfer-station/useTransferStationController.ts",
+      "line": 64,
+      "construct": "muted-promise-rejection",
+      "operation": "binding.actions.add",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "deac0a03b8adf935ed4210469b877edee5688f7622d51346b683a61546596e52",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/transfer-station/useTransferStationPosition.ts",
+      "line": 85,
+      "construct": "empty-catch-clause",
+      "operation": "JSON.parse",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "faa77836327cab638d63eb950fbca7bbfde8efcc6ef168634c48dd73e84edfc5",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/transfer-station/useTransferStationPosition.ts",
+      "line": 94,
+      "construct": "empty-catch-clause",
+      "operation": "window.localStorage.setItem",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "faa77836327cab638d63eb950fbca7bbfde8efcc6ef168634c48dd73e84edfc5",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/workspace/groups/ConversationGroupRow.tsx",
+      "line": 127,
+      "construct": "generic-fixed-catch-copy",
+      "operation": "callbacks.onRenameGroup",
+      "ruleId": "CW-ERROR-004",
+      "sourceSha256": "0090cde72563cfd846f17fffd7ecdb7973756f54a619d2c831c16dc766f7ae47",
+      "disposition": "user-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/workspace/groups/ConversationGroupRow.tsx",
+      "line": 330,
+      "construct": "generic-fixed-catch-copy",
+      "operation": "deleteConversationGroup",
+      "ruleId": "CW-ERROR-004",
+      "sourceSha256": "0090cde72563cfd846f17fffd7ecdb7973756f54a619d2c831c16dc766f7ae47",
+      "disposition": "user-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/workspace/groups/ConversationGroupRow.tsx",
+      "line": 440,
+      "construct": "generic-fixed-catch-copy",
+      "operation": "callbacks.onRenameThread",
+      "ruleId": "CW-ERROR-004",
+      "sourceSha256": "0090cde72563cfd846f17fffd7ecdb7973756f54a619d2c831c16dc766f7ae47",
+      "disposition": "user-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/workspace/groups/group-actions.ts",
+      "line": 27,
+      "construct": "muted-catch-side-effect",
+      "operation": "moveToProjectRoot",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "4915756da106c1095ced4e2dad8c0379f92085b27326ef527f12a975fb989fd3",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/workspace/navigation-rail-width.ts",
+      "line": 32,
+      "construct": "empty-catch-clause",
+      "operation": "window.localStorage.setItem",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "6d3c4f95ae0e1458e769f1896f6e37ae85735b93c81ab3c748fe8fa2e3c780fa",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Local preference restoration or persistence cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/workspace/PlacementPicker.tsx",
+      "line": 61,
+      "construct": "muted-catch-side-effect",
+      "operation": "onChange",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "480e12317a0cb45dbffd1069b7996a3194f81215533aa58780e33600d2f0ae99",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/workspace/PlacementPicker.tsx",
+      "line": 87,
+      "construct": "muted-catch-side-effect",
+      "operation": "connector",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "480e12317a0cb45dbffd1069b7996a3194f81215533aa58780e33600d2f0ae99",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/workspace/project-collapse-settings.ts",
+      "line": 76,
+      "construct": "empty-catch-clause",
+      "operation": "localStorage.setItem",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "3af5b66437edbecead8326004b06662b0ec78c66cf64f4fd013a9528a45e1130",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Local preference restoration or persistence cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/workspace/project-pin-settings.ts",
+      "line": 19,
+      "construct": "empty-catch-clause",
+      "operation": "localStorage.setItem",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "57d36164fb2b3c0cc844e7bbf5ef47346ec80e4c50e391e12f1be4e725af8b91",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Local preference restoration or persistence cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/features/workspace/ProjectActionDialog.tsx",
+      "line": 40,
+      "construct": "generic-fixed-catch-copy",
+      "operation": "onConfirm",
+      "ruleId": "CW-ERROR-004",
+      "sourceSha256": "aee1f18c01156f076285011bb8522d3eb3cb9b2e1bb8db23ea339915c16ce6b8",
+      "disposition": "user-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/workspace/ProjectNavigation.tsx",
+      "line": 179,
+      "construct": "muted-catch-side-effect",
+      "operation": "onCreateEmptyProject",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "c61642b9d42be154dc9206b427248cd083d94e7e5aed9fb05908aa78741458d8",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/workspace/ProjectNavigation.tsx",
+      "line": 357,
+      "construct": "muted-promise-rejection",
+      "operation": "onShowProjectInFolder",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "c61642b9d42be154dc9206b427248cd083d94e7e5aed9fb05908aa78741458d8",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/workspace/ProjectNavigation.tsx",
+      "line": 357,
+      "construct": "eager-promise-invocation",
+      "operation": "onShowProjectInFolder",
+      "ruleId": "CW-ERROR-011",
+      "sourceSha256": "c61642b9d42be154dc9206b427248cd083d94e7e5aed9fb05908aa78741458d8",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/features/workspace/thread-read-state.ts",
+      "line": 23,
+      "construct": "empty-catch-clause",
+      "operation": "JSON.parse",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "06ca16485be82f8f3d260d3c6f30d8e910ec9cef33cfc755068ef724b8b6b29d",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Local preference restoration or persistence cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/platform/desktop-notifications.ts",
+      "line": 87,
+      "construct": "empty-promise-catch",
+      "operation": "bridge.turnComplete",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "d51b4032cd26cbf3497e4c0dacece68b998d92a0da94c427f569ef964a76edcc",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/platform/desktop-notifications.ts",
+      "line": 88,
+      "construct": "empty-promise-catch",
+      "operation": "bridge.approval",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "d51b4032cd26cbf3497e4c0dacece68b998d92a0da94c427f569ef964a76edcc",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/platform/error-diagnostics.ts",
+      "line": 66,
+      "construct": "empty-promise-catch",
+      "operation": "record",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "3e478969d0e1d8cc5c9dbd829b8b2dc93dc8a01838c5310898a7b50d27341bf9",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/src/platform/error-diagnostics.ts",
+      "line": 67,
+      "construct": "empty-catch-clause",
+      "operation": "catch",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "3e478969d0e1d8cc5c9dbd829b8b2dc93dc8a01838c5310898a7b50d27341bf9",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The diagnostics sink cannot recursively report its own failure; only static sanitized fallback metadata is emitted."
+    },
+    {
+      "path": "apps/desktop/src/platform/NativeWebviewSurface.tsx",
+      "line": 57,
+      "construct": "empty-promise-catch",
+      "operation": "bridge.close",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "4acfd221aea7809d84c3d6ccb7b58a80c219375bdc8bcdf5b3d8b0c93e9525da",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/platform/NativeWebviewSurface.tsx",
+      "line": 78,
+      "construct": "empty-promise-catch",
+      "operation": "bridge.close",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "4acfd221aea7809d84c3d6ccb7b58a80c219375bdc8bcdf5b3d8b0c93e9525da",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/platform/NativeWebviewSurface.tsx",
+      "line": 86,
+      "construct": "muted-promise-rejection",
+      "operation": "bridge.show",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "4acfd221aea7809d84c3d6ccb7b58a80c219375bdc8bcdf5b3d8b0c93e9525da",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/platform/NativeWebviewSurface.tsx",
+      "line": 90,
+      "construct": "empty-promise-catch",
+      "operation": "bridge.close",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "4acfd221aea7809d84c3d6ccb7b58a80c219375bdc8bcdf5b3d8b0c93e9525da",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/platform/NativeWebviewSurface.tsx",
+      "line": 116,
+      "construct": "empty-promise-catch",
+      "operation": "bridge.close",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "4acfd221aea7809d84c3d6ccb7b58a80c219375bdc8bcdf5b3d8b0c93e9525da",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/platform/NativeWebviewSurface.tsx",
+      "line": 175,
+      "construct": "muted-promise-rejection",
+      "operation": "bridge.resize",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "4acfd221aea7809d84c3d6ccb7b58a80c219375bdc8bcdf5b3d8b0c93e9525da",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/platform/QccLoginSurface.tsx",
+      "line": 9,
+      "construct": "empty-promise-catch",
+      "operation": "window.catalystDesktop.qccBrowserSurface.hide",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "c4569585002f02e686f6db9984862617b2a9ed389b17f3c91aae12e45fb2ae0e",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/platform/QccLoginSurface.tsx",
+      "line": 32,
+      "construct": "muted-promise-rejection",
+      "operation": "request",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "c4569585002f02e686f6db9984862617b2a9ed389b17f3c91aae12e45fb2ae0e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/platform/QccLoginSurface.tsx",
+      "line": 44,
+      "construct": "empty-promise-catch",
+      "operation": "window.catalystDesktop.qccBrowserSurface.hide",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "c4569585002f02e686f6db9984862617b2a9ed389b17f3c91aae12e45fb2ae0e",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Optional Renderer cleanup, notification, preload, or reconciliation cannot change authoritative product state; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/state/commands/AutomationCommands.ts",
+      "line": 251,
+      "construct": "empty-promise-catch",
+      "operation": "this.refreshAutomations",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "9a39d8d11fa8c4bef070c7a46be2d4995858f1ab0145be4149a47dfb8453adf5",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/AutomationCommands.ts",
+      "line": 323,
+      "construct": "empty-promise-catch",
+      "operation": "this.refreshAutomations",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "9a39d8d11fa8c4bef070c7a46be2d4995858f1ab0145be4149a47dfb8453adf5",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/EventSyncCoordinator.ts",
+      "line": 172,
+      "construct": "empty-promise-catch",
+      "operation": "pending",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "1176770040ed9a5e634d26c973247422464edd665d84444ef8d8dba4800f303b",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/IntegrationCommands.ts",
+      "line": 489,
+      "construct": "empty-catch-clause",
+      "operation": "unknown.operation",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "9caf711ec4329e84a59c87de6a7dedb3808b924a936b1fcec4b311c4256f8edf",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/IntegrationCommands.ts",
+      "line": 497,
+      "construct": "empty-catch-clause",
+      "operation": "unknown.operation",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "9caf711ec4329e84a59c87de6a7dedb3808b924a936b1fcec4b311c4256f8edf",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/IntegrationCommands.ts",
+      "line": 839,
+      "construct": "empty-promise-catch",
+      "operation": "refresh",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "9caf711ec4329e84a59c87de6a7dedb3808b924a936b1fcec4b311c4256f8edf",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/RuntimeCommands.ts",
+      "line": 213,
+      "construct": "empty-promise-catch",
+      "operation": "this.context.client.readDesktopUpdate",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "fed1a8a56e42869ba5d49b05565ca605eb2b97c0203f7f6e048e82ee88b1c0f4",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The optional reconciliation read falls back to authoritative state without hiding the primary workflow outcome; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/state/commands/RuntimeCommands.ts",
+      "line": 329,
+      "construct": "muted-promise-rejection",
+      "operation": "this.context.client.readAccountUsage",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "fed1a8a56e42869ba5d49b05565ca605eb2b97c0203f7f6e048e82ee88b1c0f4",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/RuntimeCommands.ts",
+      "line": 421,
+      "construct": "empty-promise-catch",
+      "operation": "this.context.client.readThreadSkillDefaults",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "fed1a8a56e42869ba5d49b05565ca605eb2b97c0203f7f6e048e82ee88b1c0f4",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The optional reconciliation read falls back to authoritative state without hiding the primary workflow outcome; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/state/commands/RuntimeCommands.ts",
+      "line": 424,
+      "construct": "empty-promise-catch",
+      "operation": "this.context.client.readThreadPluginGrants",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "fed1a8a56e42869ba5d49b05565ca605eb2b97c0203f7f6e048e82ee88b1c0f4",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The optional reconciliation read falls back to authoritative state without hiding the primary workflow outcome; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/state/commands/RuntimeCommands.ts",
+      "line": 526,
+      "construct": "empty-promise-catch",
+      "operation": "automation.refreshAutomations",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "fed1a8a56e42869ba5d49b05565ca605eb2b97c0203f7f6e048e82ee88b1c0f4",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/RuntimeCommands.ts",
+      "line": 527,
+      "construct": "empty-promise-catch",
+      "operation": "meeting.acceptUpdated",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "fed1a8a56e42869ba5d49b05565ca605eb2b97c0203f7f6e048e82ee88b1c0f4",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/SettingsCommands.ts",
+      "line": 132,
+      "construct": "muted-catch-side-effect",
+      "operation": "Promise.all",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "c6aa0aee1d498dede0f64c0850d5b21d16ea4e550a0f4b322aa341914494e0ee",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/SettingsCommands.ts",
+      "line": 237,
+      "construct": "empty-promise-catch",
+      "operation": "this.refreshSettings",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "c6aa0aee1d498dede0f64c0850d5b21d16ea4e550a0f4b322aa341914494e0ee",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/SettingsCommands.ts",
+      "line": 421,
+      "construct": "muted-promise-rejection",
+      "operation": "this.applyAppearanceForAuthority",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "c6aa0aee1d498dede0f64c0850d5b21d16ea4e550a0f4b322aa341914494e0ee",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/SettingsCommands.ts",
+      "line": 463,
+      "construct": "empty-promise-catch",
+      "operation": "this.refreshSettings",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "c6aa0aee1d498dede0f64c0850d5b21d16ea4e550a0f4b322aa341914494e0ee",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/SettingsCommands.ts",
+      "line": 715,
+      "construct": "empty-promise-catch",
+      "operation": "unknown.operation",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "c6aa0aee1d498dede0f64c0850d5b21d16ea4e550a0f4b322aa341914494e0ee",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/SettingsCommands.ts",
+      "line": 727,
+      "construct": "muted-promise-rejection",
+      "operation": "operation",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "c6aa0aee1d498dede0f64c0850d5b21d16ea4e550a0f4b322aa341914494e0ee",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/ThreadLifecycleCommands.ts",
+      "line": 281,
+      "construct": "muted-catch-side-effect",
+      "operation": "unknown.operation",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "836a43c9c9b7fa58ce71d60258893623af1b684b31faec7f357f562fd131398a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/ThreadLifecycleCommands.ts",
+      "line": 397,
+      "construct": "muted-promise-rejection",
+      "operation": "this.context.client.readThread",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "836a43c9c9b7fa58ce71d60258893623af1b684b31faec7f357f562fd131398a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/ThreadLifecycleCommands.ts",
+      "line": 469,
+      "construct": "muted-catch-side-effect",
+      "operation": "this.updateThreadModel",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "836a43c9c9b7fa58ce71d60258893623af1b684b31faec7f357f562fd131398a",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Retired-model migration failure preserves the still-usable original thread and records one background diagnostic."
+    },
+    {
+      "path": "apps/desktop/src/state/commands/TurnCommands.ts",
+      "line": 274,
+      "construct": "empty-promise-catch",
+      "operation": "unknown.operation",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "4c4179514c5eb41bdc08dd9a21fe2d3920980ac71b84ba6022ab5ba9dd5d8cc7",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/TurnCommands.ts",
+      "line": 335,
+      "construct": "empty-promise-catch",
+      "operation": "this.context.client.readThread",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "4c4179514c5eb41bdc08dd9a21fe2d3920980ac71b84ba6022ab5ba9dd5d8cc7",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/WorkbenchCommands.ts",
+      "line": 111,
+      "construct": "muted-promise-rejection",
+      "operation": "this.refreshAutomations",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "932fb92a8fe33875ed785b411e195124cf1a7c34337a9cf5b943283efad3567b",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Post-account automation refresh cannot replace the committed account result and records one background diagnostic."
+    },
+    {
+      "path": "apps/desktop/src/state/commands/WorkspaceCommands.ts",
+      "line": 499,
+      "construct": "empty-promise-catch",
+      "operation": "this.context.client.readPlacement",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "2e72138e6c229191c0fb1b2f9175de93a5710547551305fd7b37275968f84147",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "The optional reconciliation read falls back to authoritative state without hiding the primary workflow outcome; a sanitized warning is retained."
+    },
+    {
+      "path": "apps/desktop/src/state/commands/WorkspaceCommands.ts",
+      "line": 597,
+      "construct": "empty-promise-catch",
+      "operation": "this.refreshProjectFileInvalidations",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "2e72138e6c229191c0fb1b2f9175de93a5710547551305fd7b37275968f84147",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/commands/WorkspaceCommands.ts",
+      "line": 697,
+      "construct": "empty-promise-catch",
+      "operation": "this.hydrateWorkspace",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "2e72138e6c229191c0fb1b2f9175de93a5710547551305fd7b37275968f84147",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/meeting/controller.ts",
+      "line": 131,
+      "construct": "empty-promise-catch",
+      "operation": "this.acceptUpdated",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "d7ac64226228e5c449616838fdf4e58a2023b17977dc5d04a451c918af22eacd",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/meeting/controller.ts",
+      "line": 393,
+      "construct": "empty-catch-clause",
+      "operation": "unknown.operation",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "d7ac64226228e5c449616838fdf4e58a2023b17977dc5d04a451c918af22eacd",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/meeting/controller.ts",
+      "line": 421,
+      "construct": "muted-catch-side-effect",
+      "operation": "state.query.trim",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "d7ac64226228e5c449616838fdf4e58a2023b17977dc5d04a451c918af22eacd",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/selected-channel/commands.ts",
+      "line": 50,
+      "construct": "empty-promise-catch",
+      "operation": "this.wechat.handleWechatUpdated",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "66a9db956f5b6b8bf2aaae34584be700927c0cddcde20be08cdc4a464d1bd281",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/selected-channel/commands.ts",
+      "line": 53,
+      "construct": "empty-promise-catch",
+      "operation": "this.followedCompanies.handleUpdated",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "66a9db956f5b6b8bf2aaae34584be700927c0cddcde20be08cdc4a464d1bd281",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/selected-channel/followed-companies/controller.ts",
+      "line": 453,
+      "construct": "empty-promise-catch",
+      "operation": "Promise.all",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "d16cae884b96a34bdd986c04083300bf22c2daeb781fe23a1da01de6671bd5a8",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/state/selected-channel/followed-companies/controller.ts",
+      "line": 472,
+      "construct": "empty-promise-catch",
+      "operation": "operation",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "d16cae884b96a34bdd986c04083300bf22c2daeb781fe23a1da01de6671bd5a8",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/ui/hooks/useLoadMoreSentinel.ts",
+      "line": 33,
+      "construct": "empty-promise-catch",
+      "operation": "Promise.resolve",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "781780b4eeffb0d7695e2bcd2a4d2d9217dafc0da4c9782bf9fccaf27d20162e",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "apps/desktop/src/ui/patterns/error-notice/ErrorNotice.tsx",
+      "line": 39,
+      "construct": "muted-catch-side-effect",
+      "operation": "navigator.clipboard.writeText",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "02e98da861a36161c1a5c1adf9447b483f3544d4d89ce5f7fef55365c4858188",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "crates/selected-channel/src/followed_companies/scripts/advance_table_page.js",
+      "line": 96,
+      "construct": "muted-catch-side-effect",
+      "operation": "readPageState",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "cb08a1e1a5374191d14d43d129552550b39098e9f193a93104d230a2eb07a223",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/development/dev-vendor.mjs",
+      "line": 93,
+      "construct": "muted-catch-side-effect",
+      "operation": "JSON.parse",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "210b30f2173fac5b142c6b3ca553fff235436fd18109fa8c4dbc67359b9ad09a",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/development/prepare-document-runtime.mjs",
+      "line": 99,
+      "construct": "muted-catch-side-effect",
+      "operation": "fetch",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "fcb0853ea0b1a43d225c7479f2d7f1f41f1e8931b81c0230f71f8e08e89a66ba",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/development/prepare-document-runtime.mjs",
+      "line": 163,
+      "construct": "muted-catch-side-effect",
+      "operation": "runExecutable",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "fcb0853ea0b1a43d225c7479f2d7f1f41f1e8931b81c0230f71f8e08e89a66ba",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/development/prepare-document-runtime.mjs",
+      "line": 180,
+      "construct": "muted-catch-side-effect",
+      "operation": "runExecutable",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "fcb0853ea0b1a43d225c7479f2d7f1f41f1e8931b81c0230f71f8e08e89a66ba",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/development/prepare-document-runtime.mjs",
+      "line": 236,
+      "construct": "muted-catch-side-effect",
+      "operation": "activateManifest",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "fcb0853ea0b1a43d225c7479f2d7f1f41f1e8931b81c0230f71f8e08e89a66ba",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/development/prepare-document-runtime.mjs",
+      "line": 245,
+      "construct": "muted-catch-side-effect",
+      "operation": "JSON.parse",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "fcb0853ea0b1a43d225c7479f2d7f1f41f1e8931b81c0230f71f8e08e89a66ba",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/development/prepare-document-runtime.mjs",
+      "line": 269,
+      "construct": "muted-catch-side-effect",
+      "operation": "JSON.parse",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "fcb0853ea0b1a43d225c7479f2d7f1f41f1e8931b81c0230f71f8e08e89a66ba",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/development/verify-dependencies.mjs",
+      "line": 35,
+      "construct": "muted-catch-side-effect",
+      "operation": "JSON.parse",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "c80a65b8043dfac7ec3cc646bb6cb4a3981ae4f9fa615f1e5c78797f75e02f9d",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/packaging/electron/electron-vendor-cache.mjs",
+      "line": 22,
+      "construct": "muted-catch-side-effect",
+      "operation": "isRegularNonemptyFile",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "dfdff2e8703ca8dca52ad31cfe02503b6027321846af4e53ad0de05791d302c5",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/funasr-release.mjs",
+      "line": 255,
+      "construct": "muted-catch-side-effect",
+      "operation": "assertAsset",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "1a4867b661b8ac22dbf56275cbe6deaff2e0c5c285aabf9cd67d5ee953778fc7",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/packaging/platform/macos/macos-code-signing.mjs",
+      "line": 77,
+      "construct": "muted-catch-side-effect",
+      "operation": "verifyMacDeveloperIdFile",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "52de3c32038c433e9cfa10249ff2ebe1873ca9737fedf28b44550f0727a77855",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/prepare-electron-vendor.mjs",
+      "line": 174,
+      "construct": "muted-catch-side-effect",
+      "operation": "readJson",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "c8488031be1317352cdc872ef2b7822cce93d278f42bd44ee86230dcfb621315",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/prepare-electron-vendor.mjs",
+      "line": 208,
+      "construct": "empty-promise-catch",
+      "operation": "rename",
+      "ruleId": "CW-ERROR-002",
+      "sourceSha256": "c8488031be1317352cdc872ef2b7822cce93d278f42bd44ee86230dcfb621315",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Rollback restoration cannot replace the authoritative vendor activation failure; only static operation and code metadata may reach stderr."
+    },
+    {
+      "path": "scripts/release/verify-desktop-release-inputs.mjs",
+      "line": 63,
+      "construct": "muted-catch-side-effect",
+      "operation": "runtimePlatform",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "cc60eb47f4dc342c8e08b8a64b510dcaea0d9a2abbff1a25c0a003caa40e46b1",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/release/operator/windows-install-verifier/windows-install-verifier-worker.mjs",
+      "line": 220,
+      "construct": "empty-catch-clause",
+      "operation": "rename",
+      "ruleId": "CW-ERROR-003",
+      "sourceSha256": "90105978a6ccfb681750d97caa891b861f37b26622e77b9cdd8ace5a8c7b8df9",
+      "disposition": "best-effort-diagnostic-only",
+      "reason": "Rollback or claim cleanup cannot replace the authoritative command outcome; static sanitized failure metadata is retained on stderr."
+    },
+    {
+      "path": "scripts/release/operator/windows-install-verifier/windows-install-verifier-worker.mjs",
+      "line": 246,
+      "construct": "muted-promise-rejection",
+      "operation": "runCli",
+      "ruleId": "CW-ERROR-010",
+      "sourceSha256": "90105978a6ccfb681750d97caa891b861f37b26622e77b9cdd8ace5a8c7b8df9",
+      "disposition": "status-visible"
+    },
+    {
+      "path": "scripts/diagnostics/verification/verify-error-log.mjs",
+      "line": 88,
+      "construct": "muted-catch-side-effect",
+      "operation": "writeVerificationRecords",
+      "ruleId": "CW-ERROR-009",
+      "sourceSha256": "14a65ad7984d5c4f7e2dbe24bf0a31a4dc0bc9edc54ae39487fec301db876116",
+      "disposition": "status-visible"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ArtifactCopyResponse",
+  "type": "object",
+  "required": [
+    "artifactId",
+    "projectId",
+    "relativePath"
+  ],
+  "properties": {
+    "artifactId": {
+      "type": "string"
+    },
+    "projectId": {
+      "type": "string"
+    },
+    "relativePath": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

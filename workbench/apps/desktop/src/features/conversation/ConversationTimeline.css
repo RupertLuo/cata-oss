@@ -1,0 +1,233 @@
+@import "../artifacts/TurnArtifacts.css";
+/* Boundary: Conversation timeline component-owned presentation. */
+
+.conversation-timeline {
+  width: min(calc(100% - 48px), var(--cw-conversation-width));
+  margin: 0 auto;
+}
+
+.conversation-timeline:not(.is-virtualized) {
+  padding: 20px 0 56px;
+}
+
+/* Pending cards follow the virtual rows. Keep the 56px reading buffer after the
+   card instead of between the active work status and the question (8px + 48px). */
+.conversation-timeline.is-virtualized.has-user-input {
+  padding-bottom: 48px;
+}
+
+.conversation-timeline-row {
+  display: flow-root;
+  min-width: 0;
+}
+
+.conversation-virtual-content {
+  position: relative;
+  width: 100%;
+}
+
+.conversation-timeline-row.is-virtual {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.conversation-history-loader {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.conversation-history-load-button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  color: var(--cw-text-muted);
+  background: transparent;
+  border: 1px solid var(--cw-border);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.conversation-history-load-button:hover:not(:disabled),
+.conversation-history-load-button:focus-visible {
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+}
+
+.conversation-history-load-button:disabled {
+  opacity: 0.65;
+}
+.conversation-history-spinner {
+  animation: work-process-spin 900ms linear infinite;
+}
+
+/* shiki dual-theme output: keep the card's own background, switch only the token colors between the
+   Catalyst light and dark themes via the --shiki-light / --shiki-dark vars shiki emits. */
+.conversation-timeline.is-main-chat .shiki-code pre.shiki {
+  padding: 12px 14px;
+  margin: 0;
+  overflow-x: auto;
+  background: transparent !important;
+  font-family: var(--cw-font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.conversation-timeline.is-main-chat .shiki-code pre.shiki,
+.conversation-timeline.is-main-chat .shiki-code pre.shiki span {
+  color: var(--shiki-light);
+}
+
+:root[data-theme="catalyst-dark"]
+  .conversation-timeline.is-main-chat
+  .shiki-code
+  pre.shiki,
+:root[data-theme="catalyst-dark"]
+  .conversation-timeline.is-main-chat
+  .shiki-code
+  pre.shiki
+  span {
+  color: var(--shiki-dark);
+}
+
+.conversation-timeline.is-main-chat .mermaid-diagram {
+  margin: 14px 0 18px;
+  padding: 12px;
+  overflow-x: auto;
+  text-align: center;
+  background: var(--cw-surface-subtle);
+  border: 1px solid var(--cw-border);
+  border-radius: 10px;
+}
+
+.conversation-timeline.is-main-chat .mermaid-diagram.is-loading {
+  padding: 20px;
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+
+.conversation-timeline.is-main-chat .mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Terminal-turn notices (S4): error / interrupted / empty-completion. Rendered from turn.state and
+   fold-synthesized `error` items, mirroring the official Codex desktop's inline error item. */
+.turn-error-notice {
+  margin: 8px 0;
+}
+/* Reconnect notice. Deliberately not the danger palette: a retry in flight is a transient network
+   hiccup on a turn that is still running, and dressing it in the same red as a dead turn reads as
+   "something broke" every time the connection blips. Muted text carries the message, and only the
+   attempt counter takes warning amber — that is the part worth watching, since it is what tells you
+   whether this is one blip or a run heading for exhaustion. */
+.turn-retry-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 6px 12px;
+  color: var(--cw-text-muted);
+  background: color-mix(in srgb, var(--cw-text-muted) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cw-text-muted) 18%, transparent);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.turn-retry-spinner {
+  flex: none;
+  color: var(--cw-warning);
+  animation: work-process-spin 900ms linear infinite;
+}
+
+@keyframes work-process-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.turn-retry-label {
+  word-break: break-word;
+}
+.turn-retry-count {
+  color: var(--cw-warning);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.turn-retry-code {
+  margin-left: auto;
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--cw-text-muted) 10%, transparent);
+  color: var(--cw-text-muted);
+  font-family: var(
+    --cw-font-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace
+  );
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversation-history-spinner,
+  .turn-retry-spinner {
+    animation: none;
+  }
+}
+.turn-interrupted-notice,
+.turn-empty-notice {
+  margin: 6px 0;
+  padding: 4px 12px;
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+
+.turn-duration {
+  margin: -4px 0 12px;
+  color: var(--cw-text-muted);
+  font-size: 11px;
+}
+
+.turn-completion-duration {
+  margin: 8px 0 6px;
+  color: var(--cw-text-muted);
+  font-size: 11px;
+}
+
+.conversation-process-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin: 5px 0 12px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--cw-text-muted);
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.conversation-process-toggle:hover {
+  color: var(--cw-text);
+}
+.conversation-process-toggle:focus-visible {
+  outline: 2px solid var(--cw-text-muted);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.conversation-process-toggle span {
+  color: var(--cw-text-faint, var(--cw-text-muted));
+  font-variant-numeric: tabular-nums;
+}
+.conversation-process-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}

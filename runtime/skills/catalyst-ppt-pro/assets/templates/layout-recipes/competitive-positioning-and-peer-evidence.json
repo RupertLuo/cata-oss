@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe for quantitative competitive positioning; it does not provide investment recommendations, endorse peer claims, define Catalyst behavior, or implement rendering.",
+  "recipe_id": "competitive-positioning-and-peer-evidence",
+  "top_level_family": "competitive-landscape-and-two-axis-positioning",
+  "status": "validated-forward-test",
+  "decision_job": "Position the subject and peers on two quantified common axes, encode scale with a third metric, and reconcile every plotted point to a peer evidence table and strategic implication.",
+  "trigger": {
+    "all": ["five-or-more-peers", "two-quantified-common-axes", "third-size-metric-and-peer-evidence-table"],
+    "prefer_when": ["relative-position-drives-strategy-or-valuation", "peer-clusters-and-white-space-matter", "axes-can-be-defined-with-common-periods-and-units"],
+    "reject_when": ["axes-are-subjective-or-undefined", "peer-periods-or-units-are-incomparable", "only-ranked-list-data-exists"]
+  },
+  "selector": {
+    "selection_priority": 130,
+    "all": [
+      {"path": "recipe_signals.peer_count", "operator": "gte", "value": 5},
+      {"path": "recipe_signals.quantified_xy_axes", "operator": "eq", "value": true},
+      {"path": "recipe_signals.bubble_metric_available", "operator": "eq", "value": true},
+      {"path": "recipe_signals.peer_evidence_table", "operator": "eq", "value": true}
+    ],
+    "reject": [
+      {"path": "recipe_signals.subjective_axes", "operator": "eq", "value": true},
+      {"path": "recipe_signals.incomparable_peer_periods", "operator": "eq", "value": true}
+    ]
+  },
+  "required_inputs": [
+    {"field": "competition_context", "type": "object", "required": true, "purpose": "Lock subject, as-of date, peer perimeter, geography and comparison period."},
+    {"field": "axes", "type": "object", "required": true, "purpose": "Define x and y metrics, units, ranges and direction of attractiveness."},
+    {"field": "peers", "type": "array", "required": true, "purpose": "Declare one subject and comparable peers with x, y, size and evidence values."},
+    {"field": "quadrant_interpretations", "type": "array", "required": true, "purpose": "State what each quadrant means without overriding measured coordinates."},
+    {"field": "peer_evidence", "type": "array", "required": true, "purpose": "Provide the reconciled peer table, period, source and comparability flags."},
+    {"field": "decision_implications", "type": "array", "required": true, "purpose": "State position, white space, migration path and counter-evidence."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace peer metrics, axis definitions and comparability adjustments."}
+  ],
+  "evidence_contract": {"hero_evidence": "A quantitatively scaled two-axis peer bubble chart with one highlighted subject, quadrant meaning, and a compact peer table that reproduces every coordinate and bubble value.", "supporting_zones": ["two-axis-peer-bubble-chart", "axis-and-bubble-definitions", "reconciled-peer-evidence-table", "strategic-position-and-counter-evidence-rail"], "source_display": ["as-of-date", "peer-selection-basis", "axis-units-and-periods", "bubble-size-basis", "comparability-adjustments"]},
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-competitive-positioning-takeaway", "required": true, "capacity": {"max_chars": 56, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "quantitative-two-axis-peer-bubble-chart", "required": true, "capacity": {"min_peers": 5, "max_peers": 10}},
+    {"slot_id": "peer_table", "role": "coordinate-bubble-and-comparability-evidence", "required": true, "capacity": {"max_rows": 10, "max_columns": 6}},
+    {"slot_id": "decision", "role": "position-white-space-migration-and-counter-evidence", "required": true, "capacity": {"max_chars": 240}},
+    {"slot_id": "sources", "role": "date-perimeter-period-unit-and-source-note", "required": true, "capacity": {"max_chars": 240}}
+  ],
+  "alignment_contract": {"grid_anchors": ["plot-and-peer-table-top", "axis-origin-and-table-left-edge", "decision-rail-left-edge"], "shared_baselines": ["plot-bottom-and-peer-summary", "source-line-and-page-number"], "space_use": "The quantitative map dominates the page and the peer table occupies the full supporting height; the page does not reduce the evidence to decorative floating bubbles.", "whitespace_reason": null},
+  "composition": {
+    "canvas_ratio": "16:9",
+    "reading_path": "assertion-title-to-axis-definitions-to-subject-position-to-peer-clusters-to-evidence-table-to-strategic-implication",
+    "silhouette": "large-two-axis-map-beside-tall-peer-table-with-lower-counter-evidence-strip",
+    "visual_center": "highlighted-subject-relative-to-the-most-relevant-peer-cluster",
+    "connection_form": "quantitative-coordinates-and-bubble-size-reconciled-to-table-rows",
+    "primary_area_share": 0.7,
+    "secondary_area_share": 0.3,
+    "layout_rules": ["define-both-axes-and-units", "scale-every-peer-from-data", "highlight-one-subject-only", "reconcile-chart-to-table", "reserve-red-for-risk-or-adverse-position-not-decoration"]
+  },
+  "density_budget": {"mode": "finance-dense", "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980}, "quantified_facts": {"min": 16, "target": 30}, "min_supporting_zones": 3, "content_occupancy": {"min": 0.79, "max": 0.9}, "typography": {"title_single_line_preferred": true, "peer_label_min_px_at_1600x900": 14, "table_body_min_px_at_1600x900": 14, "footnote_min_px_at_1600x900": 10}},
+  "financial_integrity_gates": [
+    {"gate_id": "common-axis-definition", "rule": "Each axis has one metric, period, unit, range and direction applied consistently to every peer."},
+    {"gate_id": "coordinate-range", "rule": "Every peer x and y value is numeric and falls within the declared chart range."},
+    {"gate_id": "bubble-size-positive", "rule": "Every peer bubble metric is positive, comparable and uses one scaling basis."},
+    {"gate_id": "single-subject", "rule": "Exactly one peer is designated as the subject and the highlight does not alter its measured coordinate."},
+    {"gate_id": "peer-table-tieout", "rule": "Every plotted peer appears exactly once in the evidence table with the same x, y and size values."},
+    {"gate_id": "period-perimeter-comparability", "rule": "Peer periods, geographies and perimeter adjustments are common or visibly disclosed."},
+    {"gate_id": "source-traceability", "rule": "Axis definitions, peer values and adjustments cite declared source IDs."}
+  ],
+  "fallbacks": [
+    {"condition": "ranked-list-only", "recipe_id": "market-growth-and-ranking-dashboard"},
+    {"condition": "qualitative-peer-comparison", "recipe_id": "full-width-peer-capability-matrix"},
+    {"condition": "axes-or-periods-incomparable", "recipe_id": "pause-for-peer-normalization"}
+  ],
+  "diversity_signature": {"silhouette": "two-axis-bubble-map-beside-peer-ledger", "reading_path": "axes-to-subject-to-cluster-to-peer-evidence", "hero_evidence": "quantitative-peer-bubble-positioning", "visual_center": "subject-versus-relevant-peer-cluster", "connection_form": "coordinate-and-size-tie-to-table-row"},
+  "qa_checks": ["plot-area-marker-is-present", "axis-labels-ranges-units-and-attractiveness-directions-are-visible", "peer-bubbles-and-labels-do-not-collide", "subject-highlight-does-not-hide-peer-evidence", "peer-table-font-is-centered-and-readable", "chart-and-table-values-match-exactly"]
+}

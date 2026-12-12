@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FileListParams",
+  "type": "object",
+  "required": [
+    "limit",
+    "offset",
+    "projectId",
+    "relativeDirectory"
+  ],
+  "properties": {
+    "limit": {
+      "type": "integer",
+      "format": "uint",
+      "minimum": 0.0
+    },
+    "offset": {
+      "type": "integer",
+      "format": "uint",
+      "minimum": 0.0
+    },
+    "projectId": {
+      "type": "string"
+    },
+    "relativeDirectory": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

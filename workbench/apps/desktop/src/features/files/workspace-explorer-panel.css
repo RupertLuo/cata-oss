@@ -1,0 +1,116 @@
+.workspace-explorer-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid var(--cw-border);
+  color: var(--cw-text);
+  background: var(--cw-canvas);
+}
+
+.workspace-explorer-header {
+  min-height: 42px;
+  padding: 0 10px 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--cw-border);
+}
+
+.workspace-explorer-header > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.workspace-explorer-header,
+.workspace-explorer-roots {
+  flex: 0 0 auto;
+}
+
+.workspace-explorer-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+}
+
+.workspace-explorer-actions button,
+.workspace-explorer-roots button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.workspace-explorer-actions button {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+
+.workspace-explorer-roots {
+  padding: 6px 8px;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--cw-border);
+}
+
+.workspace-explorer-roots button {
+  min-width: 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.workspace-explorer-roots button[aria-selected="true"] {
+  background: var(--cw-surface-muted);
+  font-weight: 650;
+}
+
+.workspace-explorer-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspace-explorer-body > .library-view {
+  flex: 1;
+  min-width: 0;
+}
+
+.workspace-explorer-empty {
+  min-height: 180px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+
+.workspace-explorer-stalled {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+
+.workspace-explorer-stalled button {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+}

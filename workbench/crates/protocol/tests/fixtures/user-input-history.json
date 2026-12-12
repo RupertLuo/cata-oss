@@ -1,0 +1,26 @@
+[
+  {
+    "name": "ordinary answers",
+    "wire": {"id":"user-input-response:call-1","type":"functionCallOutput","name":"request_user_input","namespace":null,"output":"{\"questions\":[{\"question\":\"写给谁？\",\"isSecret\":false,\"answers\":[\"初学者\"]},{\"question\":\"什么风格？\",\"isSecret\":false,\"answers\":[\"简洁\",\"多用例子\"]}]}"},
+    "kind":"userInput",
+    "details":[{"label":"写给谁？","value":"初学者"},{"label":"什么风格？","value":"简洁、多用例子"}]
+  },
+  {
+    "name": "secret redaction at consumer boundary",
+    "wire": {"id":"user-input-response:secret","type":"functionCallOutput","name":"request_user_input","output":"{\"questions\":[{\"question\":\"凭据\",\"isSecret\":true,\"answers\":[\"consumer-secret-sentinel\"]}]}"},
+    "kind":"userInput",
+    "details":[{"label":"凭据","value":"[provided]"}]
+  },
+  {
+    "name": "dismissed without answers",
+    "wire": {"id":"user-input-response:cancel","type":"functionCallOutput","name":"request_user_input","output":"{\"questions\":[]}"},
+    "kind":"userInput",
+    "details":[]
+  },
+  {
+    "name": "malformed history fails without exposing output",
+    "wire": {"id":"user-input-response:bad","type":"functionCallOutput","name":"request_user_input","output":"{\"questions\":[{\"question\":\"Malformed\",\"answers\":[\"consumer-secret-sentinel\"]}]}"},
+    "kind":"unknown",
+    "details":[]
+  }
+]

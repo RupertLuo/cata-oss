@@ -1,0 +1,535 @@
+/*
+ * Catalyst · 工作过程 / 工具活动 —— 从零重写(Codex 扁平行,零盒子)
+ * 参考: design-explorations/catalyst-codex-full.html · catalyst-ui/catalyst-ui.css
+ * 设计约束: 浅色全灰阶,唯一强调色 = 琥珀(仅权限/警告);运行态用光带(shimmer),不用彩色 spinner;
+ *          工具/思考行是"扁平行"——只有 hover 底色 + 6px 圆角,无边框、无填充、无盒中盒。
+ *
+ * 全部类名以 cx- 前缀,由当前 activity 组件独占。
+ * 颜色走 --cw-* token(catalyst 主题)并带 Codex 原值兜底,浅/深自动适配。
+ */
+
+.cx-process,
+.cx-tool {
+  /* 局部 token:光带基色/亮芯,随主题文本色走 → 浅色 #a2a1a6→#1a1a1a,深色自动反相 */
+  --cx-sh-base: var(--cw-text-faint, #a6a6aa);
+  --cx-sh-hi: var(--cw-text, #2b2b2e);
+  --cx-line: var(--cw-border, #ededec);
+  --cx-t1: var(--cw-text, #0f0f0f);
+  --cx-t2: var(--cw-text-muted, #6e6e73);
+  --cx-t3: var(--cw-text-faint, #a2a1a6);
+  --cx-hover: var(--cw-hover, rgba(0, 0, 0, 0.045));
+  --cx-amber: var(--cw-warning, #b26a1b);
+  --cx-ok: var(--cw-success, #3a7d54);
+  --cx-mono: var(
+    --cw-font-mono,
+    "JetBrains Mono",
+    "SFMono-Regular",
+    Consolas,
+    monospace
+  );
+  --cx-snap: var(--duration-quick) var(--ease-smooth-out);
+
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 2px 0;
+}
+
+/* ---------------- 扁平行(思考 / 工具 / 折叠摘要通用骨架) ---------------- */
+.cx-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 6px;
+  margin: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cx-t2);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: default;
+  transition: background-color var(--cx-snap);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button.cx-row {
+  cursor: pointer;
+}
+
+button.cx-row:hover {
+  background: var(--cx-hover);
+}
+
+button.cx-row:focus-visible {
+  outline: 2px solid var(--cw-focus-ring, rgba(26, 26, 26, 0.26));
+  outline-offset: 1px;
+}
+
+.cx-row__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  color: var(--cx-t3);
+}
+
+.cx-row__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--cx-t2);
+}
+
+.cx-row__meta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cx-t3);
+  font-family: var(--cx-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 时间固定占位,数字位数变化不引起 reflow(消除光带抖动) */
+.cx-row__time {
+  min-width: 34px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.cx-row__chev {
+  flex: none;
+  color: var(--cx-t3);
+  transition: transform var(--cx-snap);
+}
+
+.cx-event.is-open > .cx-row .cx-row__chev,
+.cx-process > .cx-fold[aria-expanded="true"] .cx-row__chev {
+  transform: rotate(180deg);
+}
+
+/* 状态色:仅图标着色,不铺整行 */
+.cx-row__icon.is-ok {
+  color: var(--cx-ok);
+}
+.cx-row__icon.is-failed {
+  color: var(--cw-danger, #b0563a);
+}
+
+/* ---------------- 折叠摘要行(turn-fold:已处理 2m 46s) ---------------- */
+/* 紧凑、左对齐、贴合内容(不占整行),像 Codex 的 turn-fold */
+.cx-fold {
+  width: auto;
+  align-self: flex-start;
+  min-height: 28px;
+  gap: 6px;
+  padding: 3px 8px 3px 6px;
+  margin: 6px 0 2px;
+  font-size: 13px;
+}
+
+.cx-fold .cx-row__title {
+  flex: 0 1 auto;
+  color: var(--cx-t2);
+  white-space: nowrap;
+}
+
+.cx-fold:hover .cx-row__title {
+  color: var(--cx-t1);
+}
+
+.cx-fold[aria-expanded="true"] .cx-row__chev {
+  transform: rotate(180deg);
+}
+
+/* ---------------- Turn 统计信息行(完结时间/工具调用/耗时/上下文) ---------------- */
+.cx-stats {
+  align-self: flex-start;
+  padding: 4px 8px 2px 6px;
+  color: rgb(142, 142, 147);
+  font-size: 11.5px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ---------------- 运行态行(正在思考 / 正在撰写…)+ 右侧「已完成 N 个操作」下拉 ---------------- */
+.cx-row--live {
+  cursor: default;
+}
+
+/* 思考 orb 用官方 thinking-orbs 组件(单色点阵 canvas),见 WorkProcess.tsx。 */
+
+.cx-row__title--muted {
+  color: var(--cx-t3);
+}
+
+.cx-live-history {
+  flex: none;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cx-t3);
+  font: inherit;
+  font-size: 12.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--cx-snap),
+    color var(--cx-snap);
+}
+
+.cx-live-history:hover {
+  background: var(--cx-hover);
+  color: var(--cx-t2);
+}
+
+.cx-live-history:focus-visible {
+  outline: 2px solid var(--cw-focus-ring, rgba(26, 26, 26, 0.26));
+  outline-offset: 1px;
+}
+
+.cx-live-history[aria-expanded="true"] .cx-row__chev {
+  transform: rotate(180deg);
+}
+
+/* ---------------- 命令行分组(运行了多个命令 → 子命令) ---------------- */
+.cx-events--nested {
+  padding: 2px 0 2px 26px;
+}
+
+.cx-cmd-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+button.cx-cmd {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color var(--cx-snap);
+}
+
+button.cx-cmd:hover {
+  background: var(--cx-hover);
+}
+
+button.cx-cmd:focus-visible {
+  outline: 2px solid var(--cw-focus-ring, rgba(26, 26, 26, 0.26));
+  outline-offset: 1px;
+}
+
+/* ---------------- 运行态光带(唯一动效) ---------------- */
+.cx-shimmer {
+  /* 一条明亮窄带,两端为基色 → 无缝循环;200% 尺寸让亮带连续划过而非"闪烁" */
+  background-image: linear-gradient(
+    90deg,
+    var(--cx-sh-base) 0%,
+    var(--cx-sh-base) 38%,
+    var(--cx-sh-hi) 50%,
+    var(--cx-sh-base) 62%,
+    var(--cx-sh-base) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  /* 恒速 linear · 位移一个整 tile → 接缝不顿;100% → -100% = 亮带从左向右扫 */
+  animation: cx-shimmer 2.4s linear infinite;
+  will-change: background-position;
+}
+
+@keyframes cx-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-shimmer {
+    animation: none;
+    -webkit-text-fill-color: var(--cx-sh-base);
+    color: var(--cx-sh-base);
+  }
+  .cx-row__chev {
+    transition: none;
+  }
+}
+
+/* ---------------- 展开容器(思考详情 / 事件列表) ---------------- */
+/* 折叠展开:官方 transitions.dev accordion —— grid-rows 0fr↔1fr 高度动画 + 内层 fade/去模糊 */
+.cx-disclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--acc-collapse) var(--acc-ease);
+}
+
+.cx-disclosure.is-open {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--acc-expand) var(--acc-ease);
+}
+
+.cx-disclosure__inner {
+  overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  filter: blur(var(--blur-small));
+  transition:
+    opacity var(--acc-collapse) var(--acc-ease),
+    filter var(--acc-collapse) var(--acc-ease);
+}
+
+.cx-disclosure.is-open .cx-disclosure__inner {
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    opacity var(--acc-expand) var(--acc-ease),
+    filter var(--acc-expand) var(--acc-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-disclosure,
+  .cx-disclosure.is-open,
+  .cx-disclosure__inner,
+  .cx-disclosure.is-open .cx-disclosure__inner {
+    transition: none;
+  }
+}
+
+.cx-events {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 2px 0 2px 8px;
+}
+
+/* ---------------- 单个事件(可再展开) ---------------- */
+.cx-event {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 事件展开体:缩进 + 一条淡左线,像引用块。绝不套盒子。 */
+.cx-event__body {
+  margin: 1px 0 4px 25px;
+  padding: 2px 0 2px 13px;
+  border-left: 2px solid var(--cx-line);
+}
+
+/* 推理正文:正常字重、舒适行距、muted —— 不是等宽、不是盒子 */
+.cx-reason {
+  margin: 0;
+  padding: 3px 0;
+  color: var(--cx-t2);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 命令 / 结果行:等宽、faint、单行省略 */
+.cx-cmd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 2px 0;
+  color: var(--cx-t3);
+  font-family: var(--cx-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.cx-cmd__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  color: var(--cx-ok);
+  opacity: 0.9;
+}
+
+.cx-cmd__tx {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------- chips(资料 / 文件 · 极淡,无重边框) ---------------- */
+.cx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 4px 0 2px;
+}
+
+.cx-chips > span {
+  max-width: 100%;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--cw-surface-subtle, #f7f7f6);
+  color: var(--cx-t2);
+  font-size: 11.5px;
+  line-height: 1.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------- 工具活动(扁平,展开出等宽输出块) ---------------- */
+.cx-tool {
+  display: flex;
+  flex-direction: column;
+}
+
+.cx-tool__body {
+  margin: 1px 0 4px 25px;
+  padding: 2px 0 2px 13px;
+  border-left: 2px solid var(--cx-line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cx-tool__section {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cx-tool__label {
+  color: var(--cx-t3);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* 代码/输出块允许极淡底(这不是"盒中盒",是代码区) */
+.cx-pre {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--cw-code-bg, var(--cw-surface-subtle, #f2f2f0));
+  color: var(--cx-t2);
+  font-family: var(--cx-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  max-height: 320px;
+}
+
+.cx-meta-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 14px;
+  font-size: 12px;
+}
+
+.cx-meta-grid dt {
+  color: var(--cx-t3);
+}
+.cx-meta-grid dd {
+  margin: 0;
+  color: var(--cx-t2);
+  font-family: var(--cx-mono);
+  word-break: break-word;
+}
+
+.cx-tool__error {
+  margin: 0;
+  color: var(--cw-danger, #b0563a);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.cx-note {
+  color: var(--cx-t3);
+  font-size: 12px;
+}
+
+/* 文件变更 */
+.cx-file {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cx-file__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--cx-t2);
+}
+
+.cx-file__head code {
+  font-family: var(--cx-mono);
+  font-size: 12px;
+  color: var(--cx-t1);
+  word-break: break-all;
+}
+
+.cx-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ppt-chat-result {
+  display: grid;
+  gap: 6px;
+  padding: 8px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ppt-chat-result__status,
+.ppt-chat-result__file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.ppt-chat-result__file span {
+  overflow-wrap: anywhere;
+}
+.ppt-chat-result p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,708 @@
+/* Boundary: Workbench Renderer broker-report layout and visual presentation only. */
+
+.research-repository-page .broker-reports-page {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px clamp(20px, 4vw, 56px) 28px;
+  overflow: hidden;
+}
+
+.research-repository-page .broker-reports-toolbar {
+  display: flex;
+  width: min(100%, 1160px);
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 auto;
+}
+
+.research-repository-page .broker-reports-search {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 12px;
+  color: var(--cw-text-muted);
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-sm);
+}
+
+.research-repository-page .broker-reports-search:focus-within {
+  border-color: var(--cw-accent);
+  box-shadow: 0 0 0 3px var(--cw-focus-ring);
+}
+
+.research-repository-page .broker-reports-search input {
+  min-width: 80px;
+  height: 30px;
+  flex: 1;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.research-repository-page .broker-reports-search input::placeholder {
+  color: var(--cw-text-muted);
+}
+
+.research-repository-page .broker-reports-search button,
+.research-repository-page .broker-reports-refresh,
+.research-repository-page .broker-reports-history-trigger,
+.broker-reports-history-more,
+.research-repository-page .broker-reports-pagination button,
+.research-repository-page .broker-report-reader-toolbar button,
+.research-repository-page .broker-report-reader-pagination button,
+.research-repository-page .broker-report-reader-missing button {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  color: var(--cw-text);
+  cursor: pointer;
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.research-repository-page .broker-reports-search button[aria-label="清除搜索"] {
+  width: 28px;
+  min-height: 28px;
+  padding: 0;
+  color: var(--cw-text-muted);
+  background: transparent;
+  border-color: transparent;
+}
+
+.research-repository-page .broker-reports-search button[type="submit"] {
+  color: var(--cw-accent-contrast);
+  background: var(--cw-accent);
+  border-color: var(--cw-accent);
+}
+
+.research-repository-page .broker-reports-refresh {
+  min-height: 42px;
+  flex: 0 0 auto;
+  padding: 0 14px;
+}
+
+.research-repository-page .broker-reports-toolbar-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.research-repository-page .broker-reports-service-status {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  padding: 0 12px;
+  color: var(--cw-success);
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.research-repository-page .broker-reports-service-status.is-idle,
+.research-repository-page .broker-reports-service-status.is-loading,
+.research-repository-page .broker-reports-service-status.is-offline {
+  color: var(--cw-warning);
+}
+
+.research-repository-page .broker-reports-service-status.is-error {
+  color: var(--cw-danger);
+}
+
+.research-repository-page .broker-reports-search button:hover:not(:disabled),
+.research-repository-page .broker-reports-refresh:hover:not(:disabled),
+.research-repository-page .broker-reports-history-trigger:hover:not(:disabled),
+.broker-reports-history-more:hover:not(:disabled),
+.research-repository-page .broker-reports-pagination button:hover:not(:disabled),
+.research-repository-page .broker-report-reader-toolbar button:hover:not(:disabled),
+.research-repository-page .broker-report-reader-pagination button:hover:not(:disabled),
+.research-repository-page .broker-report-reader-missing button:hover:not(:disabled) {
+  border-color: var(--cw-border-strong);
+  filter: brightness(0.98);
+}
+
+.research-repository-page .broker-reports-search button:disabled,
+.research-repository-page .broker-reports-refresh:disabled,
+.research-repository-page .broker-reports-history-trigger:disabled,
+.broker-reports-history-more:disabled,
+.research-repository-page .broker-reports-pagination button:disabled,
+.research-repository-page .broker-report-reader-toolbar button:disabled,
+.research-repository-page .broker-report-reader-pagination button:disabled {
+  cursor: default;
+  opacity: 0.52;
+}
+
+.research-repository-page .broker-reports-search button:focus-visible,
+.research-repository-page .broker-reports-refresh:focus-visible,
+.research-repository-page .broker-reports-history-trigger:focus-visible,
+.broker-reports-history-more:focus-visible,
+.broker-reports-history-list button:focus-visible,
+.research-repository-page .broker-reports-pagination button:focus-visible,
+.research-repository-page .broker-report-row > button:focus-visible,
+.research-repository-page .broker-report-reader-toolbar button:focus-visible,
+.research-repository-page .broker-report-reader-pagination button:focus-visible,
+.research-repository-page .broker-report-reader-missing button:focus-visible {
+  outline: 2px solid var(--cw-accent);
+  outline-offset: 2px;
+}
+
+.research-repository-page .broker-reports-skeleton {
+  width: min(100%, 1160px);
+  margin: 0 auto;
+}
+
+.research-repository-page .broker-reports-status,
+.research-repository-page .broker-reports-empty {
+  width: min(100%, 1160px);
+  padding: 16px;
+  margin: 0 auto;
+  color: var(--cw-text-muted);
+  text-align: center;
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-sm);
+}
+
+.research-repository-page .broker-reports-status.is-offline {
+  color: var(--cw-warning);
+}
+
+.research-repository-page .broker-reports-status.is-error {
+  color: var(--cw-danger);
+}
+
+.research-repository-page .broker-report-list-viewport {
+  width: min(100%, 1160px);
+  min-height: 0;
+  flex: 1;
+  margin: 0 auto;
+  overflow: auto;
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-md);
+  box-shadow: 0 10px 30px rgb(24 24 27 / 4%);
+}
+
+.research-repository-page .broker-report-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.research-repository-page .broker-report-list-spacer {
+  pointer-events: none;
+}
+
+.research-repository-page .broker-reports-sentinel {
+  height: 1px;
+}
+
+.research-repository-page .broker-report-row {
+  border-bottom: 1px solid var(--cw-border);
+}
+
+.research-repository-page .broker-report-row:last-child {
+  border-bottom: 0;
+}
+
+.research-repository-page .broker-report-row > button {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: 34px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  cursor: pointer;
+  text-align: left;
+  background: transparent;
+}
+
+.research-repository-page .broker-report-row > button:hover {
+  background: var(--cw-surface-subtle);
+}
+
+.research-repository-page .broker-report-file-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  color: var(--cw-accent);
+  background: var(--cw-accent-soft);
+  border-radius: 8px;
+  place-items: center;
+}
+
+.research-repository-page .broker-report-primary {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.research-repository-page .broker-report-primary strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.research-repository-page .broker-report-metadata,
+.research-repository-page .broker-report-secondary {
+  color: var(--cw-text-muted);
+  font-size: 11px;
+}
+
+.research-repository-page .broker-report-metadata {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.research-repository-page .broker-report-secondary {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.research-repository-page .broker-report-secondary small {
+  font-size: 10px;
+}
+
+.research-repository-page .broker-report-downloaded,
+.research-repository-page .broker-report-reader-downloaded {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--cw-success);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.research-repository-page .broker-reports-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  border-top: 1px solid var(--cw-border);
+}
+
+.research-repository-page .broker-report-reader,
+.research-repository-page .broker-report-reader-missing {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.research-repository-page .broker-report-reader-toolbar {
+  display: grid;
+  min-height: 52px;
+  flex: 0 0 auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 8px clamp(20px, 4vw, 56px);
+  background: var(--cw-surface-elevated);
+  border-bottom: 1px solid var(--cw-border);
+}
+
+.research-repository-page .broker-report-reader-title {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.research-repository-page .broker-report-reader-title strong,
+.research-repository-page .broker-report-reader-title small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.research-repository-page .broker-reports-history {
+  position: relative;
+}
+
+.research-repository-page .broker-reports-history-trigger {
+  min-height: 42px;
+  padding: 0 14px;
+}
+
+.broker-reports-history-popover {
+  display: flex;
+  width: min(380px, calc(100vw - 40px));
+  max-height: min(520px, calc(100vh - 150px));
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border);
+  border-radius: 12px;
+  box-shadow: var(--cw-shadow-float);
+}
+
+.broker-reports-history-title {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--cw-border);
+  font-size: 14px;
+}
+
+.broker-reports-history-list {
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.broker-reports-history-list li {
+  border-bottom: 1px solid var(--cw-border);
+}
+
+.broker-reports-history-list button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  text-align: left;
+  background: transparent;
+}
+
+.broker-reports-history-list button:hover {
+  background: var(--cw-surface-subtle);
+}
+
+.broker-reports-history-list span {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.broker-reports-history-list strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.broker-reports-history-list small {
+  color: var(--cw-text-muted);
+  font-size: 11px;
+}
+
+.broker-reports-history-message,
+.broker-reports-history-complete {
+  padding: 20px 16px;
+  margin: 0;
+  color: var(--cw-text-muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+.broker-reports-history-message button {
+  margin-top: 8px;
+  color: var(--cw-accent);
+  cursor: pointer;
+  background: transparent;
+}
+
+.broker-reports-history-more {
+  min-height: 38px;
+  margin: 10px 16px;
+}
+
+.research-repository-page .broker-report-reader-title small {
+  color: var(--cw-text-muted);
+  font-size: 11px;
+}
+
+.research-repository-page .broker-report-reader-stage {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.research-repository-page .broker-report-reader-content {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px;
+  overflow: auto;
+  background: var(--cw-surface-muted);
+}
+
+.research-repository-page .broker-report-reader-content > p {
+  color: var(--cw-text-muted);
+}
+
+.research-repository-page .broker-report-reader-loading {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.research-repository-page .broker-report-loading-card {
+  display: flex;
+  width: min(360px, calc(100% - 48px));
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 32px;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgb(8 18 30 / 8%);
+}
+
+.research-repository-page .broker-report-loading-card p {
+  margin: 0;
+  color: var(--cw-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.research-repository-page .broker-report-loading-card small {
+  color: var(--cw-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.research-repository-page .broker-report-reader-progress {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border: none;
+  border-radius: 999px;
+  background: var(--cw-border);
+}
+
+.research-repository-page .broker-report-reader-progress::-webkit-progress-bar {
+  background: var(--cw-border);
+  border-radius: 999px;
+}
+
+.research-repository-page .broker-report-reader-progress::-webkit-progress-value {
+  background: var(--cw-accent, #2563eb);
+  border-radius: 999px;
+  transition: width 200ms ease;
+}
+
+.research-repository-page .broker-report-pdf-page {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+.research-repository-page .broker-report-pdf-page-slot {
+  display: flex;
+  width: min(100%, 960px);
+  aspect-ratio: 210 / 297;
+  flex: 0 0 auto;
+  align-self: center;
+  justify-content: center;
+}
+
+.research-repository-page .broker-report-pdf-page canvas {
+  max-width: 100%;
+  background: white;
+  box-shadow: 0 12px 32px rgb(8 18 30 / 18%);
+}
+
+.research-repository-page .broker-report-pdf-surface {
+  position: relative;
+}
+
+/* Mirrors pdfjs-dist/web/pdf_viewer.css `.textLayer` rules: the TextLayer
+   positions spans through these custom properties, so dropping any of them
+   skews the selection overlay away from the painted glyphs. */
+.research-repository-page .broker-report-pdf-surface .textLayer {
+  color-scheme: only light;
+  position: absolute;
+  text-align: initial;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  z-index: 0;
+  --min-font-size: 1;
+  --user-unit: 1;
+  --total-scale-factor: calc(var(--scale-factor) * var(--user-unit));
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.research-repository-page .broker-report-pdf-surface .textLayer :is(span, br) {
+  position: absolute;
+  color: transparent;
+  cursor: text;
+  white-space: pre;
+  transform-origin: 0% 0%;
+  user-select: text;
+}
+
+.research-repository-page .broker-report-pdf-surface .textLayer > :not(.markedContent),
+.research-repository-page .broker-report-pdf-surface .textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.research-repository-page .broker-report-pdf-surface .textLayer .markedContent {
+  display: contents;
+}
+
+.research-repository-page .broker-report-pdf-surface .textLayer ::selection {
+  color: transparent;
+  background: rgb(37 99 235 / 32%);
+}
+
+.research-repository-page .broker-report-reader-pagination {
+  display: flex;
+  min-height: 48px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--cw-surface-elevated);
+  border-top: 1px solid var(--cw-border);
+}
+
+.research-repository-page .broker-report-reader-pagination button {
+  width: 30px;
+  padding: 0;
+}
+
+.research-repository-page .broker-report-reader-pagination span {
+  min-width: 68px;
+  color: var(--cw-text-muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+.research-repository-page .broker-report-reader-missing {
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--cw-text-muted);
+}
+
+.research-repository-page .broker-report-reader-missing p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .research-repository-page .broker-report-row > button {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+  }
+
+  .research-repository-page .broker-report-file-icon {
+    grid-row: 1 / span 2;
+  }
+
+  .research-repository-page .broker-report-primary {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .research-repository-page .broker-report-secondary {
+    display: flex;
+    grid-row: 2;
+    grid-column: 2;
+    justify-items: start;
+    gap: 8px;
+    white-space: normal;
+  }
+
+  .research-repository-page .broker-report-downloaded {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+  }
+}
+
+@media (max-width: 760px) {
+  .research-repository-page .broker-reports-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .research-repository-page .broker-reports-refresh {
+    align-self: flex-end;
+    min-height: 34px;
+  }
+
+  .research-repository-page .broker-reports-toolbar-actions {
+    justify-content: flex-end;
+  }
+}
+
+:root[data-theme^="catalyst"] .research-repository-page .broker-reports-search {
+  background: var(--cw-surface-subtle);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-md);
+}
+
+:root[data-theme^="catalyst"] .research-repository-page .broker-reports-search:focus-within {
+  background: var(--cw-surface);
+  border-color: var(--cw-border-strong);
+}
+
+:root[data-theme^="catalyst"] .research-repository-page .broker-report-row > button {
+  border-radius: var(--cw-radius-md);
+  transition: background-color var(--cw-snap);
+}
+
+:root[data-theme^="catalyst"] .research-repository-page .broker-report-row > button:hover {
+  background: var(--cw-hover);
+}
+
+:root[data-theme^="catalyst"] .research-repository-page .broker-report-file-icon {
+  color: var(--cw-text-muted);
+  background: var(--cw-surface-subtle);
+  border-radius: var(--cw-radius-md);
+}
+
+:root[data-theme^="catalyst"] .research-repository-page .broker-report-downloaded {
+  color: var(--cw-success);
+  background: color-mix(in srgb, var(--cw-success) 11%, var(--cw-surface));
+  border-radius: 999px;
+}

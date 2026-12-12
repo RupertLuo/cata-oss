@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe; defines structured inputs and quality gates for legal-entity mutation pages, not customer facts, legal advice, Catalyst UI, server behavior, or rendering implementation.",
+  "recipe_id": "legal-entity-mutation-sequence",
+  "top_level_family": "transaction-structure-and-sources-uses",
+  "status": "validated-forward-test",
+  "decision_job": "Show how a verified ownership structure changes across legally distinct steps, why each mutation is required, how consideration is funded, and which approval or completion condition allows the next state.",
+  "trigger": {
+    "all": [
+      "two-or-more-verified-legal-states",
+      "stable-entity-identifiers-across-states",
+      "at-least-one-add-remove-transfer-merge-or-dissolve-operation"
+    ],
+    "prefer_when": [
+      "red-chip-or-vie-restructuring",
+      "cross-border-ownership-change",
+      "mirror-down-or-shareholder-rollover",
+      "multi-step-merger-carve-out-or-control-transfer"
+    ],
+    "reject_when": [
+      "single-final-state-only",
+      "unverified-legal-relationships",
+      "no-state-changing-operation"
+    ]
+  },
+  "selector": {
+    "selection_priority": 100,
+    "all": [
+      {"path": "recipe_signals.state_count", "operator": "gte", "value": 2},
+      {"path": "recipe_signals.operation_count", "operator": "gte", "value": 1},
+      {"path": "recipe_signals.stable_entity_ids", "operator": "eq", "value": true},
+      {"path": "recipe_signals.verified_legal_relationships", "operator": "eq", "value": true}
+    ],
+    "reject": [
+      {"path": "recipe_signals.final_state_only", "operator": "eq", "value": true}
+    ]
+  },
+  "required_inputs": [
+    {
+      "field": "sequence_id",
+      "type": "string",
+      "required": true,
+      "purpose": "Keep every state and operation in one restructuring sequence."
+    },
+    {
+      "field": "states",
+      "type": "array",
+      "required": true,
+      "purpose": "Declare ordered legal states with stable entities and ownership edges."
+    },
+    {
+      "field": "operations",
+      "type": "array",
+      "required": true,
+      "purpose": "Declare mutations between adjacent states, consideration, approvals, tax, FX, and completion conditions."
+    },
+    {
+      "field": "open_decisions",
+      "type": "array",
+      "required": true,
+      "purpose": "Expose unresolved legal, tax, valuation, funding, or timing questions."
+    },
+    {
+      "field": "source_ids",
+      "type": "array",
+      "required": true,
+      "purpose": "Trace every legal relationship and operation to user-provided or verified sources."
+    }
+  ],
+  "evidence_contract": {
+    "hero_evidence": "One stable ownership tree with explicit state deltas and numbered legal operations.",
+    "supporting_zones": [
+      "step-rationale-and-legal-effect",
+      "consideration-and-source-of-funds",
+      "approval-tax-fx-and-completion-conditions",
+      "open-decisions-or-go-pause-gate"
+    ],
+    "source_display": [
+      "state-source-locator",
+      "operation-source-locator",
+      "as-of-date",
+      "legal-structure-qualification"
+    ]
+  },
+  "slot_contract": [
+    {
+      "slot_id": "title",
+      "role": "takeaway-title",
+      "required": true,
+      "capacity": {
+        "max_chars": 42
+      }
+    },
+    {
+      "slot_id": "step_header",
+      "role": "sequence-step-and-state-label",
+      "required": true,
+      "capacity": {
+        "max_chars": 32
+      }
+    },
+    {
+      "slot_id": "hero",
+      "role": "ownership-tree-and-state-delta",
+      "required": true,
+      "capacity": {
+        "max_entities": 14,
+        "max_edges": 18
+      }
+    },
+    {
+      "slot_id": "operation_delta",
+      "role": "added-removed-transferred-or-dissolved-elements",
+      "required": true,
+      "capacity": {
+        "max_operations_per_page": 3
+      }
+    },
+    {
+      "slot_id": "decision",
+      "role": "rationale-consideration-and-conditions-rail",
+      "required": true,
+      "capacity": {
+        "max_chars": 260
+      }
+    },
+    {
+      "slot_id": "sources",
+      "role": "source-as-of-date-and-qualification",
+      "required": true,
+      "capacity": {
+        "max_chars": 180
+      }
+    }
+  ],
+  "composition": {
+    "canvas_ratio": "16:9",
+    "reading_path": "step-header-to-ownership-tree-to-highlighted-delta-to-right-condition-rail-to-next-state",
+    "silhouette": "large-stable-ownership-tree-plus-narrow-condition-rail-and-step-band",
+    "visual_center": "changed-ownership-edge-or-entity-in-the-main-tree",
+    "connection_form": "ownership-edges-plus-numbered-mutation-arrows-plus-state-continuity",
+    "primary_area_share": 0.7,
+    "secondary_area_share": 0.3,
+    "sequence_rules": [
+      "keep-unchanged-entities-in-stable-positions",
+      "use-one-color-for-added-elements-and-one-mark-for-removed-elements",
+      "show-consideration-flow-separately-from-ownership-flow",
+      "repeat-base-tree-only-when-it-proves-state-continuity",
+      "make-final-state-visually-distinct-from-intermediate-steps"
+    ]
+  },
+  "density_budget": {
+    "mode": "finance-dense",
+    "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980},
+    "quantified_facts": {
+      "min": 8,
+      "target": 12
+    },
+    "min_supporting_zones": 3,
+    "content_occupancy": {
+      "min": 0.75,
+      "max": 0.88
+    }
+  },
+  "financial_integrity_gates": [
+    {
+      "gate_id": "stable-entity-ids",
+      "rule": "The same legal entity uses the same ID in every state; creation, renaming, merger, and dissolution are explicit operations."
+    },
+    {
+      "gate_id": "state-continuity",
+      "rule": "Every operation links adjacent states and the prior completed state equals the next starting state."
+    },
+    {
+      "gate_id": "ownership-sum",
+      "rule": "When ownership_complete is true, declared incoming ownership for each owned entity sums to 100% within display tolerance."
+    },
+    {
+      "gate_id": "consideration-source",
+      "rule": "Cash consideration includes amount, currency, payer, payee, and non-empty source_of_funds."
+    },
+    {
+      "gate_id": "approvals-and-tax",
+      "rule": "Every state-changing operation declares approvals_or_filings and tax_or_fx_effect, including explicit not-applicable reasons."
+    },
+    {
+      "gate_id": "source-traceability",
+      "rule": "Every state and operation cites at least one source ID or remains qualified and blocked."
+    }
+  ],
+  "fallbacks": [
+    {
+      "condition": "only-one-verified-state",
+      "recipe_id": "transaction-structure-and-sources-uses"
+    },
+    {
+      "condition": "terms-primary-and-structure-secondary",
+      "recipe_id": "deal-term-mechanics-matrix"
+    },
+    {
+      "condition": "legal-relationships-unverified",
+      "recipe_id": "pause-for-source-closure"
+    }
+  ],
+  "diversity_signature": {
+    "silhouette": "stable-tree-plus-delta-highlights-plus-condition-rail",
+    "reading_path": "state-label-to-tree-to-delta-to-conditions",
+    "hero_evidence": "ownership-tree-mutation",
+    "visual_center": "changed-edge-or-entity",
+    "connection_form": "legal-ownership-and-consideration-flows"
+  },
+  "qa_checks": [
+    "all-entity-labels-readable-at-100-percent-zoom",
+    "connectors-do-not-cross-entity-labels",
+    "added-and-removed-elements-distinguishable-without-color-only",
+    "ownership-and-consideration-arrows-use-different-legends",
+    "every-step-shows-completion-condition-and-next-state",
+    "source-and-as-of-date-visible-or-in-speaker-notes"
+  ]
+}

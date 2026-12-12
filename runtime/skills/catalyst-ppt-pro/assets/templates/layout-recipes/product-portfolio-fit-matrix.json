@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe; defines finance inputs and quality gates for product portfolio comparison matrices, not customer products, commercial advice, Catalyst product code, or rendering implementation.",
+  "recipe_id": "product-portfolio-fit-matrix",
+  "top_level_family": "full-width-analytic-matrix",
+  "status": "validated-forward-test",
+  "decision_job": "Compare three or more products on the same clinical or commercial dimensions, then connect product fit, service intensity, pricing, margin, and mix to a portfolio-level value conclusion.",
+  "trigger": {
+    "all": [
+      "three-or-more-products",
+      "five-or-more-common-comparison-dimensions",
+      "unit-economics-available-by-product"
+    ],
+    "prefer_when": ["product-tiering", "case-or-customer-fit", "pricing-margin-and-mix-comparison"],
+    "reject_when": ["qualitative-feature-list-only", "fewer-than-three-products", "dimensions-not-comparable"]
+  },
+  "selector": {
+    "selection_priority": 110,
+    "all": [
+      {"path": "recipe_signals.product_count", "operator": "gte", "value": 3},
+      {"path": "recipe_signals.comparison_dimension_count", "operator": "gte", "value": 5},
+      {"path": "recipe_signals.unit_economics_by_product", "operator": "eq", "value": true},
+      {"path": "recipe_signals.mix_data_available", "operator": "eq", "value": true}
+    ],
+    "reject": [
+      {"path": "recipe_signals.qualitative_only", "operator": "eq", "value": true}
+    ]
+  },
+  "required_inputs": [
+    {"field": "products", "type": "array", "required": true, "purpose": "Declare stable product IDs, display labels, and product-level values."},
+    {"field": "dimensions", "type": "array", "required": true, "purpose": "Declare shared row definitions, units, hierarchy, and display rules."},
+    {"field": "mix_metrics", "type": "array", "required": true, "purpose": "Declare volume, revenue, and gross-profit mix by product."},
+    {"field": "decision_implications", "type": "array", "required": true, "purpose": "State portfolio roles, upgrade path, and cannibalization questions."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace product attributes, pricing, margin, and mix."}
+  ],
+  "evidence_contract": {
+    "hero_evidence": "A full-width product-by-dimension matrix with consistent row semantics, explicit units, and highlighted economic differences.",
+    "supporting_zones": ["product-role-and-fit", "pricing-margin-and-delivery-rows", "volume-revenue-and-gross-profit-mix-band", "portfolio-decision-summary"],
+    "source_display": ["as-of-date", "price-and-margin-period", "mix-period", "source-locators"]
+  },
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-takeaway-title", "required": true, "capacity": {"max_chars": 48, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "product-fit-and-economics-matrix", "required": true, "capacity": {"min_products": 3, "max_products": 5, "min_rows": 5, "max_rows": 11}},
+    {"slot_id": "mix_band", "role": "volume-revenue-and-gross-profit-mix", "required": true, "capacity": {"max_products": 5}},
+    {"slot_id": "decision", "role": "portfolio-role-upgrade-and-cannibalization-summary", "required": true, "capacity": {"max_chars": 190}},
+    {"slot_id": "sources", "role": "source-period-unit-and-methodology", "required": true, "capacity": {"max_chars": 180}}
+  ],
+  "composition": {
+    "canvas_ratio": "16:9",
+    "reading_path": "single-line-title-to-full-width-matrix-by-row-to-bottom-mix-band-to-portfolio-decision",
+    "silhouette": "dominant-full-width-matrix-over-four-or-five-product-economics-band",
+    "visual_center": "unit-economics-and-mix-rows-with-highlighted-premium-product-column",
+    "connection_form": "shared-row-and-column-comparison-grid-plus-product-mix-band",
+    "primary_area_share": 0.76,
+    "secondary_area_share": 0.24,
+    "table_rules": [
+      "center-comparison-matrix-text-horizontally-and-vertically",
+      "use-at-least-15px-body-and-16px-header-at-1600x900",
+      "keep-row-definitions-stable-across-continuation-pages",
+      "highlight-one-product-or-exception-column-without-obscuring-gridlines",
+      "keep-the-title-on-one-line-when-readable"
+    ]
+  },
+  "density_budget": {
+    "mode": "finance-dense",
+    "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980},
+    "quantified_facts": {"min": 12, "target": 24},
+    "min_supporting_zones": 3,
+    "content_occupancy": {"min": 0.8, "max": 0.9},
+    "typography": {"title_single_line_preferred": true, "matrix_body_min_px_at_1600x900": 15, "matrix_header_min_px_at_1600x900": 16}
+  },
+  "financial_integrity_gates": [
+    {"gate_id": "matrix-completeness", "rule": "Every product has a value or explicit not-available state for every required dimension."},
+    {"gate_id": "unit-consistency", "rule": "Comparable numeric rows use one unit, currency, period, and decimal convention."},
+    {"gate_id": "mix-sum", "rule": "Each declared complete mix metric sums to 100% within display tolerance."},
+    {"gate_id": "margin-price-period", "rule": "ASP, margin, and mix rows use disclosed and compatible periods."},
+    {"gate_id": "product-role-evidence", "rule": "Portfolio role and complexity coverage are supported by declared product attributes or qualified."},
+    {"gate_id": "source-traceability", "rule": "Every numeric row and material qualitative claim cites source IDs."}
+  ],
+  "fallbacks": [
+    {"condition": "only-two-products", "recipe_id": "before-after-and-transition-path"},
+    {"condition": "economics-unavailable", "recipe_id": "full-width-analytic-matrix"},
+    {"condition": "dimensions-not-comparable", "recipe_id": "pause-for-dimension-normalization"}
+  ],
+  "diversity_signature": {
+    "silhouette": "full-width-product-matrix-over-economics-band",
+    "reading_path": "row-wise-comparison-then-down-to-mix-and-decision",
+    "hero_evidence": "product-fit-and-unit-economics-matrix",
+    "visual_center": "economic-rows-and-premium-product-column",
+    "connection_form": "shared-comparison-grid-and-mix-contribution-band"
+  },
+  "qa_checks": [
+    "title-is-one-line-or-has-an-explicit-two-line-exception",
+    "all-matrix-cell-text-is-horizontally-and-vertically-centered",
+    "matrix-body-font-is-at-least-15px-and-header-at-least-16px-at-1600x900",
+    "no-cell-wrap-obscures-product-to-dimension-comparison",
+    "volume-revenue-and-gross-profit-mix-each-sum-to-100-percent",
+    "source-period-unit-and-currency-are-visible"
+  ]
+}

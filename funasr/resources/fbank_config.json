@@ -1,0 +1,21 @@
+{
+  "FrameExtractionOptions": {
+    "sample_freq": 16000,
+    "frame_shift_ms": 10.0,
+    "frame_length_ms": 25.0,
+    "dither": 0.0,
+    "pre_emphasis_coefficient": 0.97,
+    "remove_dc_offset": true,
+    "window_type": "povey",
+    "round_to_power_of_two": true,
+    "snip_edges": true
+  },
+  "MelBanksOptions": {
+    "num_bins": 80,
+    "low_freq": 20.0,
+    "high_freq": 0.0
+  },
+  "use_log_fbank": true,
+  "use_power": true,
+  "mean_normalize": true
+}

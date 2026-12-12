@@ -1,0 +1,17 @@
+# Boundary: Optional host packaging metadata for complex-structure-diagram; QCC remains capability-discovered, not a package dependency.
+schema_version = 2
+skill_id = "complex-structure-diagram"
+version = "1.1.1"
+required_capability = "skill.complex-structure-diagram"
+
+[runtime]
+files = [
+  "agents/openai.yaml",
+  "references/diagram-patterns.md",
+  "references/judgment-rules.md",
+  "references/schema.md",
+  "references/source-rules.md",
+  "templates/extraction-prompt.md",
+  "templates/imagegen-prompt.md",
+  "templates/render-spec.md",
+]

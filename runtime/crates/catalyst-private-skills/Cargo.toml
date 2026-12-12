@@ -1,0 +1,47 @@
+[package]
+name = "catalyst-private-skills"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+base64 = "0.22"
+chacha20poly1305 = "0.10"
+catalyst-package-catalog = { path = "../catalyst-package-catalog" }
+catalyst-document-runtime = { path = "../catalyst-document-runtime" }
+clap = { version = "4", features = ["derive"] }
+codex-extension-api = { path = "../../../codex/codex-rs/ext/extension-api" }
+codex-skills-extension = { path = "../../../codex/codex-rs/ext/skills" }
+codex-tools = { path = "../../../codex/codex-rs/tools" }
+ed25519-dalek = "2"
+fs2 = "0.4"
+hex = "0.4"
+hpke = { version = "0.13", default-features = false, features = ["std", "x25519"] }
+rand = "0.9"
+rand_core = { version = "0.6", features = ["getrandom"] }
+semver = "1"
+secrecy = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+sha2 = "0.10"
+tar = "0.4"
+thiserror = "2"
+tokio = { version = "1", features = ["sync"] }
+toml = "0.9"
+tracing = "0.1"
+walkdir = "2"
+zeroize = "1.8"
+zstd = "0.13"
+
+[target.'cfg(windows)'.dependencies]
+# Keep Codex's ConPTY RawHandle type aligned with std when this crate is built alone.
+winapi = { version = "0.3.9", features = ["std"] }
+
+[dev-dependencies]
+proc-macro2 = "1"
+rand_chacha = "0.3"
+syn = { version = "2", features = ["full", "visit"] }
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt", "time"] }

@@ -1,0 +1,223 @@
+/* Boundary: preview-file tab strip; viewer-specific controls remain inside DocumentPreview. */
+
+.conversation-preview-tabs,
+.conversation-preview-tabs [data-catalyst-tabs-root] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.conversation-preview-tab-strip {
+  flex: 0 0 46px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--cw-border);
+  display: flex;
+  height: 46px;
+  align-items: center;
+  min-width: 0;
+}
+
+.conversation-preview-tab-list {
+  display: flex;
+  flex: 1;
+  height: 100%;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 4px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 0;
+  background: transparent;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  user-select: none;
+  -webkit-app-region: no-drag;
+}
+
+.conversation-preview-tab-list[data-dragging="true"],
+.conversation-preview-tab-list[data-dragging="true"] * {
+  cursor: grabbing;
+}
+
+.conversation-preview-tab-scroll {
+  display: grid;
+  flex: 0 0 22px;
+  place-items: center;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.conversation-preview-tab-scroll:hover:enabled {
+  background: var(--cw-surface-muted);
+}
+
+.conversation-preview-tab-scroll:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.conversation-preview-tab-item {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  max-width: min(220px, 100%);
+  min-width: min(96px, 100%);
+  border: 1px solid transparent;
+  border-radius: 7px;
+}
+
+.conversation-preview-tab-item:has([aria-selected="true"]) {
+  border-color: transparent;
+  background: var(--cw-surface-muted);
+}
+
+.conversation-preview-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding: 6px 4px 6px 9px;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--cw-text-muted);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.conversation-preview-tab .file-type-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+.conversation-preview-tab > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conversation-preview-tab[aria-selected="true"] {
+  color: var(--cw-text);
+}
+
+.conversation-preview-tab:focus-visible,
+.conversation-preview-tab-close:focus-visible {
+  outline: 2px solid var(--cw-accent);
+  outline-offset: -2px;
+}
+
+.conversation-preview-tab-close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+}
+
+.conversation-preview-tab-close:hover {
+  background: var(--cw-surface-subtle);
+  color: var(--cw-text);
+}
+
+.conversation-preview-viewer {
+  flex: 1;
+  min-height: 0;
+}
+
+.conversation-preview-tab-menu {
+  min-width: 220px;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 6px;
+  border: 1px solid var(--cw-border);
+  border-radius: 9px;
+  background: var(--cw-surface-elevated);
+  box-shadow: var(--cw-shadow-float);
+}
+
+.conversation-preview-tab-menu [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--cw-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.conversation-preview-tab-menu [role="separator"] {
+  margin: 6px 2px;
+  border-top: 1px solid var(--cw-border);
+}
+
+.conversation-preview-tab-menu-label {
+  padding: 5px 10px;
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+
+.conversation-preview-tab-menu [role="menuitem"]:hover {
+  background: var(--cw-surface-subtle);
+}
+
+.conversation-preview-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 180px;
+  height: 100%;
+  margin: 0;
+  color: var(--cw-text-muted);
+  font-size: 13px;
+}
+.conversation-preview-open-default {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: 6px;
+  padding: 6px 10px;
+  color: var(--cw-text-muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.conversation-preview-tab-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3px;
+  padding-left: 4px;
+}
+.conversation-preview-empty strong { color: var(--cw-text); font-size: 16px; }
+.conversation-preview-empty button { color: var(--cw-accent); cursor: pointer; }
+.conversation-preview-tab > svg { flex-shrink: 0; }

@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UpdateStatusResponse",
+  "type": "object",
+  "required": [
+    "currentVersion",
+    "state"
+  ],
+  "properties": {
+    "currentVersion": {
+      "type": "string"
+    },
+    "errorCode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recovery": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/UpdateRecoverySnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "release": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/UpdateReleaseSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "state": {
+      "$ref": "#/definitions/UpdateLifecycleStateSnapshot"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "UpdateLifecycleStateSnapshot": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "checking",
+        "available",
+        "downloading",
+        "downloaded",
+        "waitingForIdle",
+        "readyToInstall",
+        "installing",
+        "failed"
+      ]
+    },
+    "UpdateRecoveryOutcome": {
+      "type": "string",
+      "enum": [
+        "committed",
+        "rolledBack"
+      ]
+    },
+    "UpdateRecoverySnapshot": {
+      "type": "object",
+      "required": [
+        "occurredAt",
+        "outcome",
+        "releaseId",
+        "version"
+      ],
+      "properties": {
+        "occurredAt": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "outcome": {
+          "$ref": "#/definitions/UpdateRecoveryOutcome"
+        },
+        "releaseId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UpdateReleaseSnapshot": {
+      "type": "object",
+      "required": [
+        "assetLength",
+        "assetSha256",
+        "assetSha512",
+        "mandatory",
+        "manifestKeyId",
+        "manifestLength",
+        "manifestSha256",
+        "manifestSignature",
+        "minimumSupportedVersion",
+        "releaseId",
+        "releaseNotes",
+        "releaseStatus",
+        "signingPolicy",
+        "signingSubject",
+        "sourceCommit",
+        "version"
+      ],
+      "properties": {
+        "assetLength": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        },
+        "assetSha256": {
+          "type": "string"
+        },
+        "assetSha512": {
+          "type": "string"
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "manifestKeyId": {
+          "type": "string"
+        },
+        "manifestLength": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        },
+        "manifestSha256": {
+          "type": "string"
+        },
+        "manifestSignature": {
+          "type": "string"
+        },
+        "minimumSupportedVersion": {
+          "type": "string"
+        },
+        "releaseId": {
+          "type": "string"
+        },
+        "releaseNotes": {
+          "type": "string"
+        },
+        "releaseStatus": {
+          "type": "string"
+        },
+        "signingPolicy": {
+          "type": "string"
+        },
+        "signingSubject": {
+          "type": "string"
+        },
+        "sourceCommit": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "research-plan/1.0",
+  "objective": "Test whether household-expenditure evidence supports FPL market and return conclusions.",
+  "research_questions": [{"question_id": "rq-core", "question": "What do BLS, EIA, regulatory, and company evidence jointly support?", "core": true}],
+  "scope": {
+    "inclusions": ["2024 BLS household expenditure and EIA residential revenue evidence"],
+    "exclusions": ["investment approval without project-level cost, cash-flow, and access data"],
+    "geography": "United States, with Florida and the FPL service territory distinguished",
+    "customer": "residential consumer units and utility customer accounts, kept distinct",
+    "payer": "residential electricity customers",
+    "focal_entity": "FPL within the US residential retail electricity market",
+    "observation_period": "2024 baseline; 2025-2029 financial and 2025-2030 market forecasts",
+    "as_of": "2026-09-07",
+    "units": "nominal USD million, consumer units, customer accounts, and percent"
+  },
+  "decision_use": {"audience": ["researcher", "strategy reviewer"], "purpose": "bound supported market, growth, and return conclusions"},
+  "authorization": {"sources": "public and user-provided", "constraints": "no paid access or new human data"},
+  "effort": {"level": "monograph-scale", "bounds": "accepted questions only"},
+  "human_data_policy": {"new_collection": "prohibited", "existing_material": "provenance-bound"},
+  "evidence_standards": {
+    "original_reading": true,
+    "independent_corroboration": "key data and conclusions",
+    "citations": "full identity and exact locator",
+    "freshness": "claim-purpose relative"
+  },
+  "source_strategy": {
+    "families": ["official survey", "administrative data", "regulatory", "company filing"],
+    "acquisition": "reuse verified originals and calculations from the accepted market fixture"
+  },
+  "stopping_rules": {"core_gaps": "block", "non_core_gaps": "bound explicitly", "completion": "every core question has verified support or is blocked"},
+  "assumptions": {
+    "general": ["consumer units and utility customer accounts are not interchangeable"],
+    "market": {
+      "growth": {"value": "base-case fixture input", "basis": "verified source and calculation ledger"},
+      "share": {"value": "base-case fixture input", "basis": "verified source and calculation ledger"},
+      "price": {"value": "base-case fixture input", "basis": "verified source and calculation ledger"},
+      "cost": {"value": "base-case fixture input", "basis": "verified source and calculation ledger"},
+      "timing": {"value": "base-case fixture input", "basis": "verified source and calculation ledger"},
+      "competition": {"value": "base-case fixture input", "basis": "verified source and calculation ledger"},
+      "applicability": "applicable"
+    }
+  },
+  "requirements": [{"requirement_id": "joint-core", "description": "Reconcile the evidence populations and block unsupported returns.", "core": true}],
+  "methods": [{"method_id": "joint-evidence-synthesis", "applicability": "applicable", "rationale": "The question depends on survey, administrative, regulatory, and company evidence.", "question_ids": ["rq-core"]}],
+  "workstreams": [{"workstream_id": "academic-market-joint", "owner": "deep-research", "completion_condition": "One reviewed report with supported claims and blocked core gaps.", "question_ids": ["rq-core"], "requirement_ids": ["joint-core"], "dependencies": []}],
+  "challenge": {"status": "PASS", "summary": "Population, access, and market-size-to-value substitutions were repaired before approval."},
+  "planning_trace": {
+    "question_candidates": ["What do BLS, EIA, regulatory, and company evidence jointly support?"],
+    "finer": {
+      "feasible": "the accepted fixtures retain the original inputs and calculations",
+      "interesting": "population definitions change market and return interpretation",
+      "novel": "the joint chain tests academic and market evidence in one report",
+      "ethical": "public aggregate evidence only",
+      "relevant": "answers the requested FPL market and return decision"
+    },
+    "socratic_challenge": ["Do not equate consumer units with customer accounts or market size with value."],
+    "architect_blueprint": "One shared evidence chain with bidirectional Analysis/Modeling repair and independent review.",
+    "market_analysis_advice_before_confirmation": ["Keep EIA revenue as the share denominator and distinguish local access from national concentration."],
+    "market_modeling_advice_before_confirmation": ["Recompute both TAM paths and keep project-level return gaps blocking."],
+    "devils_advocate": {
+      "finding": "Different populations and local access constraints could be averaged away.",
+      "repair": "Keep separate units, denominators, negative returns, and blocked core gaps.",
+      "recheck": "PASS"
+    }
+  }
+}

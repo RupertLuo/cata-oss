@@ -1,0 +1,29 @@
+/* Boundary: update component-owned presentation. */
+
+.desktop-update-tag {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 6px 9px;
+  margin: 5px 2px 0;
+  color: var(--cw-rail-text);
+  cursor: pointer;
+  background: color-mix(in srgb, var(--cw-rail-accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cw-rail-accent) 38%, transparent);
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.desktop-update-tag:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--cw-rail-accent) 24%, transparent);
+}
+
+.desktop-update-tag:disabled {
+  cursor: default;
+  opacity: 0.78;
+}
+

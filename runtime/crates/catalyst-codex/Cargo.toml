@@ -1,0 +1,58 @@
+[package]
+name = "catalyst-codex"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+default = []
+test-support = ["catalyst-runtime/test-support"]
+
+[dependencies]
+getrandom = "0.3"
+base64 = "0.22"
+zeroize = "1.8"
+catalyst-runtime = { path = "../catalyst-runtime" }
+anyhow = "1"
+catalyst-auth-client = { path = "../catalyst-auth-client" }
+catalyst-auth-protocol = { path = "../catalyst-auth-protocol" }
+clap = { version = "4", features = ["derive"] }
+dialoguer = "0.12"
+codex-arg0 = { path = "../../../codex/codex-rs/arg0" }
+codex-config = { path = "../../../codex/codex-rs/config" }
+codex-core = { path = "../../../codex/codex-rs/core" }
+codex-home = { path = "../../../codex/codex-rs/codex-home" }
+codex-protocol = { path = "../../../codex/codex-rs/protocol" }
+codex-tui = { path = "../../../codex/codex-rs/tui" }
+codex-utils-sensitive-string = { path = "../../../codex/codex-rs/utils/sensitive-string" }
+codex-utils-cli = { path = "../../../codex/codex-rs/utils/cli" }
+serde_json = "1"
+secrecy = "0.10"
+supports-color = "3"
+tokio = { version = "1", features = ["rt", "sync"] }
+toml = "0.9"
+
+[dev-dependencies]
+codex-extension-api = { path = "../../../codex/codex-rs/ext/extension-api" }
+catalyst-runtime = { path = "../catalyst-runtime", features = ["test-support"] }
+codex-otel = { path = "../../../codex/codex-rs/otel" }
+codex-rollout-trace = { path = "../../../codex/codex-rs/rollout-trace" }
+codex-utils-output-truncation = { path = "../../../codex/codex-rs/utils/output-truncation" }
+ed25519-dalek = "2"
+hex = "0.4"
+pretty_assertions = "1"
+semver = "1"
+serde_yaml = "0.9"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "net", "rt"] }
+wiremock = "0.6"
+catalyst-credentials = { path = "../catalyst-credentials", features = ["test-support"] }
+catalyst-private-skills = { path = "../catalyst-private-skills" }
+catalyst-provider-core = { path = "../catalyst-provider-core" }
+chrono = { version = "0.4", features = ["serde"] }
+codex-keyring-store = { path = "../../../codex/codex-rs/keyring-store" }
+codex-login = { path = "../../../codex/codex-rs/login" }
+futures = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+url = "2"

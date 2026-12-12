@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TurnInputsListResponse",
+  "type": "object",
+  "required": [
+    "inputs"
+  ],
+  "properties": {
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/TurnInputSnapshot"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "TurnAttachmentEntryKindSnapshot": {
+      "type": "string",
+      "enum": [
+        "file",
+        "directory"
+      ]
+    },
+    "TurnAttachmentKindSnapshot": {
+      "type": "string",
+      "enum": [
+        "file",
+        "image"
+      ]
+    },
+    "TurnAttachmentSnapshot": {
+      "type": "object",
+      "required": [
+        "kind",
+        "name",
+        "path"
+      ],
+      "properties": {
+        "entryKind": {
+          "$ref": "#/definitions/TurnAttachmentEntryKindSnapshot"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TurnAttachmentSnapshot"
+          }
+        },
+        "kind": {
+          "$ref": "#/definitions/TurnAttachmentKindSnapshot"
+        },
+        "name": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TurnInputSnapshot": {
+      "type": "object",
+      "required": [
+        "attachments",
+        "clientRequestId",
+        "threadId",
+        "turnId"
+      ],
+      "properties": {
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TurnAttachmentSnapshot"
+          }
+        },
+        "clientRequestId": {
+          "type": "string"
+        },
+        "threadId": {
+          "type": "string"
+        },
+        "turnId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

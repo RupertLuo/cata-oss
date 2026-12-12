@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe; defines structured inputs and quality gates for issue-impact-resolution pages, not customer facts, audit conclusions, Catalyst UI, server behavior, or rendering implementation.",
+  "recipe_id": "issue-impact-resolution-ledger",
+  "top_level_family": "risk-heatmap-and-decision-conditions",
+  "status": "validated-forward-test",
+  "decision_job": "Convert due-diligence findings into an auditable closure ledger that shows evidence, statement and quantified impact, remediation, owner, due date, and the decision gate affected.",
+  "trigger": {
+    "all": [
+      "three-or-more-distinct-issues",
+      "issue-level-evidence-or-fact-summary",
+      "issue-level-resolution-owner-and-timing"
+    ],
+    "prefer_when": [
+      "financial-or-legal-due-diligence",
+      "audit-adjustment-or-scope-closure",
+      "transaction-readiness-workplan",
+      "board-or-investment-committee-condition-tracking"
+    ],
+    "reject_when": [
+      "probability-impact-ranking-is-primary",
+      "fewer-than-three-issues",
+      "no-resolution-owner-or-due-date"
+    ]
+  },
+  "selector": {
+    "selection_priority": 100,
+    "all": [
+      {"path": "recipe_signals.issue_count", "operator": "gte", "value": 3},
+      {"path": "recipe_signals.issue_level_evidence", "operator": "eq", "value": true},
+      {"path": "recipe_signals.resolution_owner_due_date", "operator": "eq", "value": true}
+    ],
+    "reject": [
+      {"path": "recipe_signals.probability_impact_ranking_primary", "operator": "eq", "value": true}
+    ]
+  },
+  "required_inputs": [
+    {
+      "field": "issues",
+      "type": "array",
+      "required": true,
+      "purpose": "Declare issue, evidence, impact, resolution, owner, date, status, and decision gate."
+    },
+    {
+      "field": "impact_currency",
+      "type": "string-or-null",
+      "required": true,
+      "purpose": "Lock the display currency for quantified financial impacts."
+    },
+    {
+      "field": "impact_period",
+      "type": "string-or-null",
+      "required": true,
+      "purpose": "Lock the reporting period or explain mixed periods per issue."
+    },
+    {
+      "field": "status_legend",
+      "type": "array",
+      "required": true,
+      "purpose": "Define open, in-progress, closed, blocked, and qualified states."
+    },
+    {
+      "field": "source_ids",
+      "type": "array",
+      "required": true,
+      "purpose": "Trace issue evidence and impact values."
+    }
+  ],
+  "evidence_contract": {
+    "hero_evidence": "A ranked issue ledger with explicit evidence, financial impact, resolution, owner, timing, and decision gate columns.",
+    "supporting_zones": [
+      "portfolio-level-exposure-summary",
+      "status-and-severity-legend",
+      "closure-or-go-pause-summary",
+      "methodology-and-source-footnote"
+    ],
+    "source_display": [
+      "issue-source-locator",
+      "impact-period-and-currency",
+      "as-of-date",
+      "unquantified-impact-qualification"
+    ]
+  },
+  "slot_contract": [
+    {
+      "slot_id": "title",
+      "role": "takeaway-title",
+      "required": true,
+      "capacity": {
+        "max_chars": 42
+      }
+    },
+    {
+      "slot_id": "hero",
+      "role": "issue-impact-resolution-ledger",
+      "required": true,
+      "capacity": {
+        "max_rows": 8,
+        "required_columns": 8
+      }
+    },
+    {
+      "slot_id": "exposure_summary",
+      "role": "quantified-and-unquantified-exposure-summary",
+      "required": true,
+      "capacity": {
+        "max_chars": 160
+      }
+    },
+    {
+      "slot_id": "status_legend",
+      "role": "status-severity-and-qualification-legend",
+      "required": true,
+      "capacity": {
+        "max_items": 6
+      }
+    },
+    {
+      "slot_id": "decision",
+      "role": "closure-go-pause-and-next-action-summary",
+      "required": true,
+      "capacity": {
+        "max_chars": 220
+      }
+    },
+    {
+      "slot_id": "sources",
+      "role": "source-period-currency-and-methodology",
+      "required": true,
+      "capacity": {
+        "max_chars": 200
+      }
+    }
+  ],
+  "composition": {
+    "canvas_ratio": "16:9",
+    "reading_path": "title-to-ranked-ledger-rows-to-impact-columns-to-resolution-owner-date-to-bottom-decision-summary",
+    "silhouette": "dominant-full-width-ledger-plus-top-exposure-strip-and-bottom-decision-band",
+    "visual_center": "impact-and-resolution-columns-for-highest-priority-open-issue",
+    "connection_form": "row-wise-evidence-to-impact-to-resolution-closure-chain",
+    "primary_area_share": 0.78,
+    "secondary_area_share": 0.22,
+    "table_rules": [
+      "rank-open-and-blocking-issues-first",
+      "freeze-column-semantics-across-continuation-pages",
+      "use-severity-color-only-as-secondary-encoding",
+      "right-align-numeric-impact-values",
+      "distinguish-not-quantified-from-zero-and-not-applicable",
+      "split-after-eight-issues-by-workstream"
+    ]
+  },
+  "density_budget": {
+    "mode": "finance-dense",
+    "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 1050},
+    "quantified_facts": {
+      "min": 8,
+      "target": 14
+    },
+    "min_supporting_zones": 3,
+    "content_occupancy": {
+      "min": 0.78,
+      "max": 0.9
+    }
+  },
+  "financial_integrity_gates": [
+    {
+      "gate_id": "unknown-not-zero",
+      "rule": "not_quantified and unknown impacts never contain a numeric zero; not_applicable includes a reason."
+    },
+    {
+      "gate_id": "impact-tieout",
+      "rule": "Quantified revenue and profit impacts include value, unit, period, currency, fact ID, and derivation or source."
+    },
+    {
+      "gate_id": "owner-due-date",
+      "rule": "Every open, in-progress, blocked, or qualified issue has an accountable owner and due date."
+    },
+    {
+      "gate_id": "evidence-source",
+      "rule": "Every issue cites at least one source ID and a locator or remains blocked."
+    },
+    {
+      "gate_id": "resolution-closes-gap",
+      "rule": "The resolution states a testable deliverable that closes the evidence gap; generic monitoring is insufficient."
+    },
+    {
+      "gate_id": "decision-gate-link",
+      "rule": "Every issue states the approval, signing, valuation, audit, integration, or payment gate it affects."
+    }
+  ],
+  "fallbacks": [
+    {
+      "condition": "probability-impact-ranking-primary",
+      "recipe_id": "risk-heatmap-and-decision-conditions"
+    },
+    {
+      "condition": "one-or-two-issues-only",
+      "recipe_id": "single-risk-decision-page"
+    },
+    {
+      "condition": "no-owner-or-due-date",
+      "recipe_id": "pause-for-remediation-plan"
+    }
+  ],
+  "diversity_signature": {
+    "silhouette": "full-width-ledger-with-summary-strips",
+    "reading_path": "row-wise-evidence-impact-resolution-closure",
+    "hero_evidence": "issue-impact-resolution-ledger",
+    "visual_center": "highest-priority-open-impact-row",
+    "connection_form": "semantic-table-columns-and-status-gates"
+  },
+  "qa_checks": [
+    "all-ledger-columns-readable-at-100-percent-zoom",
+    "no-row-wrap-obscures-issue-to-impact-link",
+    "numeric-values-use-one-currency-unit-and-period-convention",
+    "not-quantified-not-applicable-and-zero-are-visually-distinct",
+    "every-open-issue-has-owner-date-and-decision-gate",
+    "continuation-pages-repeat-column-definitions-and-summary-context",
+    "source-and-methodology-visible-or-in-speaker-notes"
+  ]
+}

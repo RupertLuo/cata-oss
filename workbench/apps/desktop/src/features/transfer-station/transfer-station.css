@@ -1,0 +1,386 @@
+/* Boundary: global transfer-station presentation owned by this feature. */
+
+.transfer-station {
+  position: fixed;
+  z-index: 22;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.transfer-station:active {
+  cursor: grabbing;
+}
+
+.transfer-station-trigger-wrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+}
+
+.transfer-station .transfer-station-glass-icons {
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.transfer-station-trigger {
+  color: var(--cw-accent-contrast);
+  cursor: inherit;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.transfer-station-trigger:focus-visible {
+  outline: 2px solid var(--cw-focus-ring);
+  outline-offset: 2px;
+  border-radius: 1.25em;
+}
+
+.transfer-station.is-drop-active .transfer-station-trigger {
+  transform: scale(1.0909);
+}
+
+.transfer-station-count {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  display: grid;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  color: var(--cw-accent-contrast);
+  background: var(--cw-accent);
+  border: 2px solid var(--cw-surface-elevated);
+  border-radius: 999px;
+  font-size: 7.5px;
+  font-weight: 760;
+  line-height: 1;
+  place-items: center;
+}
+
+.transfer-station-preparing {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  width: 7px;
+  height: 7px;
+  background: var(--cw-accent);
+  border: 2px solid var(--cw-surface-elevated);
+  border-radius: 50%;
+  animation: transfer-station-pulse 1.3s ease-in-out infinite;
+}
+
+.transfer-station-drop-error {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  display: flex;
+  width: max-content;
+  max-width: 220px;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  color: var(--cw-danger);
+  background: var(--cw-surface-elevated);
+  border: 1px solid color-mix(in srgb, var(--cw-danger) 30%, var(--cw-border));
+  border-radius: 7px;
+  box-shadow: var(--cw-shadow-float);
+  font-size: 10px;
+}
+
+.transfer-station-drop-error button {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  padding: 0;
+  color: currentColor;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  font: inherit;
+  place-items: center;
+}
+
+.transfer-station-drop-error button:hover {
+  background: color-mix(in srgb, var(--cw-danger) 9%, transparent);
+}
+
+.transfer-station-popover {
+  width: min(340px, calc(100vw - 92px));
+  max-height: min(460px, 72vh);
+  overflow: hidden;
+  color: var(--cw-text);
+  background: color-mix(in srgb, var(--cw-surface-elevated) 96%, transparent);
+  border: 1px solid var(--cw-border);
+  border-radius: 16px;
+  box-shadow: var(--cw-shadow-float);
+  backdrop-filter: blur(20px);
+  animation: transfer-station-enter 140ms ease-out;
+}
+
+.transfer-station-popover-header {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 13px;
+  border-bottom: 1px solid var(--cw-border);
+}
+
+.transfer-station-popover-header > span:first-child {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+
+.transfer-station-popover-header strong {
+  font-size: 12px;
+  font-weight: 680;
+}
+
+.transfer-station-popover-header small {
+  color: var(--cw-text-muted);
+  font-size: 10px;
+}
+
+.transfer-station-clear,
+.transfer-station-clear-confirm button,
+.transfer-station-item-actions button {
+  display: grid;
+  height: 27px;
+  padding: 0 8px;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 10px;
+  place-items: center;
+}
+
+.transfer-station-clear:hover,
+.transfer-station-clear-confirm button:hover,
+.transfer-station-item-actions button:hover {
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+  border-color: var(--cw-border);
+}
+
+.transfer-station-clear:focus-visible,
+.transfer-station-clear-confirm button:focus-visible,
+.transfer-station-item-actions button:focus-visible {
+  outline: 2px solid var(--cw-focus-ring);
+  outline-offset: 1px;
+}
+
+.transfer-station-clear-confirm {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.transfer-station-clear-confirm button:first-of-type {
+  color: var(--cw-danger);
+}
+
+.transfer-station-list {
+  max-height: calc(min(460px, 72vh) - 84px);
+  padding: 5px;
+  overflow: auto;
+}
+
+.transfer-station-list-content {
+  min-height: 100%;
+}
+
+.transfer-station-virtual-spacer {
+  width: 1px;
+  pointer-events: none;
+}
+
+.transfer-station-virtual-item {
+  padding-bottom: 2px;
+}
+
+.transfer-station-item {
+  display: grid;
+  grid-template-columns: 31px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 7px 6px 7px 8px;
+  border-radius: 10px;
+}
+
+.transfer-station-item:hover {
+  background: var(--cw-surface-muted);
+}
+
+.transfer-station-item.is-ready {
+  cursor: grab;
+}
+
+.transfer-station-item.is-ready:active {
+  cursor: grabbing;
+}
+
+.transfer-station-source-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  color: var(--cw-accent);
+  background: color-mix(in srgb, var(--cw-accent-soft) 76%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cw-accent) 16%, var(--cw-border));
+  border-radius: 9px;
+  place-items: center;
+}
+
+.transfer-station-item.is-failed .transfer-station-source-icon {
+  color: var(--cw-danger);
+  background: color-mix(in srgb, var(--cw-danger) 8%, transparent);
+  border-color: color-mix(in srgb, var(--cw-danger) 22%, var(--cw-border));
+}
+
+.transfer-station-item-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.transfer-station-item-copy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 620;
+}
+
+.transfer-station-item-copy small {
+  color: var(--cw-text-muted);
+  font-size: 9px;
+}
+
+.transfer-station-item-error {
+  overflow: hidden;
+  color: var(--cw-danger);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9px;
+}
+
+.transfer-station-composer-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: var(--cw-danger);
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.transfer-station-composer-error > span {
+  min-width: 0;
+}
+
+.transfer-station-composer-error button {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  padding: 0;
+  color: currentColor;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  place-items: center;
+}
+
+.transfer-station-composer-error button:hover {
+  background: color-mix(in srgb, var(--cw-danger) 9%, transparent);
+}
+
+.transfer-station-item-actions {
+  display: flex;
+  align-items: center;
+  opacity: 0;
+}
+
+.transfer-station-item:hover .transfer-station-item-actions,
+.transfer-station-item:focus-within .transfer-station-item-actions,
+.transfer-station-item.is-failed .transfer-station-item-actions {
+  opacity: 1;
+}
+
+.transfer-station-item-actions button {
+  width: 27px;
+  padding: 0;
+}
+
+.transfer-station-pagination {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-top: 1px solid var(--cw-border);
+}
+
+.transfer-station-pagination small {
+  min-width: 42px;
+  color: var(--cw-text-muted);
+  font-size: 9px;
+  text-align: center;
+}
+
+.transfer-station-pagination button {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  place-items: center;
+}
+
+.transfer-station-pagination button:hover:not(:disabled) {
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+  border-color: var(--cw-border);
+}
+
+.transfer-station-pagination button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.transfer-station-pagination button:focus-visible {
+  outline: 2px solid var(--cw-focus-ring);
+  outline-offset: 1px;
+}
+
+@keyframes transfer-station-pulse {
+  50% { opacity: 0.35; transform: scale(0.82); }
+}
+
+@keyframes transfer-station-enter {
+  from { opacity: 0; transform: translateX(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transfer-station-trigger,
+  .transfer-station-preparing,
+  .transfer-station-popover {
+    animation: none;
+    transition: none;
+  }
+}

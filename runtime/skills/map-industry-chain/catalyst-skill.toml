@@ -1,0 +1,17 @@
+schema_version = 2
+skill_id = "map-industry-chain"
+version = "1.2.0"
+required_capability = "skill.map-industry-chain"
+dependencies = []
+
+[runtime]
+files = [
+  "agents/openai.yaml",
+  "assets/documents-profile.json",
+  "assets/docx-profile.yaml",
+  "examples/format-fixture.md",
+  "references/fact_review_contract.md",
+  "references/industry-map-methodology.md",
+  "references/word_delivery_format.md",
+  "scripts/verify-content-approval.mjs",
+]

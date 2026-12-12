@@ -1,0 +1,121 @@
+[data-catalyst-field] {
+  display: grid;
+  gap: 6px;
+}
+
+[data-catalyst-input],
+[data-catalyst-textarea],
+[data-catalyst-number-input] {
+  font: inherit;
+}
+
+[data-catalyst-checkbox],
+[data-catalyst-radio] {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--cw-canvas);
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+}
+
+[data-catalyst-checkbox] {
+  border-radius: 4px;
+}
+
+[data-catalyst-radio] {
+  border-radius: 50%;
+}
+
+[data-catalyst-checkbox][data-checked],
+[data-catalyst-checkbox][data-indeterminate],
+[data-catalyst-radio][data-checked] {
+  background: var(--cw-accent);
+  border-color: var(--cw-accent);
+}
+
+[data-catalyst-checkbox-indicator][data-unchecked],
+[data-catalyst-radio-indicator][data-unchecked] {
+  display: none;
+}
+
+[data-catalyst-checkbox-indicator]::before {
+  display: block;
+  width: 7px;
+  height: 4px;
+  border-bottom: 1.5px solid currentcolor;
+  border-left: 1.5px solid currentcolor;
+  content: "";
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+[data-catalyst-checkbox][data-indeterminate]
+  [data-catalyst-checkbox-indicator]::before {
+  width: 7px;
+  height: 0;
+  border-left: 0;
+  transform: none;
+}
+
+[data-catalyst-radio-indicator]::before {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: currentcolor;
+  border-radius: 50%;
+  content: "";
+}
+
+[data-catalyst-checkbox]:focus-visible,
+[data-catalyst-radio]:focus-visible,
+[data-catalyst-switch]:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--cw-accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+[data-catalyst-checkbox][data-disabled],
+[data-catalyst-radio][data-disabled],
+[data-catalyst-switch][data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+[data-catalyst-switch] {
+  display: inline-flex;
+  width: 34px;
+  height: 20px;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 2px;
+  background: var(--cw-border-strong);
+  border-radius: 999px;
+  transition: background-color 140ms ease;
+}
+
+[data-catalyst-switch][data-checked] {
+  background: var(--cw-accent);
+}
+
+[data-catalyst-switch-thumb] {
+  width: 16px;
+  height: 16px;
+  background: var(--cw-canvas);
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 20%);
+  transition: transform 140ms ease;
+}
+
+[data-catalyst-switch-thumb][data-checked] {
+  transform: translateX(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-catalyst-switch],
+  [data-catalyst-switch-thumb] {
+    transition-duration: 0ms;
+  }
+}

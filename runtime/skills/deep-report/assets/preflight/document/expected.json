@@ -1,0 +1,25 @@
+{
+  "title_metadata": [
+    "完整文件能力固定小樣",
+    "副標題：標題區與正文能力驗證",
+    "日期：2026-09-10",
+    "範圍：固定文件小樣"
+  ],
+  "manual_heading": "1. 中文、公式與引用",
+  "chinese_marker": "固定中文標記：文件能力驗證通過。",
+  "ending_marker": "固定結束標記：全部內容均須保留。",
+  "reference_title": "Evidence for a Fixed Document Fixture",
+  "figure_caption": "圖 1. 固定中文圖表：甲乙兩組比較。來源：固定文件小樣。",
+  "table_caption": "表 1. 固定中文長表。來源：固定文件小樣。",
+  "citation_author": "Zhang&Li,2024",
+  "formula_markers": ["E=mc2", "n∑"],
+  "table_markers": [
+    "編號指標基準結果單位備註",
+    "01樣本甲100112點第一列固定內容",
+    "11長欄位一110122點長表內容不可被裁切或漏列",
+    "24續頁四123135點表頭須在續頁保持可讀"
+  ],
+  "table_rows": 25,
+  "table_columns": 6,
+  "minimum_pages": 2
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe; defines normalized valuation ranges, price anchors, and quality gates, not customer valuations, investment advice, Catalyst product code, or rendering implementation.",
+  "recipe_id": "valuation-football-field-and-price-bridge",
+  "top_level_family": "valuation-axis-and-football-field",
+  "status": "validated-forward-test",
+  "decision_job": "Compare three to six normalized valuation methods on one common per-share value axis, anchor them to current and transaction prices, and state the premium, overlap, dispersion, and decision implication without visually overstating precision.",
+  "trigger": {
+    "all": [
+      "three-or-more-normalized-valuation-methods",
+      "low-and-high-value-available-for-each-method",
+      "common-currency-unit-and-valuation-date",
+      "at-least-one-price-anchor"
+    ],
+    "prefer_when": [
+      "trading-comps-precedents-and-dcf-comparison",
+      "offer-price-or-current-price-needs-context",
+      "board-or-investment-committee-valuation-range"
+    ],
+    "reject_when": [
+      "enterprise-value-and-equity-value-are-not-reconciled",
+      "currencies-dates-or-per-share-units-are-incompatible",
+      "only-one-valuation-result-is-available"
+    ]
+  },
+  "selector": {
+    "selection_priority": 125,
+    "all": [
+      {"path": "recipe_signals.valuation_method_count", "operator": "gte", "value": 3},
+      {"path": "recipe_signals.method_ranges_available", "operator": "eq", "value": true},
+      {"path": "recipe_signals.common_currency_unit_date", "operator": "eq", "value": true},
+      {"path": "recipe_signals.price_anchor_count", "operator": "gte", "value": 1}
+    ],
+    "reject": [
+      {"path": "recipe_signals.ev_equity_unreconciled", "operator": "eq", "value": true},
+      {"path": "recipe_signals.incompatible_valuation_basis", "operator": "eq", "value": true}
+    ]
+  },
+  "required_inputs": [
+    {"field": "valuation_context", "type": "object", "required": true, "purpose": "Lock the subject, valuation date, common currency, per-share unit, current price, and visible axis bounds."},
+    {"field": "valuation_methods", "type": "array", "required": true, "purpose": "Declare each normalized method, low value, central value, high value, basis, and source."},
+    {"field": "price_anchors", "type": "array", "required": true, "purpose": "Declare current price, unaffected price, offer price, or other decision anchors and calculated premiums."},
+    {"field": "normalization", "type": "array", "required": true, "purpose": "Explain conversions from enterprise value, currency, share count, valuation date, or method-specific basis into the common axis."},
+    {"field": "decision_implications", "type": "array", "required": true, "purpose": "State overlap, dispersion, premium, method dependence, and the resulting decision condition."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace every valuation range, anchor, normalization input, and market price."}
+  ],
+  "evidence_contract": {
+    "hero_evidence": "A common horizontal per-share value axis carrying one aligned low-to-high range per valuation method, with central markers and direct price-anchor lines.",
+    "supporting_zones": [
+      "method-assumption-and-basis-table",
+      "current-price-and-offer-premium-rail",
+      "range-overlap-and-dispersion-summary",
+      "decision-and-method-dependence-implication"
+    ],
+    "source_display": ["valuation-date", "currency-and-per-share-unit", "method-basis", "market-price-time-stamp", "normalization-source"]
+  },
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-valuation-takeaway", "required": true, "capacity": {"max_chars": 52, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "common-axis-valuation-football-field", "required": true, "capacity": {"min_methods": 3, "max_methods": 6, "max_anchors": 3}},
+    {"slot_id": "method_table", "role": "method-basis-range-and-central-value", "required": true, "capacity": {"max_rows": 6, "max_columns": 5}},
+    {"slot_id": "anchor_rail", "role": "current-price-offer-price-and-premium", "required": true, "capacity": {"max_anchors": 3, "max_metrics": 5}},
+    {"slot_id": "decision", "role": "overlap-dispersion-method-dependence-and-decision", "required": true, "capacity": {"max_chars": 220}},
+    {"slot_id": "sources", "role": "source-date-currency-unit-and-normalization-basis", "required": true, "capacity": {"max_chars": 220}}
+  ],
+  "alignment_contract": {
+    "grid_anchors": ["module-title-and-method-label-left-edge", "shared-value-axis-start-and-end", "right-anchor-rail-left-edge"],
+    "shared_baselines": ["football-field-and-anchor-rail-top", "method-table-and-decision-zone-bottom"],
+    "space_use": "The common axis and method ranges occupy the dominant central field; row spacing and the right anchor rail expand to the full body height without a decorative bottom void.",
+    "whitespace_reason": null
+  },
+  "composition": {
+    "canvas_ratio": "16:9",
+    "reading_path": "single-line-title-to-common-price-axis-to-method-ranges-to-price-anchor-rail-to-method-table-and-decision",
+    "silhouette": "wide-horizontal-football-field-with-narrow-anchor-rail-and-full-width-method-basis-band",
+    "visual_center": "overlap-between-method-ranges-and-offer-price-anchor",
+    "connection_form": "shared-value-axis-with-range-bars-central-markers-and-vertical-price-anchors",
+    "primary_area_share": 0.72,
+    "secondary_area_share": 0.28,
+    "layout_rules": [
+      "use-one-common-axis-for-every-method-and-anchor",
+      "encode-range-length-by-value-not-by-text-width",
+      "show-central-values-with-markers-not-separate-kpi-cards",
+      "keep-method-labels-and-range-values-on-one-line",
+      "keep-title-on-one-line-when-readable"
+    ]
+  },
+  "density_budget": {
+    "mode": "finance-dense",
+    "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980},
+    "quantified_facts": {"min": 16, "target": 28},
+    "min_supporting_zones": 3,
+    "content_occupancy": {"min": 0.79, "max": 0.9},
+    "typography": {"title_single_line_preferred": true, "method_label_min_px_at_1600x900": 16, "table_body_min_px_at_1600x900": 15, "footnote_min_px_at_1600x900": 10}
+  },
+  "financial_integrity_gates": [
+    {"gate_id": "common-axis", "rule": "Every valuation range and price anchor uses the declared common per-share currency, unit, valuation date, and axis scale."},
+    {"gate_id": "range-order", "rule": "For every method, low value is less than or equal to central value, which is less than or equal to high value."},
+    {"gate_id": "axis-coverage", "rule": "The declared axis minimum and maximum contain every displayed method range and price anchor without clipping."},
+    {"gate_id": "premium-discount-tieout", "rule": "Every displayed premium or discount equals anchor price divided by the declared reference price minus one within display tolerance."},
+    {"gate_id": "ev-equity-normalization", "rule": "Enterprise-value methods disclose net debt, non-controlling interest, associates, investments, diluted shares, and other bridge items used to reach per-share equity value, or declare them not applicable."},
+    {"gate_id": "basis-consistency", "rule": "Method periods, metrics, currencies, share counts, and valuation dates are consistent or explicitly normalized before comparison."},
+    {"gate_id": "source-traceability", "rule": "Every range, anchor, market price, and normalization input cites a declared source ID."}
+  ],
+  "fallbacks": [
+    {"condition": "only-one-method-or-point-value", "recipe_id": "financial-trend-and-driver-bridge"},
+    {"condition": "enterprise-to-equity-is-the-primary-question", "recipe_id": "return-corridor-and-value-bridge"},
+    {"condition": "basis-cannot-be-normalized", "recipe_id": "pause-for-valuation-normalization"}
+  ],
+  "diversity_signature": {
+    "silhouette": "wide-horizontal-football-field-with-narrow-anchor-rail-and-bottom-method-band",
+    "reading_path": "left-labels-to-common-axis-ranges-to-right-anchor-rail-to-bottom-basis-check",
+    "hero_evidence": "normalized-low-central-high-ranges-on-one-per-share-axis",
+    "visual_center": "range-overlap-around-the-offer-price-anchor",
+    "connection_form": "common-value-axis-range-bars-central-dots-and-vertical-price-lines"
+  },
+  "qa_checks": [
+    "title-is-one-line-or-has-an-explicit-two-line-exception",
+    "every-method-range-and-price-anchor-uses-the-same-axis",
+    "low-central-high-order-and-axis-coverage-recalculate",
+    "price-anchor-premiums-and-discounts-recalculate",
+    "method-labels-range-values-and-axis-ticks-do-not-wrap-or-overlap",
+    "method-table-text-is-horizontally-and-vertically-centered",
+    "source-date-currency-unit-and-valuation-basis-are-visible",
+    "football-field-and-anchor-rail-share-top-and-bottom-baselines"
+  ]
+}

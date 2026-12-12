@@ -1,0 +1,54 @@
+packages:
+  - apps/*
+  - office/engine/apps/docs
+  - office/engine/apps/pdf
+  - office/engine/apps/sheets
+  - office/engine/apps/slides
+  - office/engine/packages/*
+linkWorkspacePackages: true
+overrides:
+  '@genoffice/docs>@tiptap/core': 3.28.0
+  '@genoffice/docs>@tiptap/extensions': 3.28.0
+  '@genoffice/docs>@tiptap/pm': 3.28.0
+  '@genoffice/docs>@tiptap/react': 3.28.0
+  '@genoffice/docs>electron': 41.7.1
+  '@genoffice/docs>@types/node': 24.13.3
+  '@genoffice/docs>vitest': 4.1.10
+  '@genoffice/pdf>electron': 41.7.1
+  '@genoffice/pdf>@types/node': 24.13.3
+  '@genoffice/sheets>@fluentui/react-icons': 2.0.333
+  '@genoffice/sheets>@univerjs/engine-formula': 0.25.1
+  '@genoffice/sheets>@univerjs/sheets': 0.25.1
+  '@genoffice/sheets>@univerjs/sheets-ui': 0.25.1
+  '@genoffice/sheets>@types/pngjs': 6.0.5
+  '@genoffice/sheets>electron': 41.7.1
+  '@genoffice/sheets>tsx': 4.23.1
+  '@genoffice/sheets>vitest': 4.1.10
+  '@genoffice/slides>electron': 41.7.1
+  '@genoffice/slides>@types/node': 24.13.3
+  '@genoffice/slides>harfbuzzjs': 1.4.0
+  '@genoffice/slides>vitest': 4.1.10
+  '@genoffice/agent-core>vitest': 4.1.10
+  '@genoffice/agent-core>@types/node': 24.13.3
+  '@genoffice/ai-provider>vitest': 4.1.10
+  '@genoffice/ai-provider>@types/node': 24.13.3
+  '@genoffice/ai-search>@genspark/cli': 1.4.2
+  '@genoffice/ai-search>vitest': 4.1.10
+  '@genoffice/docx-engine>tsx': 4.23.1
+  '@genoffice/docx-engine>vitest': 4.1.10
+  '@genoffice/electron-utils>electron': 41.7.1
+  '@genoffice/electron-utils>vitest': 4.1.10
+  '@genoffice/file-parse>vitest': 4.1.10
+  '@genoffice/i18n>vitest': 4.1.10
+  '@genoffice/office-runtime>@types/node': 24.13.3
+  '@genoffice/office-runtime>vitest': 4.1.10
+  '@genoffice/pptx-engine>vitest': 4.1.10
+  '@genoffice/pptx-render>tsx': 4.23.1
+  '@genoffice/pptx-render>vitest': 4.1.10
+  '@genoffice/project-store>vitest': 4.1.10
+  '@genoffice/project-store>@types/node': 24.13.3
+allowBuilds:
+  electron: false
+  electron-winstaller: true
+  esbuild: true
+  protobufjs: false

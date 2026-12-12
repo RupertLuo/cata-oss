@@ -1,0 +1,16 @@
+import("//webrtc.gni")
+
+rtc_static_library("catalyst_webrtc_aec") {
+  complete_static_lib = true
+  suppressed_configs += [ "//build/config/compiler:thin_archive" ]
+  sources = [
+    "catalyst_webrtc_aec.cc",
+    "catalyst_webrtc_aec.h",
+  ]
+  deps = [
+    "//api/audio:audio_processing",
+    "//api/audio:builtin_audio_processing_builder",
+    "//api/environment:environment_factory",
+    "//modules/audio_processing:audio_processing",
+  ]
+}

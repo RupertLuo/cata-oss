@@ -1,0 +1,18 @@
+# Boundary: Catalyst private-Skill packaging metadata for market-research-report; the synchronized Skill body remains authoritative.
+schema_version = 2
+skill_id = "market-research-report"
+version = "1.3.2"
+required_capability = "skill.market-research-report"
+dependencies = []
+
+[runtime]
+files = [
+  "assets/documents-profile.json",
+  "assets/docx-profile.yaml",
+  "examples/format-fixture.md",
+  "references/content_quality_rules.md",
+  "references/report_pattern_library.md",
+  "references/source_and_evidence_rules.md",
+  "references/word_delivery_format.md",
+  "references/workflow.md",
+]

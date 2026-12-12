@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProviderListResponse",
+  "type": "object",
+  "required": [
+    "defaultModel",
+    "modelProviders",
+    "searchServices"
+  ],
+  "properties": {
+    "defaultModel": {
+      "type": "string"
+    },
+    "modelProviders": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ModelProvider"
+      }
+    },
+    "searchServices": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/SearchService"
+      }
+    }
+  },
+  "definitions": {
+    "CredentialStatus": {
+      "type": "string",
+      "enum": [
+        "missing",
+        "verified",
+        "unverified",
+        "managed",
+        "environmentOverride"
+      ]
+    },
+    "Model": {
+      "type": "object",
+      "required": [
+        "displayName",
+        "id"
+      ],
+      "properties": {
+        "displayName": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      }
+    },
+    "ModelProvider": {
+      "type": "object",
+      "required": [
+        "credentialStatus",
+        "displayName",
+        "id",
+        "models",
+        "selectable"
+      ],
+      "properties": {
+        "credentialStatus": {
+          "$ref": "#/definitions/CredentialStatus"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Model"
+          }
+        },
+        "selectable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "SearchService": {
+      "type": "object",
+      "required": [
+        "credentialStatus",
+        "displayName",
+        "id"
+      ],
+      "properties": {
+        "credentialStatus": {
+          "$ref": "#/definitions/CredentialStatus"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

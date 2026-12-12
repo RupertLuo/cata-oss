@@ -1,0 +1,7 @@
+schema_version = 2
+skill_id = "interactive-visualization"
+version = "1.1.0"
+required_capability = "skill.interactive-visualization"
+
+[runtime]
+files = ["scripts/financial_chart.py", "references/financial-data-v1.md", "assets/chart.html", "scripts/check_layout.mjs", "references/layout-and-verification.md"]

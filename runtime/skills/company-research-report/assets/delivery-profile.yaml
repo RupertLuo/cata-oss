@@ -1,0 +1,51 @@
+# Boundary: Skill-owned declarative delivery configuration; not renderer implementation or business content.
+schema_version: 1
+skill_id: company-research-report
+default_delivery:
+  format: docx
+  profile: assets/docx-profile.yaml
+  generation:
+    mode: documents-skill
+    content_source: frozen-markdown
+    documents_skill_required: true
+user_override:
+  explicit_format_wins: true
+  supported_formats:
+    - docx
+    - html
+    - pdf
+    - markdown
+  unsupported_format_behavior: state limitation and deliver the closest validated supported format
+derivatives:
+  pdf:
+    source_format: html
+    method: browser-print
+    same_content_source_required: true
+evidence:
+  policy: required
+  visible_in_final_output: true
+workflow:
+  executor: scripts/workflow.mjs
+  content_status_required: content_approved
+  final_status_required: artifact_approved
+  supported_final_formats:
+    - docx
+    - html
+    - pdf
+    - markdown
+validation:
+  client_ready: required
+  actual_file_required: true
+  profile_required: true
+  documents_structural_qa_required_for_docx: true
+  docx:
+    full_page_visual_qa_required: false
+    artifact_structural_validation_schema: company-research.artifact-structural-validation.v1
+  html:
+    visual_qa_required: true
+    browser_qa_required: true
+    print_preview_required: true
+  pdf:
+    visual_qa_required: true
+    print_preview_required: true
+    page_visual_qa_required: true

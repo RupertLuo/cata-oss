@@ -1,0 +1,87 @@
+# Catalyst Open-Source Local Provider Catalog (DeepSeek-only BYOK)
+#
+# Optional override via environment variable:
+#   CATALYST_PROVIDER_CATALOG_FILE=/absolute/path/to/catalog.toml
+#
+# Supply your DeepSeek API key in the desktop app (stored in OS Keychain) or via:
+#   CATALYST_DEEPSEEK_API_KEY=sk-...
+
+version = 2
+
+[model_roles]
+compact = "deepseek/deepseek-flash"
+title = "deepseek/deepseek-flash"
+schedule_text = "deepseek/deepseek-flash"
+schedule_vision = "deepseek/deepseek-flash"
+
+[[providers]]
+id = "deepseek"
+display_name = "DeepSeek"
+base_url = "https://api.deepseek.com"
+credential_env = "CATALYST_DEEPSEEK_API_KEY"
+transport = "responses"
+policy_id = "deepseek-responses"
+
+[[providers.models]]
+id = "deepseek/deepseek-flash"
+display_name = "DeepSeek-V4.1-Flash"
+description = "Fast multimodal reasoning and agent tasks"
+upstream_model_id = "deepseek-flash"
+is_default = true
+
+[providers.models.capabilities]
+context_window = 272000
+max_output_tokens = 393216
+supports_images = true
+supports_parallel_tool_calls = true
+supports_search_tool = false
+supports_reasoning_summaries = false
+reasoning_efforts = ["high", "custom:max"]
+
+[[providers.models]]
+id = "deepseek/deepseek-v4-pro"
+display_name = "DeepSeek-V4-Pro"
+description = "Quality-first coding and agentic reasoning"
+upstream_model_id = "deepseek-v4-pro"
+
+[providers.models.capabilities]
+context_window = 272000
+max_output_tokens = 393216
+supports_images = true
+supports_parallel_tool_calls = true
+supports_search_tool = false
+supports_reasoning_summaries = false
+reasoning_efforts = ["high", "custom:max"]
+
+# Legacy IDs kept routable for saved tasks.
+[[providers.models]]
+id = "deepseek/deepseek-v4-flash"
+display_name = "DeepSeek Flash (legacy: deepseek-v4-flash)"
+description = "Fast multimodal reasoning and agent tasks"
+upstream_model_id = "deepseek-flash"
+is_default = false
+
+[providers.models.capabilities]
+context_window = 272000
+max_output_tokens = 393216
+supports_images = true
+supports_parallel_tool_calls = true
+supports_search_tool = false
+supports_reasoning_summaries = false
+reasoning_efforts = ["high", "custom:max"]
+
+[[providers.models]]
+id = "deepseek/deepseek-v4-flash-vision-exp"
+display_name = "DeepSeek Flash (legacy: deepseek-v4-flash-vision-exp)"
+description = "Fast multimodal reasoning and agent tasks"
+upstream_model_id = "deepseek-flash"
+is_default = false
+
+[providers.models.capabilities]
+context_window = 272000
+max_output_tokens = 393216
+supports_images = true
+supports_parallel_tool_calls = true
+supports_search_tool = false
+supports_reasoning_summaries = false
+reasoning_efforts = ["high", "custom:max"]

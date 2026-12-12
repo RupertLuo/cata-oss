@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>测试公众号</title>
+    <link>https://mp.weixin.qq.com</link>
+    <description>Only URLs are consumed.</description>
+    <item>
+      <title>RSS 原生标题</title>
+      <link>https://mp.weixin.qq.com/s/first-article</link>
+      <guid isPermaLink="true">https://mp.weixin.qq.com/s/first-article</guid>
+      <description>RSS 原生摘要</description>
+      <dc:creator>RSS 作者</dc:creator>
+      <media:thumbnail url="https://mmbiz.qpic.cn/native-cover" />
+      <pubDate>Thu, 16 Jul 2026 07:10:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>重复链接</title>
+      <link>https://mp.weixin.qq.com/s/first-article</link>
+      <guid>duplicate-guid</guid>
+    </item>
+    <item>
+      <title>Guid fallback</title>
+      <guid isPermaLink="true">https://mp.weixin.qq.com/s?__biz=MzA&amp;mid=1</guid>
+    </item>
+    <item>
+      <title>非微信地址</title>
+      <link>https://example.com/not-wechat</link>
+    </item>
+  </channel>
+</rss>

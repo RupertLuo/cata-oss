@@ -1,0 +1,25 @@
+{
+  "suite": "DHKEM(X25519,HKDF-SHA256)/HKDF-SHA256/ChaCha20Poly1305",
+  "release_private_key": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+  "release_public_key": "E75P6uryBMf9M1j8nAByGIHRdCeBKCJ-xnTzf3_pe20",
+  "release_key_id": "release-vector",
+  "identity": {
+    "skill_id": "skill.evidence-draft",
+    "version": "1.2.3",
+    "ciphertext_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  "required_capability": "skill.evidence-draft",
+  "data_key": "HR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0",
+  "release_envelope": {
+    "suite": "DHKEM(X25519,HKDF-SHA256)/HKDF-SHA256/ChaCha20Poly1305",
+    "key_id": "release-vector",
+    "identity": {
+      "skill_id": "skill.evidence-draft",
+      "version": "1.2.3",
+      "ciphertext_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "required_capability": "skill.evidence-draft",
+    "encapsulated_key": "GVBfQRKboT_L3430xNBnk9PEhuwPyh8hzQAqKdWmPkY",
+    "ciphertext": "8-DMi37S8tRjvFZNQjpf7BcsOKzgqfzu0KgSLDGCdiB1gC7M8V1o5KD0r9iId6OF"
+  }
+}

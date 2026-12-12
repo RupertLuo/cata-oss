@@ -1,0 +1,706 @@
+{
+  "source_inputs": [
+    "deep-research/examples/market-research-fixture/source-record.json",
+    "deep-research/examples/market-research-fixture/calculation-output.json",
+    "academic-paper/examples/composition-writing-fixture/mixed-manuscript-v3.md"
+  ],
+  "figures": [
+    {
+      "group": "market-definition",
+      "file": "figure-01-market-definition.png",
+      "caption": "Figure 1. Market definition and ecosystem boundary for the 2024 US residential electricity analysis.",
+      "manuscript_location": "## 1. 问题、定义与证据边界",
+      "source_ids": [
+        "FERC-MARKETS",
+        "FERC-ORDER-2222",
+        "NEE-2024-10K",
+        "FERC-RETAIL-BOUNDARY",
+        "EIA-861-2024",
+        "EIA-EPA-1.2"
+      ],
+      "units": [
+        "nominal USD millions",
+        "market boundary"
+      ],
+      "verification": "requires-independent-assessment"
+    },
+    {
+      "group": "history-forecast",
+      "file": "figure-02-growth.png",
+      "caption": "Figure 2. US residential revenue history (2014–2024 actual) and 2025–2030 scenarios.",
+      "manuscript_location": ": Table 1. Market Size and Forecast",
+      "source_ids": [
+        "EIA-EPA-1.2"
+      ],
+      "units": [
+        "nominal USD billions",
+        "year",
+        "percent CAGR"
+      ],
+      "verification": "requires-independent-assessment"
+    },
+    {
+      "group": "tam-sam-som",
+      "file": "figure-03-market-scope.png",
+      "caption": "Figure 3. TAM, current-territory SAM and scenario-based 2030 SOM definitions.",
+      "manuscript_location": ": Table 1. Market Size and Forecast",
+      "source_ids": [
+        "EIA-EPA-1.2",
+        "EIA-861-2024",
+        "NEE-2024-10K"
+      ],
+      "units": [
+        "nominal USD millions",
+        "2024 actual",
+        "2030 scenario"
+      ],
+      "verification": "requires-independent-assessment"
+    },
+    {
+      "group": "regions-segments",
+      "file": "figure-04-regions.png",
+      "caption": "Figure 4. 2024 regional composition and 2020–2024 ownership-segment growth.",
+      "manuscript_location": ": Table 3. Market Segmentation",
+      "source_ids": [
+        "EIA-861-2020",
+        "EIA-861-2024"
+      ],
+      "units": [
+        "percent share",
+        "2020–2024 CAGR",
+        "nominal USD millions"
+      ],
+      "verification": "requires-independent-assessment"
+    },
+    {
+      "group": "drivers-trends",
+      "file": "figure-05-drivers.png",
+      "caption": "Figure 5. Evidence-bounded driver matrix and observed/announced market trend timeline.",
+      "manuscript_location": "### Drivers and trends evidence synthesis",
+      "source_ids": [
+        "EIA-EPA-1.2",
+        "EIA-861-2020",
+        "EIA-861-2024",
+        "FERC-MARKETS",
+        "FERC-ORDER-2222",
+        "FERC-RETAIL-BOUNDARY",
+        "NEE-2024-10K",
+        "BLS-CE-2024",
+        "BLS-CE-ELECTRICITY-2024",
+        "FPL-MONARCH-2024",
+        "FPL-EV-2024",
+        "VISTRA-ENERGY-HARBOR",
+        "PCG-2024-10K",
+        "EIX-2024-10K"
+      ],
+      "units": [
+        "probability 1–5",
+        "impact 1–5",
+        "time period"
+      ],
+      "verification": "requires-independent-assessment"
+    },
+    {
+      "group": "competition",
+      "file": "figure-06-competition.png",
+      "caption": "Figure 6. National concentration, entity positioning and observed strategic groups in residential electricity.",
+      "manuscript_location": "### Competition visual synthesis",
+      "source_ids": [
+        "EIA-861-2020",
+        "EIA-861-2024",
+        "FERC-MARKETS"
+      ],
+      "units": [
+        "nominal USD millions",
+        "percent share",
+        "HHI lower bound",
+        "position score 1–10"
+      ],
+      "verification": "requires-independent-assessment"
+    },
+    {
+      "group": "customers",
+      "file": "figure-07-customers.png",
+      "caption": "Figure 7. Customer segmentation, attractiveness, journey and evidence-bounded value proposition.",
+      "manuscript_location": "### Customer evidence synthesis",
+      "source_ids": [
+        "EIA-EPA-1.2",
+        "EIA-861-2024",
+        "EIA-861-2020",
+        "FERC-MARKETS",
+        "FERC-RETAIL-BOUNDARY",
+        "NEE-2024-10K",
+        "FL-PSC-2024-0078",
+        "DUK-2024-10K",
+        "FERC-ORDER-2222",
+        "BLS-CE-2024"
+      ],
+      "units": [
+        "nominal USD millions",
+        "percent share",
+        "2020–2024 CAGR",
+        "company operating-margin proxy"
+      ],
+      "verification": "requires-independent-assessment"
+    },
+    {
+      "group": "technology",
+      "file": "figure-08-technology.png",
+      "caption": "Figure 8. Technology adoption, roadmap, barriers and analyst-judgment maturity placement.",
+      "manuscript_location": "### Technology evidence synthesis",
+      "source_ids": [
+        "NEE-2024-10K",
+        "FERC-ORDER-2222",
+        "FERC-MARKETS",
+        "FPL-MONARCH-2024",
+        "FPL-EV-2024",
+        "EIA-EPA-4.10",
+        "EIA-EPA-1.2",
+        "EIA-861-2024"
+      ],
+      "units": [
+        "percent of accounts",
+        "year",
+        "schedule/scenario status",
+        "confidence"
+      ],
+      "verification": "requires-independent-assessment"
+    },
+    {
+      "group": "regulation",
+      "file": "figure-09-regulation.png",
+      "caption": "Figure 9. Regulatory layers, operative status and region-specific Order 2222 timing.",
+      "manuscript_location": "### Regulatory evidence synthesis",
+      "source_ids": [
+        "FERC-ORDER-2222",
+        "FERC-ORDER-2222-FACT-SHEET",
+        "FERC-RETAIL-BOUNDARY",
+        "FERC-MARKETS",
+        "FL-PSC-2024-0078",
+        "NEE-2024-10K",
+        "IRS-RESIDENTIAL-CLEAN-ENERGY",
+        "USTR-SECTION-301-SOLAR-2024",
+        "EPA-POWER-PLANT-GHG-2024",
+        "EPA-POWER-PLANT-GHG-CURRENT",
+        "OMB-CPS-REPEAL-2026",
+        "SCOTUS-WV-EPA-STAY-2024"
+      ],
+      "units": [
+        "calendar date",
+        "legal status",
+        "jurisdiction"
+      ],
+      "verification": "requires-independent-assessment"
+    },
+    {
+      "group": "risk",
+      "file": "figure-10-risk.png",
+      "caption": "Figure 10. Twelve-risk probability-impact matrix with the approved three-band thresholds.",
+      "manuscript_location": ": Table 14. Risk Assessment",
+      "source_ids": [
+        "EIA-EPA-1.2",
+        "EIA-EPA-4.10",
+        "EIA-861-2024",
+        "EIA-861-2020",
+        "FERC-ORDER-2222",
+        "FL-PSC-2024-0078",
+        "NEE-2024-10K",
+        "FERC-ORDER-2222-FACT-SHEET",
+        "FPL-EV-2024",
+        "FPL-MONARCH-2024",
+        "FERC-RETAIL-BOUNDARY"
+      ],
+      "units": [
+        "probability 1–5",
+        "impact 1–5",
+        "score 1–25",
+        "1-7 low",
+        "8-14 medium",
+        "15-25 high",
+        "R1",
+        "R10",
+        "R12"
+      ],
+      "verification": "requires-independent-assessment"
+    },
+    {
+      "group": "strategy",
+      "file": "figure-11-strategy.png",
+      "caption": "Figure 11. SWOT and opportunity-positioning synthesis for the bounded FPL decision.",
+      "manuscript_location": "### Strategy visual synthesis",
+      "source_ids": [
+        "EIA-861-2024",
+        "NEE-2024-10K",
+        "FL-PSC-2024-0078",
+        "EIA-EPA-4.10",
+        "FERC-ORDER-2222",
+        "FPL-EV-2024",
+        "EIA-861-2020",
+        "FERC-MARKETS",
+        "FERC-ORDER-2222-FACT-SHEET"
+      ],
+      "units": [
+        "growth percent",
+        "relative share",
+        "attractiveness 1–5",
+        "ability to win 1–5",
+        "impact 1–5",
+        "effort 1–5",
+        "Selective Investment",
+        "Build Capabilities"
+      ],
+      "verification": "requires-independent-assessment"
+    },
+    {
+      "group": "financials",
+      "file": "figure-12-financials.png",
+      "caption": "Figure 12. Five-year revenue, growth, EBITDA, served share and ROI across three scenarios.",
+      "manuscript_location": ": Table 16. Three-Scenario Analysis",
+      "source_ids": [
+        "EIA-861-2024",
+        "NEE-2024-10K"
+      ],
+      "units": [
+        "nominal USD millions",
+        "annual growth percent",
+        "Y5 revenue",
+        "Y5 EBITDA",
+        "share",
+        "ROI",
+        "capital-cost factor"
+      ],
+      "verification": "requires-independent-assessment"
+    }
+  ],
+  "figure_table_trace": [
+    {
+      "artifact_id": "fig-1",
+      "source_data": {
+        "dataset_id": "market-research-fixture",
+        "file": "deep-research/examples/market-research-fixture/source-record.json",
+        "derived_file": "deep-research/examples/market-research-fixture/calculation-output.json",
+        "source_ids": [
+          "FERC-MARKETS",
+          "FERC-ORDER-2222",
+          "NEE-2024-10K",
+          "FERC-RETAIL-BOUNDARY",
+          "EIA-861-2024",
+          "EIA-EPA-1.2"
+        ]
+      },
+      "transformation": {
+        "script": "academic-paper/examples/composition-writing-fixture/generate_visuals.py",
+        "operation": "figure_market_definition renders retained fixture values and status labels"
+      },
+      "caption_claim": "Figure 1 把 2024 US residential boundary、四阶段 actors/roles、真实 flow direction 与 power/value capture 放在同一证据边界内。",
+      "supported_manuscript_claims": [
+        {
+          "claim": "Figure 1 把 2024 US residential boundary、四阶段 actors/roles、真实 flow direction 与 power/value capture 放在同一证据边界内。",
+          "locator": "## 1. 问题、定义与证据边界"
+        }
+      ],
+      "related_manuscript_artifacts": [
+        ": Table 1. Market Size and Forecast"
+      ],
+      "limitations": [
+        "结构位置不表示金额比例。"
+      ]
+    },
+    {
+      "artifact_id": "fig-2",
+      "source_data": {
+        "dataset_id": "market-research-fixture",
+        "file": "deep-research/examples/market-research-fixture/source-record.json",
+        "derived_file": "deep-research/examples/market-research-fixture/calculation-output.json",
+        "source_ids": [
+          "EIA-EPA-1.2"
+        ]
+      },
+      "transformation": {
+        "script": "academic-paper/examples/composition-writing-fixture/generate_visuals.py",
+        "operation": "figure_growth renders retained fixture values and status labels"
+      },
+      "caption_claim": "Figure 2 将 2014–2024 actual 与 2025–2030 scenarios 视觉分界；这项语义同步到摘要、正文、表格与结论，不能把预测柱误读为历史观察。",
+      "supported_manuscript_claims": [
+        {
+          "claim": "Figure 2 将 2014–2024 actual 与 2025–2030 scenarios 视觉分界；这项语义同步到摘要、正文、表格与结论，不能把预测柱误读为历史观察。",
+          "locator": "## 综合摘要"
+        },
+        {
+          "claim": "Figure 1–12 把该结论的边界展开为实际图形：尤其 Figure 2 的 actual/forecast 分界、Figure 10 的风险阈值和 Figure 12 的负 ROI 均与摘要、正文、表格及引文一致；图形未提供新的准入、现金流或投资证据，因此不改变“不批准扩张”的结论。",
+          "locator": "## 5. 综合结论、反证与决策边界"
+        }
+      ],
+      "related_manuscript_artifacts": [
+        ": Table 1. Market Size and Forecast"
+      ],
+      "limitations": [
+        "折线为 analyst scenarios"
+      ]
+    },
+    {
+      "artifact_id": "fig-3",
+      "source_data": {
+        "dataset_id": "market-research-fixture",
+        "file": "deep-research/examples/market-research-fixture/source-record.json",
+        "derived_file": "deep-research/examples/market-research-fixture/calculation-output.json",
+        "source_ids": [
+          "EIA-EPA-1.2",
+          "EIA-861-2024",
+          "NEE-2024-10K"
+        ]
+      },
+      "transformation": {
+        "script": "academic-paper/examples/composition-writing-fixture/generate_visuals.py",
+        "operation": "figure_market_scope renders retained fixture values and status labels"
+      },
+      "caption_claim": "Figure 3 将 2024 TAM/SAM actual 与 scenario-based 2030 SOM 分开呈现，圆面积不代表金额比例。",
+      "supported_manuscript_claims": [
+        {
+          "claim": "Figure 3 将 2024 TAM/SAM actual 与 scenario-based 2030 SOM 分开呈现，圆面积不代表金额比例。",
+          "locator": ": Table 1. Market Size and Forecast"
+        }
+      ],
+      "related_manuscript_artifacts": [
+        ": Table 1. Market Size and Forecast"
+      ],
+      "limitations": [
+        "圆面积为结构示意"
+      ]
+    },
+    {
+      "artifact_id": "fig-4",
+      "source_data": {
+        "dataset_id": "market-research-fixture",
+        "file": "deep-research/examples/market-research-fixture/source-record.json",
+        "derived_file": "deep-research/examples/market-research-fixture/calculation-output.json",
+        "source_ids": [
+          "EIA-861-2020",
+          "EIA-861-2024"
+        ]
+      },
+      "transformation": {
+        "script": "academic-paper/examples/composition-writing-fixture/generate_visuals.py",
+        "operation": "figure_regions renders retained fixture values and status labels"
+      },
+      "caption_claim": "Figure 4 同时显示 2024 区域金额/份额和 2020–2024 ownership-segment CAGR。",
+      "supported_manuscript_claims": [
+        {
+          "claim": "Figure 4 同时显示 2024 区域金额/份额和 2020–2024 ownership-segment CAGR。",
+          "locator": ": Table 3. Market Segmentation"
+        }
+      ],
+      "related_manuscript_artifacts": [
+        ": Table 2. Regional Market Breakdown",
+        ": Table 3. Market Segmentation"
+      ],
+      "limitations": [
+        "97.4825% coverage"
+      ]
+    },
+    {
+      "artifact_id": "fig-5",
+      "source_data": {
+        "dataset_id": "market-research-fixture",
+        "file": "deep-research/examples/market-research-fixture/source-record.json",
+        "derived_file": "deep-research/examples/market-research-fixture/calculation-output.json",
+        "source_ids": [
+          "EIA-EPA-1.2",
+          "EIA-861-2020",
+          "EIA-861-2024",
+          "FERC-MARKETS",
+          "FERC-ORDER-2222",
+          "FERC-RETAIL-BOUNDARY",
+          "NEE-2024-10K",
+          "BLS-CE-2024",
+          "BLS-CE-ELECTRICITY-2024",
+          "FPL-MONARCH-2024",
+          "FPL-EV-2024",
+          "VISTRA-ENERGY-HARBOR",
+          "PCG-2024-10K",
+          "EIX-2024-10K"
+        ]
+      },
+      "transformation": {
+        "script": "academic-paper/examples/composition-writing-fixture/generate_visuals.py",
+        "operation": "figure_drivers renders retained fixture values and status labels"
+      },
+      "caption_claim": "Figure 5 仅用可比的 probability/impact scores 定位 drivers，并在真实 calendar-year 轴上区分 observed 与 announced trends。",
+      "supported_manuscript_claims": [
+        {
+          "claim": "Figure 5 仅用可比的 probability/impact scores 定位 drivers，并在真实 calendar-year 轴上区分 observed 与 announced trends。",
+          "locator": "### Drivers and trends evidence synthesis"
+        }
+      ],
+      "related_manuscript_artifacts": [
+        ": Table 10. PESTLE"
+      ],
+      "limitations": [
+        "announced/ordered status"
+      ]
+    },
+    {
+      "artifact_id": "fig-6",
+      "source_data": {
+        "dataset_id": "market-research-fixture",
+        "file": "deep-research/examples/market-research-fixture/source-record.json",
+        "derived_file": "deep-research/examples/market-research-fixture/calculation-output.json",
+        "source_ids": [
+          "EIA-861-2020",
+          "EIA-861-2024",
+          "FERC-MARKETS"
+        ]
+      },
+      "transformation": {
+        "script": "academic-paper/examples/composition-writing-fixture/generate_visuals.py",
+        "operation": "figure_competition renders retained fixture values and status labels"
+      },
+      "caption_claim": "Figure 6 将 Top 10、真实 Others、单列 adjustment、Porter evidence/implication 与具名 strategic groups 放在同一全国结构视图。",
+      "supported_manuscript_claims": [
+        {
+          "claim": "Figure 6 将 Top 10、真实 Others、单列 adjustment、Porter evidence/implication 与具名 strategic groups 放在同一全国结构视图。",
+          "locator": "### Competition visual synthesis"
+        }
+      ],
+      "related_manuscript_artifacts": [
+        ": Table 4. Top 10 + Others",
+        ": Table 6. Competitive Positioning Matrix",
+        ": Table 7. Strategic Group Map",
+        ": Table 9. Porter's Five Forces"
+      ],
+      "limitations": [
+        "图中全国结构不代表地方准入。"
+      ]
+    },
+    {
+      "artifact_id": "fig-7",
+      "source_data": {
+        "dataset_id": "market-research-fixture",
+        "file": "deep-research/examples/market-research-fixture/source-record.json",
+        "derived_file": "deep-research/examples/market-research-fixture/calculation-output.json",
+        "source_ids": [
+          "EIA-EPA-1.2",
+          "EIA-861-2024",
+          "EIA-861-2020",
+          "FERC-MARKETS",
+          "FERC-RETAIL-BOUNDARY",
+          "NEE-2024-10K",
+          "FL-PSC-2024-0078",
+          "DUK-2024-10K",
+          "FERC-ORDER-2222",
+          "BLS-CE-2024"
+        ]
+      },
+      "transformation": {
+        "script": "academic-paper/examples/composition-writing-fixture/generate_visuals.py",
+        "operation": "figure_customers renders retained fixture values and status labels"
+      },
+      "caption_claim": "Figure 7 显示 bundled service 占 mapped revenue 88.7%，并把真实 size/growth/company-margin proxy、journey 与 value mapping 连起来。",
+      "supported_manuscript_claims": [
+        {
+          "claim": "Figure 7 显示 bundled service 占 mapped revenue 88.7%，并把真实 size/growth/company-margin proxy、journey 与 value mapping 连起来。",
+          "locator": "### Customer evidence synthesis"
+        }
+      ],
+      "related_manuscript_artifacts": [
+        ": Table 3. Market Segmentation"
+      ],
+      "limitations": [
+        "inference/evidence gap 不能被图形当作观测事实。"
+      ]
+    },
+    {
+      "artifact_id": "fig-8",
+      "source_data": {
+        "dataset_id": "market-research-fixture",
+        "file": "deep-research/examples/market-research-fixture/source-record.json",
+        "derived_file": "deep-research/examples/market-research-fixture/calculation-output.json",
+        "source_ids": [
+          "NEE-2024-10K",
+          "FERC-ORDER-2222",
+          "FERC-MARKETS",
+          "FPL-MONARCH-2024",
+          "FPL-EV-2024",
+          "EIA-EPA-4.10",
+          "EIA-EPA-1.2",
+          "EIA-861-2024"
+        ]
+      },
+      "transformation": {
+        "script": "academic-paper/examples/composition-writing-fixture/generate_visuals.py",
+        "operation": "figure_technology renders retained fixture values and status labels"
+      },
+      "caption_claim": "Figure 8 将 observed adoption、三段 roadmap、实际 core/infrastructure/integration stack 与 maturity evidence/confidence 分开呈现。",
+      "supported_manuscript_claims": [
+        {
+          "claim": "Figure 8 将 observed adoption、三段 roadmap、实际 core/infrastructure/integration stack 与 maturity evidence/confidence 分开呈现。",
+          "locator": "### Technology evidence synthesis"
+        }
+      ],
+      "related_manuscript_artifacts": [
+        "### Technology evidence synthesis"
+      ],
+      "limitations": [
+        "10% 是 analyst tracking threshold，不是 official forecast；maturity placement 不是采用率。"
+      ]
+    },
+    {
+      "artifact_id": "fig-9",
+      "source_data": {
+        "dataset_id": "market-research-fixture",
+        "file": "deep-research/examples/market-research-fixture/source-record.json",
+        "derived_file": "deep-research/examples/market-research-fixture/calculation-output.json",
+        "source_ids": [
+          "FERC-ORDER-2222",
+          "FERC-ORDER-2222-FACT-SHEET",
+          "FERC-RETAIL-BOUNDARY",
+          "FERC-MARKETS",
+          "FL-PSC-2024-0078",
+          "NEE-2024-10K",
+          "IRS-RESIDENTIAL-CLEAN-ENERGY",
+          "USTR-SECTION-301-SOLAR-2024",
+          "EPA-POWER-PLANT-GHG-2024",
+          "EPA-POWER-PLANT-GHG-CURRENT",
+          "OMB-CPS-REPEAL-2026",
+          "SCOTUS-WV-EPA-STAY-2024"
+        ]
+      },
+      "transformation": {
+        "script": "academic-paper/examples/composition-writing-fixture/generate_visuals.py",
+        "operation": "figure_regulation renders retained fixture values and status labels"
+      },
+      "caption_claim": "Figure 9 把有日期的 Order 2222 regional events 放在真实时间轴，并把无日期的 ERCOT 留在轴外。",
+      "supported_manuscript_claims": [
+        {
+          "claim": "Figure 9 把有日期的 Order 2222 regional events 放在真实时间轴，并把无日期的 ERCOT 留在轴外。",
+          "locator": "### Regulatory evidence synthesis"
+        }
+      ],
+      "related_manuscript_artifacts": [
+        "### Regulatory evidence synthesis"
+      ],
+      "limitations": [
+        "未把 regional schedule 改写为 adoption。"
+      ]
+    },
+    {
+      "artifact_id": "fig-10",
+      "source_data": {
+        "dataset_id": "market-research-fixture",
+        "file": "deep-research/examples/market-research-fixture/source-record.json",
+        "derived_file": "deep-research/examples/market-research-fixture/calculation-output.json",
+        "source_ids": [
+          "EIA-EPA-1.2",
+          "EIA-EPA-4.10",
+          "EIA-861-2024",
+          "EIA-861-2020",
+          "FERC-ORDER-2222",
+          "FL-PSC-2024-0078",
+          "NEE-2024-10K",
+          "FERC-ORDER-2222-FACT-SHEET",
+          "FPL-EV-2024",
+          "FPL-MONARCH-2024",
+          "FERC-RETAIL-BOUNDARY"
+        ]
+      },
+      "transformation": {
+        "script": "academic-paper/examples/composition-writing-fixture/generate_visuals.py",
+        "operation": "figure_risk renders retained fixture values and status labels"
+      },
+      "caption_claim": "Figure 10 保留 R1–R12 的 probability-impact score、category、mitigation、residual impact 与 evidence。",
+      "supported_manuscript_claims": [
+        {
+          "claim": "Figure 10 保留 R1–R12 的 probability-impact score、category、mitigation、residual impact 与 evidence。",
+          "locator": ": Table 14. Risk Assessment"
+        },
+        {
+          "claim": "Figure 1–12 把该结论的边界展开为实际图形：尤其 Figure 2 的 actual/forecast 分界、Figure 10 的风险阈值和 Figure 12 的负 ROI 均与摘要、正文、表格及引文一致；图形未提供新的准入、现金流或投资证据，因此不改变“不批准扩张”的结论。",
+          "locator": "## 5. 综合结论、反证与决策边界"
+        }
+      ],
+      "related_manuscript_artifacts": [
+        ": Table 14. Risk Assessment"
+      ],
+      "limitations": [
+        "R10 的低分并未隐藏其 conclusion-invalidating consequence。"
+      ]
+    },
+    {
+      "artifact_id": "fig-11",
+      "source_data": {
+        "dataset_id": "market-research-fixture",
+        "file": "deep-research/examples/market-research-fixture/source-record.json",
+        "derived_file": "deep-research/examples/market-research-fixture/calculation-output.json",
+        "source_ids": [
+          "EIA-861-2024",
+          "NEE-2024-10K",
+          "FL-PSC-2024-0078",
+          "EIA-EPA-4.10",
+          "FERC-ORDER-2222",
+          "FPL-EV-2024",
+          "EIA-861-2020",
+          "FERC-MARKETS",
+          "FERC-ORDER-2222-FACT-SHEET"
+        ]
+      },
+      "transformation": {
+        "script": "academic-paper/examples/composition-writing-fixture/generate_visuals.py",
+        "operation": "figure_strategy renders retained fixture values and status labels"
+      },
+      "caption_claim": "Figure 11 显示 BCG/opportunity/priority 象限和 Build/Buy/Partner/Ignore 条件，但不伪造缺失的 compatible opportunity value。",
+      "supported_manuscript_claims": [
+        {
+          "claim": "Figure 11 显示 BCG/opportunity/priority 象限和 Build/Buy/Partner/Ignore 条件，但不伪造缺失的 compatible opportunity value。",
+          "locator": "### Strategy visual synthesis"
+        }
+      ],
+      "related_manuscript_artifacts": [
+        ": Table 11. SWOT/TOWS",
+        ": Table 12. BCG Matrix"
+      ],
+      "limitations": [
+        "`Selective Investment`、`Build Capabilities` 是定位标签，不是批准。"
+      ]
+    },
+    {
+      "artifact_id": "fig-12",
+      "source_data": {
+        "dataset_id": "market-research-fixture",
+        "file": "deep-research/examples/market-research-fixture/source-record.json",
+        "derived_file": "deep-research/examples/market-research-fixture/calculation-output.json",
+        "source_ids": [
+          "EIA-861-2024",
+          "NEE-2024-10K"
+        ]
+      },
+      "transformation": {
+        "script": "academic-paper/examples/composition-writing-fixture/generate_visuals.py",
+        "operation": "figure_financials renders retained fixture values and status labels"
+      },
+      "caption_claim": "Figure 12 同时展示 scenario assumptions、revenue/growth/EBITDA/share/ROI 与 293.5846m USD/year counterfactual FCF。",
+      "supported_manuscript_claims": [
+        {
+          "claim": "FPL 基准情景 2029 收入为 `11,372.8572m USD`，但使用公司级 proxy 的 NPV 为 `-4,440.3169m USD`、ROI 为 -96.4054%，项目期内未回收（Figure 12）。",
+          "locator": "## 综合摘要"
+        },
+        {
+          "claim": "Figure 12 同时展示 scenario assumptions、revenue/growth/EBITDA/share/ROI 与 293.5846m USD/year counterfactual FCF。",
+          "locator": ": Table 16. Three-Scenario Analysis"
+        },
+        {
+          "claim": "Figure 1–12 把该结论的边界展开为实际图形：尤其 Figure 2 的 actual/forecast 分界、Figure 10 的风险阈值和 Figure 12 的负 ROI 均与摘要、正文、表格及引文一致；图形未提供新的准入、现金流或投资证据，因此不改变“不批准扩张”的结论。",
+          "locator": "## 5. 综合结论、反证与决策边界"
+        }
+      ],
+      "related_manuscript_artifacts": [
+        ": Table 15. Five-Year Financial Forecast",
+        ": Table 16. Three-Scenario Analysis",
+        ": Table 17. Formula and Benchmark",
+        ": Table 18. Sensitivity Analysis"
+      ],
+      "limitations": [
+        "三情景均为 2025–2029 analyst scenario，ROI 负值完整显示；EBITDA 不等于 cash flow。"
+      ]
+    }
+  ]
+}

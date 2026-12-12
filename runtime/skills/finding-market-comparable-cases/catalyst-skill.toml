@@ -1,0 +1,22 @@
+# Boundary: Optional host packaging metadata for finding-market-comparable-cases; the Skill body and runtime remain host-independent.
+schema_version = 2
+skill_id = "finding-market-comparable-cases"
+version = "1.1.1"
+required_capability = "skill.finding-market-comparable-cases"
+
+[runtime]
+files = [
+  "agents/openai.yaml",
+  "assets/delivery-profile.yaml",
+  "assets/html-profile.yaml",
+  "assets/html-template.html",
+  "assets/xlsx-profile.yaml",
+  "examples/format-fixture.case-report.json",
+  "examples/format-fixture.evidence.md",
+  "examples/format-fixture.evidence.sources.jsonl",
+  "examples/format-fixture.yaml",
+  "references/case-families.md",
+  "references/output-schemas.md",
+  "references/source-routes.md",
+  "scripts/build-html.mjs",
+]

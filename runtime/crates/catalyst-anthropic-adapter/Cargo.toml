@@ -1,0 +1,29 @@
+[package]
+name = "catalyst-anthropic-adapter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+base64 = "0.22"
+bytes = "1"
+catalyst-credentials = { path = "../catalyst-credentials" }
+catalyst-provider-core = { path = "../catalyst-provider-core" }
+chacha20poly1305 = "0.10"
+codex-client = { path = "../../../codex/codex-rs/codex-client" }
+codex-core = { path = "../../../codex/codex-rs/core" }
+codex-protocol = { path = "../../../codex/codex-rs/protocol" }
+codex-utils-sensitive-string = { path = "../../../codex/codex-rs/utils/sensitive-string" }
+futures = "0.3"
+getrandom = "0.3"
+http = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tracing = "0.1"
+zeroize = "1.8"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }

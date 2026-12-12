@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill distribution build inputs; these optimized previews replace full-resolution source previews only inside a generated candidate and do not alter image-generation prompts or Catalyst product behavior.",
+  "generated_at": "2026-07-21",
+  "method": "macOS sips resize from the preserved 1280x720 upstream PNG to 640x360 PNG",
+  "width_px": 640,
+  "height_px": 360,
+  "total_bytes": 2098508,
+  "items": [
+    {"id": "minimalist-swiss", "bytes": 187753, "sha256": "2caffbafd7204f5d8be5eb5993f57c34e71d7ca31b3360e5530f8ca60397ca4d"},
+    {"id": "editorial", "bytes": 343955, "sha256": "483b2e7ce1ff5ab00759f70720d7ecb45e3b6640cdbb8d3f5c24f6c80d286864"},
+    {"id": "corporate-photo", "bytes": 278033, "sha256": "9d32edb6110f9795e60bcf60d5b41d5d8201f3857d38faff6704e3ee8d6be330"},
+    {"id": "digital-dashboard", "bytes": 241330, "sha256": "12b745adf2558832bc21367ec11597b4684946d5761167be102001f8a218d0f4"},
+    {"id": "blueprint", "bytes": 294304, "sha256": "20bebfcddb7b64849819a3db11dad856d12b5ac4c2c870b58d5781fe895980a5"},
+    {"id": "vector-illustration", "bytes": 229315, "sha256": "9985e8a20f15d7b630ca41a5cd70685a7ee2a3488eb5fbeee2ffc7ad7b37bef9"},
+    {"id": "3d-isometric", "bytes": 231832, "sha256": "f6c9c70fdc92a68f9f9770b0399d2421814c642aa418eeca5486e4785019c105"},
+    {"id": "warm-scene", "bytes": 291986, "sha256": "4b1735a11bfe3e0f872052990eae497a689e398a79994111c545a4f397e6c774"}
+  ]
+}

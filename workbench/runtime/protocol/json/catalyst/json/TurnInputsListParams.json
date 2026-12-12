@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TurnInputsListParams",
+  "type": "object",
+  "required": [
+    "threadId",
+    "turnIds"
+  ],
+  "properties": {
+    "threadId": {
+      "type": "string"
+    },
+    "turnIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

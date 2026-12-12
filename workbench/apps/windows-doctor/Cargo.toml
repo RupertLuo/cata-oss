@@ -1,0 +1,55 @@
+[package]
+name = "catalyst-windows-doctor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "catalyst_windows_doctor"
+path = "src/lib.rs"
+
+[features]
+startup-fault-injection = []
+
+[[bin]]
+name = "catalyst-launcher"
+path = "src/bin/catalyst-launcher.rs"
+
+[[bin]]
+name = "catalyst-process-supervisor"
+path = "src/bin/catalyst-process-supervisor.rs"
+
+[dependencies]
+catalyst-doctor-engine = { path = "../../crates/catalyst-doctor-engine", version = "0.1.0" }
+getrandom.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Security",
+  "Win32_Security_Authorization",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Console",
+  "Win32_System_Environment",
+  "Win32_System_IO",
+  "Win32_System_JobObjects",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Pipes",
+  "Win32_System_Registry",
+  "Win32_System_Threading",
+  "Win32_UI_Controls",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }

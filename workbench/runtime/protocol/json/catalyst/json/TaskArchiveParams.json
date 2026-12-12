@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TaskArchiveParams",
+  "type": "object",
+  "required": [
+    "taskId"
+  ],
+  "properties": {
+    "strategy": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/TaskArchiveStrategy"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "taskId": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "TaskArchiveStrategy": {
+      "type": "string",
+      "enum": [
+        "reparentChildren",
+        "archiveSubtree"
+      ]
+    }
+  }
+}

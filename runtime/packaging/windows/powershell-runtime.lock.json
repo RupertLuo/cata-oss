@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "version": "7.6.4",
+  "asset": {
+    "name": "PowerShell-7.6.4-win-x64.zip",
+    "url": "https://github.com/PowerShell/PowerShell/releases/download/v7.6.4/PowerShell-7.6.4-win-x64.zip",
+    "length": 116979293,
+    "sha256": "80832551c52809301e6071c8bac977beb5a2f1ec953eb4db9f94deb953333793"
+  },
+  "executable": "pwsh.exe",
+  "publisher": "Microsoft Corporation"
+}

@@ -1,0 +1,104 @@
+{
+  "Boundary": "Boundary: Deterministic format-only fixture for the finding-market-comparable-cases Product Skill; not business conclusions or production data.",
+  "schema_version": 1,
+  "title": "示例监管事件可比案例研究",
+  "subject": "示例监管事件",
+  "as_of": "2026-07-29",
+  "mode": "quick",
+  "executive_summary": [
+    "本文件只验证HTML结构、来源映射和视觉合同，不包含真实业务结论。",
+    "四个合成案例覆盖四种适用性评级，用于验证案例分层呈现。"
+  ],
+  "scope": {
+    "question": "验证案例研究HTML能否稳定呈现检索口径、案例、启示和来源。",
+    "date_range": "2020-01-01至2026-07-29",
+    "sources_covered": ["合成官方公告样本"],
+    "keywords": ["监管事件", "会计处理"],
+    "exclusions": ["无一手来源的二手摘要"],
+    "completeness": "局部样本",
+    "limitations": ["所有内容均为格式测试用合成数据，不得作为真实案例引用。"]
+  },
+  "cases": [
+    {
+      "id": "case-001",
+      "name": "合成案例一",
+      "security_code": "TEST001",
+      "market": "示例市场",
+      "case_family": "regulatory-event-cases",
+      "key_dates": "2026-01-10：示例公告日",
+      "status": "已完成示例整改（截至2026-07-29）",
+      "rating": "强可比",
+      "comparability": "核心事项和处理路径均匹配。",
+      "differences": "主体规模为合成字段，不可外推。",
+      "evidence_note": "合成来源明确列示了示例事项。",
+      "project_implication": "验证强可比案例的完整呈现。",
+      "source_ids": ["src_fixture"],
+      "additional_fields": {"监管路径": "示例监管措施"}
+    },
+    {
+      "id": "case-002",
+      "name": "合成案例二",
+      "security_code": "TEST002",
+      "market": "示例市场",
+      "case_family": "accounting-policy-precedents",
+      "key_dates": "2026-02-15：示例披露日",
+      "status": "持续披露中（截至2026-07-29）",
+      "rating": "弱可比",
+      "comparability": "会计事项相似，但客户结构不同。",
+      "differences": "示例客户结构与当前项目不一致。",
+      "evidence_note": "合成来源包含示例政策表述。",
+      "project_implication": "验证弱可比案例的边界说明。",
+      "source_ids": ["src_fixture"],
+      "additional_fields": {"会计事项": "示例收入确认"}
+    },
+    {
+      "id": "case-003",
+      "name": "合成案例三",
+      "security_code": "TEST003",
+      "market": "示例市场",
+      "case_family": "exchange-review-progress",
+      "key_dates": "2026-03-20：示例问询日",
+      "status": "示例问询回复阶段（截至2026-07-29）",
+      "rating": "仅背景参考",
+      "comparability": "可说明审核关注点，但不直接支持结论。",
+      "differences": "交易类型与当前项目不同。",
+      "evidence_note": "合成来源仅用于展示背景信息。",
+      "project_implication": "验证背景案例不会被包装成直接先例。",
+      "source_ids": ["src_fixture"],
+      "additional_fields": {"审核节点": "示例问询"}
+    },
+    {
+      "id": "case-004",
+      "name": "合成案例四",
+      "security_code": "TEST004",
+      "market": "示例市场",
+      "case_family": "transaction-structure-cases",
+      "key_dates": "2026-04-01：示例交易日",
+      "status": "已排除（截至2026-07-29）",
+      "rating": "排除",
+      "comparability": "仅关键词相似。",
+      "differences": "核心交易结构不匹配。",
+      "evidence_note": "合成来源证明该案例不应纳入可比样本。",
+      "project_implication": "验证排除案例及理由的保留。",
+      "source_ids": ["src_fixture"],
+      "additional_fields": {"排除原因": "结构不匹配"}
+    }
+  ],
+  "implications": [
+    "案例评级必须与可比点、差异点和来源共同阅读。",
+    "局部样本不得被描述为完整市场清单。"
+  ],
+  "sources": [
+    {
+      "source_id": "src_fixture",
+      "type": "合成网页",
+      "title": "格式测试来源",
+      "subject": "Example Company",
+      "date": "2026-07-12",
+      "url_or_file": "https://example.com/format-fixture",
+      "retrieved_at": "2026-07-29",
+      "supports": "全部格式测试案例字段",
+      "notes": "仅用于测试，不是业务来源。"
+    }
+  ]
+}

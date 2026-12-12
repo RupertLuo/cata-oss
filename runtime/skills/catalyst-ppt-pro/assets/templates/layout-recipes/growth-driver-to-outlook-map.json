@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe for evidence-linked growth drivers and market outlooks; excludes customer claims, source branding, investment advice, Catalyst code, and fixed rendering coordinates.",
+  "recipe_id": "growth-driver-to-outlook-map",
+  "top_level_family": "thesis-spine-and-evidence-staircase",
+  "status": "validated-forward-test",
+  "decision_job": "Separate supported market growth drivers from generic narratives by mapping every driver cluster through explicit causal links to one or more market outlooks, risks, and measurable validation signals.",
+  "trigger": {"all": ["two-or-more-driver-clusters", "two-or-more-outlook-statements", "explicit-driver-outlook-links"], "prefer_when": ["industry-research", "investment-thesis", "market-catalyst-summary"], "reject_when": ["drivers-are-uncited", "outlooks-are-unlinked", "drivers-and-risks-are-conflated"]},
+  "selector": {"selection_priority": 108, "all": [{"path": "recipe_signals.driver_cluster_count", "operator": "gte", "value": 2}, {"path": "recipe_signals.outlook_count", "operator": "gte", "value": 2}, {"path": "recipe_signals.explicit_causal_links", "operator": "eq", "value": true}, {"path": "recipe_signals.validation_metrics_available", "operator": "eq", "value": true}], "reject": [{"path": "recipe_signals.uncited_driver_claims", "operator": "eq", "value": true}]},
+  "required_inputs": [
+    {"field": "drivers", "type": "array", "required": true, "purpose": "Declare driver IDs, categories, evidence, periods, and measurable indicators."},
+    {"field": "outlooks", "type": "array", "required": true, "purpose": "Declare market-specific outlooks, horizons, and validation metrics."},
+    {"field": "links", "type": "array", "required": true, "purpose": "Map drivers to outlooks with direction and mechanism."},
+    {"field": "risks_to_thesis", "type": "array", "required": true, "purpose": "Declare countervailing forces and invalidation conditions."},
+    {"field": "decision_implications", "type": "array", "required": true, "purpose": "State what to underwrite, monitor, or reject."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace every driver, outlook, link, and validation metric."}
+  ],
+  "evidence_contract": {"hero_evidence": "A many-to-many causal map from quantified or sourced driver clusters to market-specific outlooks and validation metrics.", "supporting_zones": ["driver-evidence-clusters", "causal-link-spine", "outlook-and-horizon-rail", "risks-and-invalidation-strip"], "source_display": ["driver-source-and-period", "outlook-horizon", "validation-metric", "risk-source"]},
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-driver-to-outlook-conclusion", "required": true, "capacity": {"max_chars": 50, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "driver-to-outlook-causal-map", "required": true, "capacity": {"min_drivers": 2, "max_drivers": 6, "min_outlooks": 2, "max_outlooks": 5}},
+    {"slot_id": "validation_rail", "role": "horizons-and-measurable-signals", "required": true, "capacity": {"max_metrics": 6}},
+    {"slot_id": "decision", "role": "underwrite-monitor-and-invalidation-summary", "required": true, "capacity": {"max_chars": 240}},
+    {"slot_id": "sources", "role": "driver-outlook-risk-and-period-sources", "required": true, "capacity": {"max_chars": 220}}
+  ],
+  "composition": {"canvas_ratio": "16:9", "reading_path": "title-to-left-driver-clusters-through-central-causal-links-to-right-outlooks-then-bottom-risks", "silhouette": "dense-left-driver-field-feeding-right-outlook-rail-over-risk-strip", "visual_center": "causal-link-spine-and-high-confidence-outlook", "connection_form": "directed-many-to-many-driver-outlook-links", "primary_area_share": 0.7, "secondary_area_share": 0.3, "map_rules": ["links-carry-mechanism-not-decoration", "separate-driver-evidence-from-outlook", "show-horizon-and-validation-metric", "keep-counter-drivers-visible"]},
+  "density_budget": {"mode": "finance-dense", "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980}, "quantified_facts": {"min": 8, "target": 16}, "min_supporting_zones": 3, "content_occupancy": {"min": 0.78, "max": 0.88}, "typography": {"title_single_line_preferred": true, "body_min_px_at_1600x900": 14, "link_label_min_px_at_1600x900": 12}},
+  "financial_integrity_gates": [
+    {"gate_id": "driver-evidence", "rule": "Every driver has a non-empty mechanism, period, validation indicator, and source."},
+    {"gate_id": "outlook-horizon", "rule": "Every outlook has a market scope, horizon, and measurable validation metric."},
+    {"gate_id": "link-referential-integrity", "rule": "Every link references an existing driver and outlook and declares direction and mechanism."},
+    {"gate_id": "outlook-support-coverage", "rule": "Every outlook has at least one supporting driver and no orphan evidence cluster is displayed."},
+    {"gate_id": "risk-separation", "rule": "Countervailing risks are not presented as positive drivers and include invalidation conditions."},
+    {"gate_id": "source-traceability", "rule": "Drivers, outlooks, validation metrics, links, and risks cite declared source IDs."}
+  ],
+  "fallbacks": [{"condition": "no-explicit-links", "recipe_id": "thesis-spine-and-evidence-staircase"}, {"condition": "only-one-market-outlook", "recipe_id": "hero-trend-chart-and-annotation-rail"}, {"condition": "driver-evidence-missing", "recipe_id": "pause-for-industry-evidence"}],
+  "diversity_signature": {"silhouette": "dense-driver-field-to-outlook-rail-over-risk-strip", "reading_path": "left-evidence-through-causal-spine-to-right-outlooks", "hero_evidence": "driver-outlook-causal-map", "visual_center": "causal-spine-and-validation-signals", "connection_form": "directed-many-to-many-links"},
+  "qa_checks": ["single-line-title-or-explicit-exception", "each-outlook-has-visible-supporting-link", "link-crossings-do-not-obscure-labels", "drivers-and-risks-are-distinct", "body-and-link-labels-meet-minimum-font", "horizons-validation-metrics-and-sources-visible"]
+}

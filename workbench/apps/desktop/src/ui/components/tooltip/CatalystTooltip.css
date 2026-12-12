@@ -1,0 +1,23 @@
+[data-catalyst-tooltip-positioner] {
+  z-index: var(--catalyst-z-tooltip);
+}
+
+[data-catalyst-tooltip-popup] {
+  transform-origin: var(--transform-origin);
+}
+
+[data-tooltip-button-popup] {
+  position: fixed;
+  z-index: var(--catalyst-z-tooltip);
+  max-width: 240px;
+  padding: 4px 8px;
+  color: var(--cw-text);
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border-subtle);
+  border-radius: 6px;
+  box-shadow: var(--cw-shadow-float);
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+}

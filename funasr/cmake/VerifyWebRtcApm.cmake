@@ -1,0 +1,43 @@
+if(NOT DEFINED REPO_ROOT)
+    get_filename_component(REPO_ROOT "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
+endif()
+if(NOT DEFINED WEBRTC_APM_ROOT)
+    set(WEBRTC_APM_ROOT "${REPO_ROOT}/.deps/webrtc-audio-processing")
+endif()
+
+set(LOCK_PATH "${REPO_ROOT}/deps.lock.json")
+set(LIBRARY_PATH "${WEBRTC_APM_ROOT}/lib/libcatalyst_webrtc_aec.a")
+set(HEADER_PATH "${WEBRTC_APM_ROOT}/include/catalyst_webrtc_aec.h")
+
+if(NOT EXISTS "${LOCK_PATH}")
+    message(FATAL_ERROR "dependency lock is missing: ${LOCK_PATH}")
+endif()
+if(NOT EXISTS "${LIBRARY_PATH}")
+    message(FATAL_ERROR "WebRTC APM library is missing: ${LIBRARY_PATH}")
+endif()
+if(NOT EXISTS "${HEADER_PATH}")
+    message(FATAL_ERROR "WebRTC APM header is missing: ${HEADER_PATH}")
+endif()
+
+file(READ "${LOCK_PATH}" LOCK_JSON)
+string(JSON EXPECTED_PLATFORM GET "${LOCK_JSON}" webrtc platform)
+string(JSON EXPECTED_LIBRARY_SHA GET "${LOCK_JSON}" webrtc library_sha256)
+string(JSON EXPECTED_HEADER_SHA GET "${LOCK_JSON}" webrtc header_sha256)
+
+if(NOT EXPECTED_PLATFORM STREQUAL "darwin-arm64")
+    message(FATAL_ERROR "WebRTC APM lock platform must be darwin-arm64")
+endif()
+
+file(SHA256 "${LIBRARY_PATH}" ACTUAL_LIBRARY_SHA)
+file(SHA256 "${HEADER_PATH}" ACTUAL_HEADER_SHA)
+string(TOLOWER "${ACTUAL_LIBRARY_SHA}" ACTUAL_LIBRARY_SHA)
+string(TOLOWER "${ACTUAL_HEADER_SHA}" ACTUAL_HEADER_SHA)
+
+if(NOT ACTUAL_LIBRARY_SHA STREQUAL EXPECTED_LIBRARY_SHA)
+    message(FATAL_ERROR "WebRTC APM library SHA-256 mismatch")
+endif()
+if(NOT ACTUAL_HEADER_SHA STREQUAL EXPECTED_HEADER_SHA)
+    message(FATAL_ERROR "WebRTC APM header SHA-256 mismatch")
+endif()
+
+message(STATUS "Verified pinned WebRTC APM for darwin-arm64")

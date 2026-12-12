@@ -1,0 +1,7 @@
+{
+  "deepseek_api_key": "fixture-secret-never-export",
+  "siliconflow_api_key": "fixture-secret-never-export",
+  "tavily_api_key": "fixture-secret-never-export",
+  "theme": "warm",
+  "saved_at": "2026-06-09T00:00:00.000Z"
+}

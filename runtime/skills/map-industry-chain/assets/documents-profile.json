@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "id": "map-industry-chain",
+  "document": {
+    "page": {
+      "size": "A4",
+      "orientation": "landscape",
+      "margins": {
+        "top": "20mm",
+        "right": "18mm",
+        "bottom": "20mm",
+        "left": "18mm"
+      }
+    },
+    "cover": {
+      "leading_paragraph_styles": [
+        "IndustryChainCoverTitle",
+        "IndustryChainCoverSubtitle",
+        "IndustryChainCoverSubtitle"
+      ],
+      "page_break_after": true
+    }
+  },
+  "tokens": {
+    "fonts": {
+      "body_cjk": "Noto Sans CJK SC",
+      "heading_cjk": "Noto Sans CJK SC",
+      "latin": "Noto Sans CJK SC"
+    },
+    "colors": {
+      "primary": "#1B5E20",
+      "secondary": "#548235",
+      "risk": "#9C0006",
+      "table_header": "#E2F0D9",
+      "table_alternate": "#F4F8F1"
+    }
+  },
+  "platform_fonts": {
+    "darwin": {
+      "body_cjk": "Kaiti SC",
+      "heading_cjk": "Kaiti SC",
+      "latin": "Times New Roman"
+    },
+    "windows": {
+      "body_cjk": "KaiTi",
+      "heading_cjk": "KaiTi",
+      "latin": "Times New Roman"
+    },
+    "linux": {
+      "body_cjk": "Noto Sans CJK SC",
+      "heading_cjk": "Noto Sans CJK SC",
+      "latin": "Noto Sans CJK SC"
+    }
+  },
+  "styles": {
+    "Normal": {
+      "type": "paragraph",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "12pt"
+      }
+    },
+    "Bibliography": {
+      "type": "paragraph",
+      "based_on": "Normal",
+      "next": "Normal",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "9pt"
+      },
+      "paragraph": {
+        "alignment": "left",
+        "first_line_indent": "0em",
+        "space_after": "4pt"
+      }
+    },
+    "IndustryChainBody": {
+      "type": "paragraph",
+      "display_name": "IndustryChain Body",
+      "based_on": "Normal",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "12pt"
+      },
+      "paragraph": {
+        "alignment": "justify",
+        "first_line_indent": "2em",
+        "line_spacing": 1.5,
+        "space_before": "6pt",
+        "space_after": "6pt",
+        "widow_control": true
+      }
+    },
+    "IndustryChainCoverTitle": {
+      "type": "paragraph",
+      "display_name": "IndustryChain Cover Title",
+      "based_on": "Title",
+      "next": "IndustryChainCoverSubtitle",
+      "run": {
+        "cjk_font": "{fonts.heading_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "22pt",
+        "bold": true,
+        "color": "{colors.primary}"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "first_line_indent": "0em",
+        "space_before": "72pt",
+        "space_after": "16pt",
+        "keep_with_next": true
+      }
+    },
+    "IndustryChainCoverSubtitle": {
+      "type": "paragraph",
+      "display_name": "IndustryChain Cover Subtitle",
+      "based_on": "IndustryChainBody",
+      "next": "IndustryChainBody",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "12pt",
+        "color": "{colors.secondary}"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "first_line_indent": "0em",
+        "line_spacing": 1.35,
+        "space_before": "0pt",
+        "space_after": "8pt"
+      }
+    },
+    "IndustryChainHeading1": {
+      "type": "paragraph",
+      "display_name": "IndustryChain Heading 1",
+      "based_on": "Heading1",
+      "next": "IndustryChainBody",
+      "outline_level": 0,
+      "run": {
+        "cjk_font": "{fonts.heading_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "15pt",
+        "bold": true,
+        "color": "{colors.primary}"
+      },
+      "paragraph": {
+        "space_before": "14pt",
+        "space_after": "8pt",
+        "keep_with_next": true
+      }
+    },
+    "IndustryChainHeading2": {
+      "type": "paragraph",
+      "display_name": "IndustryChain Heading 2",
+      "based_on": "Heading2",
+      "next": "IndustryChainBody",
+      "outline_level": 1,
+      "run": {
+        "cjk_font": "{fonts.heading_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "13pt",
+        "bold": true,
+        "color": "{colors.secondary}"
+      },
+      "paragraph": {
+        "space_before": "10pt",
+        "space_after": "6pt",
+        "keep_with_next": true
+      }
+    },
+    "IndustryChainTableCaption": {
+      "type": "paragraph",
+      "display_name": "IndustryChain Table Caption",
+      "based_on": "IndustryChainBody",
+      "next": "IndustryChainBody",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "9.5pt",
+        "bold": true,
+        "color": "{colors.secondary}"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "first_line_indent": "0em",
+        "space_before": "4.75pt",
+        "space_after": "4.75pt",
+        "keep_with_next": true
+      }
+    },
+    "IndustryChainRiskHeading": {
+      "type": "paragraph",
+      "display_name": "IndustryChain Risk Heading",
+      "based_on": "Heading2",
+      "next": "IndustryChainBody",
+      "outline_level": 1,
+      "run": {
+        "cjk_font": "{fonts.heading_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "13pt",
+        "bold": true,
+        "color": "{colors.risk}"
+      },
+      "paragraph": {
+        "space_before": "10pt",
+        "space_after": "6pt",
+        "keep_with_next": true
+      }
+    },
+    "IndustryChainTable": {
+      "type": "table",
+      "display_name": "IndustryChain Table",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "10.5pt"
+      }
+    },
+    "IndustryChainTableHeader": {
+      "type": "paragraph",
+      "display_name": "IndustryChain Table Header",
+      "based_on": "Normal",
+      "next": "IndustryChainTableHeader",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "10.5pt",
+        "bold": true,
+        "color": "#000000"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "first_line_indent": "0em",
+        "line_spacing": 1,
+        "space_before": "0pt",
+        "space_after": "0pt"
+      }
+    },
+    "IndustryChainTableBody": {
+      "type": "paragraph",
+      "display_name": "IndustryChain Table Body",
+      "based_on": "Normal",
+      "next": "IndustryChainTableBody",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "10.5pt"
+      },
+      "paragraph": {
+        "first_line_indent": "0em",
+        "line_spacing": 1,
+        "space_before": "0pt",
+        "space_after": "0pt"
+      }
+    }
+  },
+  "tables": {
+    "industry-chain": {
+      "style": "IndustryChainTable",
+      "layout": "autofit",
+      "width": "100%",
+      "alignment": "center",
+      "max_columns": 6,
+      "column_widths": "autofit_to_window",
+      "repeat_header": true,
+      "allow_row_break_across_pages": false,
+      "row_height": {
+        "minimum": "0.7cm",
+        "rule": "at_least"
+      },
+      "numeric_alignment": "center",
+      "text_alignment": "left",
+      "column_alignments": [
+        "center",
+        "center",
+        "left",
+        "left",
+        "left",
+        "left"
+      ],
+      "vertical_alignment": "center",
+      "cell_padding": "4pt",
+      "border": "single;4;000000",
+      "header_fill": "{colors.table_header}",
+      "header_bold": true,
+      "body_fill": "#FFFFFF",
+      "alternate_fill": "{colors.table_alternate}"
+    }
+  },
+  "_source_sha256": "783361771626f2a1a58663b12248962a923c45b6b4067b5694331245e2ffdf93"
+}

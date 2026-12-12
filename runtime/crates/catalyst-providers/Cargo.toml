@@ -1,0 +1,30 @@
+[package]
+name = "catalyst-providers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+base64 = "0.22"
+bytes = "1"
+catalyst-anthropic-adapter = { path = "../catalyst-anthropic-adapter" }
+catalyst-credentials = { path = "../catalyst-credentials" }
+catalyst-provider-core = { path = "../catalyst-provider-core" }
+codex-client = { path = "../../../codex/codex-rs/codex-client" }
+codex-login = { path = "../../../codex/codex-rs/login" }
+codex-protocol = { path = "../../../codex/codex-rs/protocol" }
+codex-utils-sensitive-string = { path = "../../../codex/codex-rs/utils/sensitive-string" }
+futures = "0.3"
+http = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+toml = "0.9"
+tracing = "0.1"
+url = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }

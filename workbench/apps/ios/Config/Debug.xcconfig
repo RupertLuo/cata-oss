@@ -1,0 +1,6 @@
+// Simulator loopback reaches the Mac fixture. A physical iPhone needs a trusted
+// HTTPS development endpoint; do not expose the fixture to the public internet.
+CATA_SERVICE_URL = http:/$()/127.0.0.1:8787
+CATA_DEV_CA_BASE64 =
+#include? "../Local.xcconfig"
+#include? "Phone.local.xcconfig"

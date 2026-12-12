@@ -1,0 +1,59 @@
+{
+  "schema": "catalyst.chart-data-manifest.v1",
+  "charts": [
+    {
+      "chart_id": "dcf-sensitivity-heatmap",
+      "chart_type": "heatmap",
+      "period": "2027E-2031E",
+      "basis": "unlevered-fcf-gordon-growth",
+      "category_ids": [
+        "g-1",
+        "g-2",
+        "g-3"
+      ],
+      "category_labels": [
+        "g 1.0%",
+        "g 2.0%",
+        "g 3.0%"
+      ],
+      "series": [
+        {
+          "series_id": "wacc-8",
+          "role": "row",
+          "metric_id": "dcf-equity-per-share",
+          "unit": "USD/share",
+          "display_decimals": 2,
+          "values": [
+            17.91,
+            20.71,
+            24.63
+          ]
+        },
+        {
+          "series_id": "wacc-9",
+          "role": "row",
+          "metric_id": "dcf-equity-per-share",
+          "unit": "USD/share",
+          "display_decimals": 2,
+          "values": [
+            15.18,
+            17.21,
+            19.91
+          ]
+        },
+        {
+          "series_id": "wacc-10",
+          "role": "row",
+          "metric_id": "dcf-equity-per-share",
+          "unit": "USD/share",
+          "display_decimals": 2,
+          "values": [
+            13.07,
+            14.59,
+            16.54
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "@playwright/test", "vite/client"]
+  },
+  "include": [
+    "playwright.config.ts",
+    "tests/**/*.ts",
+    "tests/**/*.tsx",
+    "src/platform/electron.d.ts"
+  ]
+}

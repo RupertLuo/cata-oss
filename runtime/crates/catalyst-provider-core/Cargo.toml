@@ -1,0 +1,11 @@
+[package]
+name = "catalyst-provider-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+codex-client = { path = "../../../codex/codex-rs/codex-client" }
+codex-protocol = { path = "../../../codex/codex-rs/protocol" }
+codex-utils-sensitive-string = { path = "../../../codex/codex-rs/utils/sensitive-string" }

@@ -1,0 +1,17 @@
+# Boundary: Optional host packaging metadata for dd-checklist; the Skill body and runtime remain host-independent.
+schema_version = 2
+skill_id = "dd-checklist"
+version = "1.1.1"
+required_capability = "skill.dd-checklist"
+dependencies = ["xlsx"]
+
+[runtime]
+files = [
+  "assets/delivery-profile.yaml",
+  "assets/tracker-profile.yaml",
+  "assets/xlsx-profile.yaml",
+  "examples/format-fixture.yaml",
+  "references/delivery-and-failure.md",
+  "references/scope-and-prioritization.md",
+  "references/state-evidence-and-findings.md",
+]

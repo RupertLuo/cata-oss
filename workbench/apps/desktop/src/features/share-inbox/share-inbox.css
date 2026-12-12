@@ -1,0 +1,63 @@
+.share-inbox-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgb(0 0 0 / 28%); backdrop-filter: blur(3px); padding: 24px; }
+.share-inbox-dialog { width: min(580px, 100%); max-height: min(760px, 88vh); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--cw-border); border-radius: 18px; color: var(--cw-text); background: var(--cw-surface); box-shadow: 0 24px 80px rgb(0 0 0 / 18%); font-size: 13px; }
+.share-inbox-header { display: flex; align-items: center; gap: 13px; padding: 26px 26px 22px; }
+.share-inbox-mark { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 13px; background: var(--cw-surface-muted); }
+.share-inbox-header h2 { margin: 0 0 5px; font-size: 19px; letter-spacing: -.4px; font-weight: 600; }
+.share-inbox-header p { margin: 0; color: var(--cw-text-muted); font-size: 13px; }
+.share-inbox-dialog button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.share-inbox-dialog button:hover { background: var(--cw-surface-muted); }
+.share-inbox-dialog button:focus-visible, .share-inbox-dialog summary:focus-visible { outline: 2px solid var(--cw-accent); outline-offset: 3px; }
+.share-inbox-dialog button:disabled { opacity: .5; cursor: default; }
+.share-inbox-dialog .share-inbox-close { margin-left: auto; align-self: flex-start; padding: 5px; color: var(--cw-text-muted); }
+.share-inbox-body { padding: 0 26px 24px; overflow-y: auto; min-height: 0; }
+.share-inbox-card { border: 1px solid var(--cw-border); border-radius: 12px; overflow: hidden; padding: 20px; }
+.share-inbox-meta, .share-inbox-caption { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--cw-text-muted); }
+.share-inbox-status { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.share-inbox-card h3 { margin: 11px 0 9px; font-size: 18px; line-height: 1.5; font-weight: 550; overflow-wrap: anywhere; }
+.share-inbox-caption { font-size: 12px; gap: 10px; }
+.share-inbox-caption time { margin-left: auto; }
+.share-inbox-preview { margin-top: 20px; padding: 15px 16px; background: var(--cw-surface-muted); border-radius: 8px; }
+.share-inbox-preview > span { display: block; margin-bottom: 10px; color: var(--cw-text-muted); font-size: 11px; }
+.share-inbox-preview p { margin: 0; line-height: 1.75; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 190px; overflow-y: auto; }
+.share-inbox-files { display: grid; gap: 10px; margin-top: 18px; max-height: 140px; overflow-y: auto; }
+.share-inbox-file { display: flex; align-items: center; gap: 9px; color: var(--cw-text-muted); min-width: 0; }
+.share-inbox-file svg { flex-shrink: 0; }
+.share-inbox-file > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cw-text); font-size: 12px; }
+.share-inbox-file small { margin-left: auto; flex-shrink: 0; font-size: 11px; }
+.share-inbox-error, .share-inbox-warning { margin: 0 0 14px; color: var(--cw-danger); line-height: 1.6; font-size: 12px; }
+.share-inbox-warning { margin-top: 14px; color: var(--cw-text-muted); }
+.share-inbox-empty { padding: 32px 14px; text-align: center; color: var(--cw-text-muted); line-height: 1.8; }
+.share-inbox-empty h3 { color: var(--cw-text); font-weight: 500; }
+.share-inbox-history { margin-top: 18px; color: var(--cw-text-muted); font-size: 12px; }
+.share-inbox-dialog summary { cursor: pointer; width: fit-content; }
+.share-inbox-history > div { display: grid; gap: 3px; margin-top: 8px; }
+.share-inbox-history button { text-align: left; justify-content: flex-start; width: 100%; }
+.share-inbox-history button > span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.share-inbox-history button[aria-pressed="true"] { color: var(--cw-text); background: var(--cw-surface-muted); }
+.share-inbox-footer { display: flex; align-items: center; gap: 12px; padding: 16px 26px; border-top: 1px solid var(--cw-border); }
+.share-inbox-help { font-size: 12px; color: var(--cw-text-muted); }
+.share-inbox-help[open] { flex: 1 1 100%; }
+.share-inbox-help p { max-width: 310px; line-height: 1.65; }
+.share-inbox-help button { padding: 5px 0; display: flex; font-size: 12px; }
+.share-inbox-footer:has(.share-inbox-help[open]) { flex-wrap: wrap; }
+.share-inbox-actions { display: flex; gap: 7px; margin-left: auto; flex-shrink: 0; }
+.share-inbox-dialog .share-inbox-primary { background: var(--cw-accent); color: var(--cw-accent-contrast); padding: 10px 15px; font-weight: 500; }
+.share-inbox-dialog .share-inbox-primary:hover { background: var(--cw-accent-hover); }
+@media (max-width: 540px) { .share-inbox-backdrop { padding: 12px; } .share-inbox-header { padding: 20px 18px; } .share-inbox-body { padding: 0 18px 18px; } .share-inbox-footer { padding: 14px 18px; } .share-inbox-caption time { margin-left: 0; } }
+.share-inbox-destination { margin-top: 20px; }
+.share-inbox-destination > span { display: block; margin-bottom: 8px; font-size: 12px; color: var(--cw-text-muted); }
+.share-inbox-dialog .share-inbox-target-toggle { width: 100%; justify-content: flex-start; padding: 11px 12px; border-color: var(--cw-border); }
+.share-inbox-target-toggle > span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.share-inbox-destination small { flex-shrink: 0; color: var(--cw-text-muted); font-size: 11px; font-weight: normal; }
+.share-inbox-destination > p { margin: 8px 0 0; color: var(--cw-text-muted); font-size: 11px; }
+.share-inbox-target-picker { border: 1px solid var(--cw-border); border-radius: 10px; padding: 7px; margin-top: 6px; }
+.share-inbox-search { display: flex; align-items: center; gap: 8px; padding: 7px 8px 12px; color: var(--cw-text-muted); }
+.share-inbox-search input { width: 100%; border: none; outline: none; background: transparent; color: var(--cw-text); font: inherit; }
+.share-inbox-search:focus-within { box-shadow: inset 0 -1px var(--cw-border-strong); }
+.share-inbox-dialog .share-inbox-target { width: 100%; justify-content: flex-start; text-align: left; padding: 9px; }
+.share-inbox-target svg { flex-shrink: 0; }
+.share-inbox-target > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.share-inbox-target > span small { display: block; margin-top: 3px; }
+.share-inbox-target[aria-pressed="true"] { background: var(--cw-surface-muted); }
+.share-inbox-target-list { max-height: 180px; overflow-y: auto; }
+.share-inbox-target-list > p { margin: 16px 8px; color: var(--cw-text-muted); font-size: 12px; }

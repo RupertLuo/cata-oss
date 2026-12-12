@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LegacyHistoryListResponse",
+  "type": "object",
+  "required": [
+    "histories"
+  ],
+  "properties": {
+    "histories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/LegacyHistorySnapshot"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "LegacyHistorySnapshot": {
+      "type": "object",
+      "required": [
+        "contextReselectionRequired",
+        "messages",
+        "sourceSessionId",
+        "title"
+      ],
+      "properties": {
+        "contextReselectionRequired": {
+          "type": "boolean"
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/LegacyMessageSnapshot"
+          }
+        },
+        "nativeThreadId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sourceSessionId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "LegacyMessageSnapshot": {
+      "type": "object",
+      "required": [
+        "role",
+        "text"
+      ],
+      "properties": {
+        "role": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

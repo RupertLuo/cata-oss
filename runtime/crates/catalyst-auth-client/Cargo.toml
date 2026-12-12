@@ -1,0 +1,24 @@
+[package]
+name = "catalyst-auth-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+catalyst-auth-protocol = { path = "../catalyst-auth-protocol" }
+catalyst-private-skills = { path = "../catalyst-private-skills" }
+codex-keyring-store = { path = "../../../codex/codex-rs/keyring-store" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+secrecy = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+url = "2"
+zeroize = "1.8"
+chrono = "0.4"
+
+[dev-dependencies]
+keyring = "3.6"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }

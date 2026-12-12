@@ -1,0 +1,5 @@
+{
+  "key_id": "release-20260703T051144Z-328aa7a40158",
+  "suite": "DHKEM(X25519,HKDF-SHA256)/HKDF-SHA256/ChaCha20Poly1305",
+  "public_key": "t706x7de05wum2qFWdjuiw9CYnt-Y6dcoGPJfeU8gl4"
+}

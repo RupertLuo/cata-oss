@@ -1,0 +1,18 @@
+# Boundary: Skill-local workbook-format contract for dd-checklist; not business logic or workbook runtime.
+schema_version: 1
+id: dd-checklist-tracker
+profile_kind: workbook
+format: xlsx
+tokens:
+  fonts: { latin: Arial, cjk: Microsoft YaHei }
+  colors: { title_fill: "#1F4E78", title_text: "#FFFFFF", scope_fill: "#EAF2F8", header_fill: "#D9EAF7", status_positive: "#E2F0D9", status_attention: "#FCE4D6", status_critical: "#F4CCCC" }
+workbook:
+  title_band_required: true
+  scope_and_as_of_band_required: true
+  frozen_header_required: true
+  filters_required: true
+  wrapped_text_required: true
+  source_sheet_or_columns_required: true
+  change_log_required_for_updates: true
+number_formats: { date: yyyy-mm-dd, integer: "#,##0", percentage: "0.0%", zeros_display_as_dash: true }
+validation: { strict_open: true, no_formula_errors: true, duplicate_primary_keys_forbidden: true, render_every_client_facing_sheet: true, filter_range_matches_data: true }

@@ -1,0 +1,51 @@
+/* A reading workspace: actions, evidence and source material share the available width. */
+.home-feed.is-detail { padding-top: 12px; }
+.home-detail { width:100%; max-width:none; margin:0; }
+.home-detail-toolbar { gap:12px; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid var(--cw-border); flex-wrap:wrap; }
+.home-detail-actions { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:0 0 0 auto; }
+.home-detail-actions .home-button { min-height:32px; padding:6px 10px; font-size:12px; }
+.home-detail-heading { margin-bottom:18px; }
+.home-detail-eyebrow { flex-wrap:wrap; gap:7px; font-size:11px; }
+.home-detail h1 { font-size:clamp(23px,2.1vw,30px); line-height:1.35; text-wrap:pretty; margin:10px 0; max-width:1100px; }
+.home-detail p,.home-detail li { font-size:13px; line-height:1.75; }
+.home-detail .home-detail-context { display:flex; justify-content:space-between; gap:8px 20px; flex-wrap:wrap; font-size:11px; color:var(--cw-text-muted); }
+.home-detail-overview { display:grid; grid-template-columns:minmax(0,1fr) minmax(200px,28%); gap:18px; align-items:start; margin-bottom:20px; }
+.home-detail-overview:not(:has(.home-detail-cover)) { grid-template-columns:1fr; }
+.home-detail-summary { padding:16px 18px; border:1px solid var(--cw-border); border-radius:9px; }
+.home-detail-summary small { display:block; font-size:11px; margin-top:8px; }
+.home-detail h2 { font-size:14px; margin:0 0 9px; }
+.home-detail-cover { margin:0; min-width:0; }
+.home-detail-cover img { aspect-ratio:16/9; max-height:205px; border-radius:8px; }
+.home-detail-cover figcaption { margin-top:4px; }
+.home-detail-analysis { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 24px; margin-bottom:20px; }
+.home-detail-analysis>section { border-top:1px solid var(--cw-border); padding-top:13px; }
+.home-detail-analysis ul { padding-left:20px; margin:0; }
+.home-detail-analysis li { margin:0 0 6px; }
+.home-detail-analysis p { margin:0 0 6px; }
+.home-detail-article>.home-detail-sources { margin-bottom:16px; }
+.home-detail-sources-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:12px; border-top:1px solid var(--cw-border); padding-top:16px; }
+.home-detail-sources-toolbar h2 { margin:0; }
+.home-detail .home-reading { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-left:auto; min-width:0; }
+.home-detail .home-reading select { width:260px; max-width:100%; padding:7px; font:inherit; font-size:11px; border-color:var(--cw-border); }
+.home-detail .home-reading .home-button { font-size:12px; padding:6px 10px; min-height:32px; }
+.home-detail-source-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.home-detail-source-grid>a { display:flex; align-items:start; justify-content:space-between; gap:10px; border:1px solid var(--cw-border); border-radius:8px; padding:12px 14px; color:var(--cw-text); text-decoration:none; min-width:0; scroll-margin-top:16px; }
+.home-detail-source-grid>a:hover,.home-detail-source-grid>a:target { background:var(--cw-surface-subtle); border-color:var(--cw-border-strong); }
+.home-detail-source-grid>a>div { min-width:0; }
+.home-detail-source-grid>a>svg { flex:none; }
+.home-detail-source-grid h3 { font-size:13px; line-height:1.5; margin:5px 0 0; }
+.home-detail-source-grid a p { font-size:12px; line-height:1.65; margin-top:6px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.home-detail-preferences { display:flex; align-items:center; gap:4px; }
+.home-detail-preferences .home-icon-button { width:32px; height:32px; flex:none; }
+@container (max-width:760px) {
+ .home-detail-overview { grid-template-columns:minmax(0,1fr) 200px; }
+ .home-detail-analysis,.home-detail-source-grid { grid-template-columns:1fr; }
+ .home-detail-actions { margin-left:0; }
+}
+@container (max-width:520px) {
+ .home-detail-overview { grid-template-columns:1fr; }
+ .home-detail-cover { max-width:320px; }
+ .home-detail .home-reading { margin-left:0; width:100%; }
+ .home-detail .home-reading select { width:180px; }
+ .home-detail-context>span { flex-basis:100%; }
+}

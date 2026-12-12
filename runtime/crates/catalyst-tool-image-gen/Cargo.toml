@@ -1,0 +1,39 @@
+[package]
+name = "catalyst-tool-image-gen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+base64 = "0.22"
+bytes = "1"
+catalyst-credentials = { path = "../catalyst-credentials" }
+catalyst-provider-core = { path = "../catalyst-provider-core" }
+codex-core = { path = "../../../codex/codex-rs/core" }
+codex-exec-server = { path = "../../../codex/codex-rs/exec-server" }
+codex-extension-api = { path = "../../../codex/codex-rs/ext/extension-api" }
+codex-extension-items = { path = "../../../codex/codex-rs/ext/items" }
+codex-protocol = { path = "../../../codex/codex-rs/protocol" }
+codex-tools = { path = "../../../codex/codex-rs/tools" }
+codex-utils-absolute-path = { path = "../../../codex/codex-rs/utils/absolute-path" }
+codex-utils-image = { path = "../../../codex/codex-rs/utils/image" }
+codex-utils-path-uri = { path = "../../../codex/codex-rs/utils/path-uri" }
+futures = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+schemars = "0.8.22"
+secrecy = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = "0.1"
+url = "2"
+
+[dev-dependencies]
+bytes = "1"
+catalyst-credentials = { path = "../catalyst-credentials", features = ["test-support"] }
+codex-utils-output-truncation = { path = "../../../codex/codex-rs/utils/output-truncation" }
+dirs = "6"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt"] }
+wiremock = "0.6"

@@ -1,0 +1,12 @@
+.catalyst-anchored-info-card {
+  z-index: 80;
+  box-sizing: border-box;
+  width: 260px;
+  padding: 10px 12px;
+  border: 1px solid var(--cw-border, #ececeb);
+  border-radius: 10px;
+  background: var(--cw-surface-elevated, #ffffff);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 12%);
+  color: var(--cw-text, #1a1a1a);
+  pointer-events: none;
+}

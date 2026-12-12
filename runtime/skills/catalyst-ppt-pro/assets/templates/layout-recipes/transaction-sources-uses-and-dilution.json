@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe for transaction funding, uses and ownership dilution; it does not provide financing advice, legal conclusions, Catalyst product behavior, or rendering implementation.",
+  "recipe_id": "transaction-sources-uses-and-dilution",
+  "top_level_family": "transaction-structure-and-sources-uses",
+  "status": "validated-forward-test",
+  "decision_job": "Reconcile where transaction funds come from, where they are deployed, and how the financing changes ownership, control and dilution on one auditable decision page.",
+  "trigger": {
+    "all": ["two-or-more-sources", "three-or-more-uses", "before-and-after-ownership"],
+    "prefer_when": ["funding-balance-drives-approval", "equity-dilution-is-material", "transaction-fees-and-refinancing-must-be-visible"],
+    "reject_when": ["sources-and-uses-do-not-balance", "ownership-perimeter-is-unknown", "legal-entity-mutation-is-the-primary-question"]
+  },
+  "selector": {
+    "selection_priority": 136,
+    "all": [
+      {"path": "recipe_signals.source_count", "operator": "gte", "value": 2},
+      {"path": "recipe_signals.use_count", "operator": "gte", "value": 3},
+      {"path": "recipe_signals.ownership_before_after", "operator": "eq", "value": true},
+      {"path": "recipe_signals.balance_available", "operator": "eq", "value": true}
+    ],
+    "reject": [
+      {"path": "recipe_signals.sources_uses_unbalanced", "operator": "eq", "value": true},
+      {"path": "recipe_signals.legal_mutation_primary", "operator": "eq", "value": true}
+    ]
+  },
+  "required_inputs": [
+    {"field": "transaction_context", "type": "object", "required": true, "purpose": "Lock transaction perimeter, as-of date, currency, unit and total funding requirement."},
+    {"field": "sources", "type": "array", "required": true, "purpose": "Declare funding instruments, providers, amounts, costs and conditions."},
+    {"field": "uses", "type": "array", "required": true, "purpose": "Declare purchase consideration, refinancing, fees and other deployed amounts."},
+    {"field": "ownership_before", "type": "array", "required": true, "purpose": "Declare the pre-transaction ownership denominator and holder percentages."},
+    {"field": "ownership_after", "type": "array", "required": true, "purpose": "Declare post-transaction holder percentages and security classes."},
+    {"field": "bridge_adjustments", "type": "array", "required": true, "purpose": "Explain new-money issuance, rollover, cancellation and conversion between states."},
+    {"field": "decision_implications", "type": "array", "required": true, "purpose": "State funding concentration, dilution, control and closing-condition implications."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace all amounts, ownership percentages, fees and assumptions."}
+  ],
+  "evidence_contract": {
+    "hero_evidence": "A balanced Sources & Uses ledger aligned to an ownership bridge that visibly reconciles total funding and pre/post holder percentages.",
+    "supporting_zones": ["funding-mix-and-cost", "use-of-proceeds-waterfall", "ownership-dilution-bridge", "conditions-and-control-rail"],
+    "source_display": ["as-of-date", "currency-and-unit", "valuation-basis", "fees-basis", "ownership-denominator"]
+  },
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-funding-and-dilution-takeaway", "required": true, "capacity": {"max_chars": 52, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "balanced-sources-and-uses-ledger", "required": true, "capacity": {"min_sources": 2, "max_sources": 6, "min_uses": 3, "max_uses": 7}},
+    {"slot_id": "ownership_bridge", "role": "before-after-holder-and-dilution-bridge", "required": true, "capacity": {"max_holders": 6}},
+    {"slot_id": "decision", "role": "funding-concentration-control-and-closing-action", "required": true, "capacity": {"max_chars": 220}},
+    {"slot_id": "sources", "role": "currency-unit-date-and-source-note", "required": true, "capacity": {"max_chars": 220}}
+  ],
+  "alignment_contract": {
+    "grid_anchors": ["sources-and-uses-total-baseline", "ownership-before-and-after-denominator", "decision-rail-left-edge"],
+    "shared_baselines": ["ledger-headers", "ownership-bridge-bottom"],
+    "space_use": "The reconciled funding ledger and ownership bridge fill the body height; totals, dilution and conditions remain adjacent to the evidence they qualify.",
+    "whitespace_reason": null
+  },
+  "composition": {
+    "canvas_ratio": "16:9",
+    "reading_path": "assertion-title-to-balanced-ledger-to-funding-mix-to-ownership-bridge-to-control-and-closing-conditions",
+    "silhouette": "paired-ledger-columns-over-full-width-ownership-bridge-with-narrow-condition-rail",
+    "visual_center": "matched-sources-and-uses-totals-and-resulting-dilution",
+    "connection_form": "amount-tie-lines-and-percentage-bridge-between-before-and-after-states",
+    "primary_area_share": 0.72,
+    "secondary_area_share": 0.28,
+    "layout_rules": ["show-sources-and-uses-on-one-unit", "align-total-baselines", "reconcile-ownership-to-100-percent", "reserve-red-for-funding-gap-or-control-loss", "fill-body-before-shrinking-text"]
+  },
+  "density_budget": {
+    "mode": "finance-dense",
+    "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980},
+    "quantified_facts": {"min": 12, "target": 24},
+    "min_supporting_zones": 3,
+    "content_occupancy": {"min": 0.8, "max": 0.91},
+    "typography": {"title_single_line_preferred": true, "ledger_body_min_px_at_1600x900": 15, "ownership_label_min_px_at_1600x900": 14, "footnote_min_px_at_1600x900": 10}
+  },
+  "financial_integrity_gates": [
+    {"gate_id": "sources-uses-tie", "rule": "Total sources equal total uses within the declared tolerance and use one currency and unit."},
+    {"gate_id": "ownership-sum-before", "rule": "Pre-transaction ownership percentages sum to 100% on the declared denominator."},
+    {"gate_id": "ownership-sum-after", "rule": "Post-transaction ownership percentages sum to 100% on the declared denominator."},
+    {"gate_id": "dilution-tieout", "rule": "Each continuing holder's dilution equals its before percentage less its after percentage."},
+    {"gate_id": "bridge-reconciliation", "rule": "New issuance, rollover, cancellation and conversion explain the ownership change without an unexplained residual."},
+    {"gate_id": "instrument-terms", "rule": "Every financing source declares instrument, provider, amount and material cost or condition."},
+    {"gate_id": "source-traceability", "rule": "Every amount, percentage, fee and valuation assumption cites a declared source ID."}
+  ],
+  "fallbacks": [
+    {"condition": "legal-state-change-primary", "recipe_id": "legal-entity-mutation-sequence"},
+    {"condition": "ownership-only-one-state", "recipe_id": "ownership-control-subsidiary-tree"},
+    {"condition": "sources-or-uses-unbalanced", "recipe_id": "pause-for-financing-reconciliation"}
+  ],
+  "diversity_signature": {
+    "silhouette": "paired-funding-ledgers-over-ownership-bridge",
+    "reading_path": "sources-to-uses-to-dilution-to-control",
+    "hero_evidence": "reconciled-funding-ledger-and-ownership-bridge",
+    "visual_center": "funding-total-and-post-money-ownership",
+    "connection_form": "amount-balance-and-holder-percentage-bridge"
+  },
+  "qa_checks": ["title-stays-on-one-line", "sources-and-uses-totals-align-and-tie", "holder-labels-percentages-and-dilution-do-not-collide", "table-text-is-centered", "currency-unit-date-and-scenario-status-are-visible", "page-body-has-no-unexplained-bottom-void"]
+}

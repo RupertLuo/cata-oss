@@ -1,0 +1,461 @@
+/* Sign-in surface — "Particles 聚光": a dependency-free starfield (Canvas 2D, see
+   LoginBackground.tsx) behind a cursor-tracking spotlight card. Fully token-driven so it reads
+   in both catalyst (light) and catalyst-dark; the stage backdrop is themed per palette. The
+   card wraps the real AccountForms (login/register/email recovery) — visuals only. */
+
+.account-gate {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  -webkit-app-region: drag;
+  app-region: drag;
+  padding: var(--cw-space-6);
+  overflow: hidden;
+  background: var(--cw-canvas);
+  place-items: center;
+  isolation: isolate;
+}
+
+/* Themed cosmic backdrop so the translucent card separates from the canvas. */
+.account-gate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+:root[data-theme="catalyst-dark"] .account-gate {
+  background: #0e0f16;
+}
+
+:root[data-theme="catalyst-dark"] .account-gate::before {
+  background:
+    radial-gradient(120% 85% at 50% -8%, #232748 0%, transparent 52%),
+    radial-gradient(90% 70% at 82% 108%, #1a2740 0%, transparent 58%),
+    radial-gradient(80% 70% at 12% 106%, #241a3a 0%, transparent 60%);
+  opacity: 0.9;
+}
+
+:root[data-theme="catalyst"] .account-gate {
+  background: #f2f4fb;
+}
+
+:root[data-theme="catalyst"] .account-gate::before {
+  background:
+    radial-gradient(120% 85% at 50% -8%, #dfe6fb 0%, transparent 55%),
+    radial-gradient(90% 70% at 84% 112%, #e6e2fb 0%, transparent 60%),
+    radial-gradient(80% 70% at 10% 108%, #dcecf7 0%, transparent 62%);
+}
+
+/* Canvas starfield layer */
+.account-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.account-bg canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Spotlight card ─────────────────────────────────────────── */
+.account-panel {
+  position: relative;
+  z-index: 2;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+  box-sizing: border-box;
+  width: min(520px, calc(100vw - 32px));
+  min-width: 0;
+  max-height: calc(100vh - 40px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 34px 34px 28px;
+  border: 1px solid color-mix(in srgb, var(--cw-text) 14%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--cw-surface-elevated) 82%, transparent);
+  box-shadow:
+    0 30px 80px -34px rgb(0 0 0 / 55%),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 22%, transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  --account-spot-x: 50%;
+  --account-spot-y: 0%;
+  animation: account-card-in var(--duration-slow, 400ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+/* Cursor-tracking spotlight glow (revealed on hover / focus-within). */
+.account-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--account-spot-x) var(--account-spot-y),
+    color-mix(in srgb, var(--cw-accent) 22%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-slow, 400ms) var(--ease-out, ease-out);
+  pointer-events: none;
+}
+
+.account-panel:hover::before,
+.account-panel:focus-within::before {
+  opacity: 1;
+}
+
+.account-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes account-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.account-status {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 4px 11px 4px 8px;
+  color: var(--cw-text-muted);
+  background: color-mix(in srgb, var(--cw-text) 7%, transparent);
+  border: 1px solid var(--cw-border);
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.account-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cw-success);
+  box-shadow: 0 0 8px var(--cw-success);
+}
+
+.account-brand {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  color: var(--cw-on-accent);
+  background: var(--cw-accent);
+  border-radius: 11px;
+  font-weight: 750;
+  place-items: center;
+  box-shadow: 0 6px 20px -8px color-mix(in srgb, var(--cw-accent) 55%, transparent);
+}
+
+.eyebrow {
+  margin: var(--cw-space-5) 0 var(--cw-space-2);
+  color: var(--cw-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+}
+
+.account-panel h1 {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: -0.035em;
+}
+
+.account-copy {
+  margin: var(--cw-space-2) 0 var(--cw-space-5);
+  color: var(--cw-text-muted);
+  line-height: 1.55;
+}
+
+.account-legal {
+  margin: 18px 0 0;
+  color: var(--cw-text-faint);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.account-return {
+  padding: 7px 0;
+  margin-top: var(--cw-space-3);
+  color: var(--cw-text-muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.account-return:hover,
+.account-return:focus-visible {
+  color: var(--cw-text);
+  outline: none;
+}
+
+.account-tabs {
+  display: grid;
+  grid-template-columns: 0.7fr 0.7fr 1.8fr;
+  gap: var(--cw-space-1);
+  padding: var(--cw-space-1);
+  margin-bottom: var(--cw-space-4);
+  background: color-mix(in srgb, var(--cw-surface-muted) 70%, transparent);
+  border-radius: 10px;
+}
+
+.account-tabs button {
+  padding: 8px;
+  color: var(--cw-text-muted);
+  background: transparent;
+  border-radius: 7px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.account-tabs button.active {
+  color: var(--cw-text);
+  background: color-mix(in srgb, var(--cw-surface-elevated) 90%, transparent);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+}
+
+.account-form,
+.field {
+  display: grid;
+  gap: var(--cw-space-2);
+}
+
+.account-form {
+  gap: var(--cw-space-4);
+}
+
+.account-flow-note,
+.account-success {
+  margin: 0;
+  color: var(--cw-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.account-failure {
+  display: grid;
+  gap: 5px;
+  padding: 10px 12px;
+  margin-bottom: var(--cw-space-4);
+  color: var(--cw-danger, #b42318);
+  background: color-mix(in srgb, var(--cw-danger, #b42318) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cw-danger, #b42318) 25%, transparent);
+  border-radius: var(--cw-radius-sm);
+  font-size: 12px;
+}
+
+.account-failure p {
+  margin: 0;
+}
+
+.account-failure button {
+  justify-self: start;
+  padding: 0;
+  color: currentcolor;
+  background: transparent;
+  text-decoration: underline;
+}
+
+.account-success {
+  padding: 9px 11px;
+  margin-bottom: var(--cw-space-4);
+  color: var(--cw-success);
+  background: color-mix(in srgb, var(--cw-success) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cw-success) 28%, transparent);
+  border-radius: var(--cw-radius-sm);
+}
+
+.account-return:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.recent-login-list {
+  display: grid;
+  gap: 7px;
+}
+
+.recent-login-list > span {
+  color: var(--cw-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.recent-login-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.recent-login-item {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--cw-surface-muted) 78%, transparent);
+  border: 1px solid var(--cw-border);
+  border-radius: 7px;
+}
+
+.recent-login-select {
+  min-width: 0;
+  max-width: 300px;
+  padding: 6px 8px;
+  overflow: hidden;
+  color: var(--cw-text-muted);
+  background: transparent;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+}
+
+.recent-login-select[aria-pressed="true"],
+.recent-login-select:hover,
+.recent-login-select:focus-visible {
+  color: var(--cw-text);
+  background: color-mix(in srgb, var(--cw-accent) 8%, transparent);
+  outline: none;
+}
+
+.recent-login-forget {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  color: var(--cw-text-faint);
+  background: transparent;
+  border-left: 1px solid var(--cw-border);
+  place-items: center;
+}
+
+.recent-login-forget:hover,
+.recent-login-forget:focus-visible {
+  color: var(--cw-danger, #b42318);
+  background: var(--cw-surface-muted);
+  outline: none;
+}
+
+.field span {
+  color: var(--cw-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field input {
+  min-width: 0;
+  height: 38px;
+  padding: 0 11px;
+  color: var(--cw-text);
+  background: color-mix(in srgb, var(--cw-canvas) 55%, transparent);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: var(--cw-radius-sm);
+  outline: none;
+  transition: border-color var(--duration-quick, 120ms) var(--ease-out, ease-out),
+    box-shadow var(--duration-quick, 120ms) var(--ease-out, ease-out);
+}
+
+.field input:focus {
+  border-color: var(--cw-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cw-accent) 15%, transparent);
+}
+
+.fatal-state {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  -webkit-app-region: drag;
+  app-region: drag;
+  color: var(--cw-text-muted);
+  text-align: center;
+  place-content: center;
+  justify-items: center;
+}
+
+.fatal-state :is(button, pre) {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.fatal-state h1 {
+  margin: var(--cw-space-4) 0 var(--cw-space-2);
+  color: var(--cw-text);
+  font-size: 22px;
+}
+
+.fatal-state p {
+  margin: 0;
+}
+
+.fatal-state-diagnostic {
+  box-sizing: border-box;
+  width: min(720px, calc(100vw - 48px));
+  max-height: min(320px, 40vh);
+  margin: var(--cw-space-4) 0 0;
+  padding: var(--cw-space-4);
+  overflow: auto;
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-md);
+  background: var(--cw-surface-muted);
+  color: var(--cw-text);
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.local-backend-startup-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cw-space-2);
+  width: min(360px, calc(100vw - 72px));
+}
+
+.local-backend-startup-message,
+.local-backend-startup-slow {
+  max-width: min(520px, calc(100vw - 72px));
+  color: var(--cw-text-faint);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.local-backend-startup-slow {
+  color: var(--cw-text-muted);
+}
+
+.local-backend-startup-progress progress {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  accent-color: var(--cw-accent);
+}
+
+/* Reduced motion: no card entrance, no spotlight fade (starfield freezes in LoginBackground). */
+@media (prefers-reduced-motion: reduce) {
+  .account-panel {
+    animation: none;
+  }
+  .account-panel::before {
+    transition: none;
+  }
+}

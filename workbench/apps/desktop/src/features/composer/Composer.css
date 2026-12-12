@@ -1,0 +1,888 @@
+/* Boundary: shared Composer component-owned presentation. */
+
+.composer {
+  /* 输入区能长到的上限。与 composer-input-height.ts 的
+     COMPOSER_INPUT_HEIGHT_VIEWPORT_RATIO 必须一致，由 conversation-css 静态核对。
+     空间紧张的容器可以覆盖这一个变量来压低上限。 */
+  --composer-input-max: 60vh;
+
+  position: relative;
+  overflow: visible;
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: var(--cw-radius-md);
+  box-shadow: 0 8px 28px rgb(24 24 27 / 7%);
+}
+
+.composer-stack {
+  min-width: 0;
+}
+
+.composer:focus-within {
+  border-color: var(--cw-accent);
+  box-shadow: 0 0 0 2px var(--cw-focus-ring), var(--cw-shadow-float);
+}
+
+/* content-box 让 max-height 只约束内容区：各界面的 padding 不同，border-box 下
+   拖到上限的空输入框会被自身 padding 顶出滚动条。 */
+.composer-input-scroll {
+  box-sizing: content-box;
+  max-height: var(--composer-input-max);
+  padding: 12px 12px 6px;
+  overflow-y: auto;
+}
+
+/* 顶边把手：拖动改写 --composer-input-min，双击复位。`.composer` 是定位祖先，
+   其 overflow 保持 visible，把手才能压在边框上沿而不被裁掉。 */
+.composer-input-resize-handle {
+  position: absolute;
+  z-index: 2;
+  top: -5px;
+  left: 0;
+  display: grid;
+  width: 100%;
+  height: 10px;
+  cursor: ns-resize;
+  touch-action: none;
+  place-items: center;
+}
+
+.composer-input-resize-handle::after {
+  width: 40px;
+  height: 2px;
+  content: "";
+  background: var(--cw-border-strong);
+  border-radius: 1px;
+  opacity: 45%;
+}
+
+.composer-input-resize-handle:hover::after,
+.composer-input-resize-handle:focus-visible::after {
+  background: var(--cw-accent);
+  opacity: 100%;
+}
+
+.composer-context-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.composer-quote-list {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.composer-quote-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 10px;
+  color: var(--cw-text-muted);
+  background: color-mix(in srgb, var(--cw-accent) 7%, var(--cw-surface));
+  border: 1px solid color-mix(in srgb, var(--cw-accent) 24%, var(--cw-border));
+  border-left: 3px solid var(--cw-accent);
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.composer-quote-card > span {
+  display: -webkit-box;
+  overflow: hidden;
+  white-space: pre-wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.composer-quote-card > button {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  color: var(--cw-text-muted);
+  border-radius: 6px;
+}
+
+.composer-quote-card > button:hover {
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+}
+
+.composer-context-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 260px;
+  min-height: 30px;
+  padding: 3px 7px;
+  color: var(--cw-text-muted);
+  background: var(--cw-surface-muted);
+  border: 1px solid var(--cw-border);
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.composer-context-chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.composer-context-chip > button { display: grid; flex: 0 0 auto; width: 20px; height: 20px; place-items: center; }
+.composer-context-thumbnail { width: 24px; height: 24px; object-fit: cover; border-radius: 5px; }
+
+.composer-attachment-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 2px;
+  padding: 7px 9px;
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+  border: 1px solid var(--cw-border);
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.composer-attachment-notice > span { flex: 1 1 auto; }
+
+.composer-attachment-notice-dismiss {
+  display: grid;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  color: var(--cw-text-muted);
+}
+
+/* field-sizing 让输入区随文字增高；起步高度由把手写入的 --composer-input-min
+   决定，min() 保证窗口变矮时高度跟着收敛，不需要监听窗口尺寸。 */
+.composer textarea {
+  display: block;
+  width: 100%;
+  min-height: min(var(--composer-input-min, 44px), var(--composer-input-max));
+  padding: 0;
+  field-sizing: content;
+  resize: none;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  line-height: 1.5;
+}
+
+.composer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  row-gap: 4px;
+  min-height: 40px;
+  padding: 4px 8px;
+  container: composer-toolbar / inline-size;
+}
+
+/* 工具栏内的外部控件沿用 .composer-control-pill 的排版契约。这里重复声明而不是给
+   两个 trigger 挂上 pill 类：它们在 Launcher 等工具栏之外也会渲染，各自的 CSS 必须
+   独立成立，而祖先限定的选择器又能稳定压过它们自己的 padding，不依赖样式表顺序。 */
+.composer-toolbar .task-sources,
+.composer-toolbar .delivery-templates {
+  flex: 0 0 auto;
+}
+
+.composer-toolbar .task-sources__trigger,
+.composer-toolbar .delivery-templates__trigger {
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.composer-add-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.composer-add-menu {
+  display: grid;
+  width: 188px;
+  padding: 5px;
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgb(24 24 27 / 14%);
+}
+
+.composer-add-menu [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 9px;
+  color: var(--cw-text);
+  background: transparent;
+  text-align: left;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.composer-add-menu [role="menuitem"]:hover,
+.composer-add-menu [role="menuitem"]:focus-visible {
+  background: var(--cw-surface-muted);
+}
+
+.composer-spacer {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.skill-prewarm-status {
+  color: var(--cw-text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.skill-prewarm-status[data-status="ready"] {
+  color: var(--cw-success, #27824a);
+}
+
+.skill-prewarm-status:not([data-status="preparing"]):not([data-status="ready"]) {
+  color: var(--cw-danger, #b42318);
+}
+
+.approval-chip,
+.model-selection,
+.skill-picker {
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+
+.composer-control-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 9px;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.composer-control-pill.is-icon {
+  width: 32px;
+  padding: 0;
+}
+
+.fixed-skill-pill {
+  cursor: default;
+}
+
+.composer-control-pill:hover,
+.composer-control-pill:focus-visible,
+.composer-control-pill[aria-expanded="true"] {
+  color: var(--cw-text);
+  background: color-mix(in srgb, var(--cw-surface-muted) 82%, transparent);
+  border-color: color-mix(in srgb, var(--cw-border) 72%, transparent);
+  outline: none;
+}
+
+.permission-picker {
+  position: relative;
+  display: inline-flex;
+}
+
+.permission-menu {
+  display: grid;
+  width: min(340px, calc(100vw - 48px));
+  padding: 6px;
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-md);
+  box-shadow: var(--cw-shadow-float);
+}
+
+.permission-menu [role="menuitemradio"] {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 9px;
+  color: var(--cw-text-muted);
+  background: transparent;
+  text-align: left;
+  border-radius: 8px;
+}
+
+.permission-menu [role="menuitemradio"]:hover,
+.permission-menu [role="menuitemradio"]:focus-visible {
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+}
+
+.permission-menu [role="menuitemradio"] > span {
+  display: grid;
+  gap: 2px;
+}
+
+.permission-menu strong {
+  color: var(--cw-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.permission-menu small {
+  color: var(--cw-text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.approval-chip {
+  opacity: 1;
+}
+
+.approval-chip svg {
+  color: var(--cw-warning);
+}
+
+.model-selection {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-width: 0;
+  max-width: min(360px, 100%);
+  gap: 5px;
+  white-space: nowrap;
+}
+
+/* 折行后发送按钮独占一行时，靠 auto 外边距贴右；未折行时空位已被 .composer-spacer 占满，auto 不生效。 */
+.send-button { margin-left: auto; }
+
+.model-capsule {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.model-trigger {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 7px;
+  height: 32px;
+  padding: 0 8px;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 12px;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.model-trigger:hover,
+.model-trigger:focus-visible,
+.model-trigger[aria-expanded="true"] {
+  color: var(--cw-text);
+  background: color-mix(in srgb, var(--cw-surface-muted) 76%, transparent);
+  border-color: color-mix(in srgb, var(--cw-border) 70%, transparent);
+  outline: none;
+}
+
+.model-trigger strong {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.model-mark {
+  width: 6px;
+  height: 6px;
+  background: var(--cw-accent);
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cw-accent) 12%, transparent);
+}
+
+.model-chevron {
+  color: var(--cw-text-muted);
+  font-size: 11px;
+}
+
+.model-menu {
+  display: grid;
+  width: 260px;
+  padding: 7px;
+  background: color-mix(in srgb, var(--cw-surface-elevated) 94%, transparent);
+  border: 1px solid var(--cw-border);
+  border-radius: 16px;
+  box-shadow: var(--cw-shadow-float);
+  backdrop-filter: blur(22px) saturate(130%);
+}
+
+.model-menu [role="menuitemradio"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px;
+  align-items: center;
+  min-height: 52px;
+  padding: 7px 11px;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 11px;
+  text-align: left;
+}
+
+.model-menu [role="menuitemradio"]:hover,
+.model-menu [role="menuitemradio"][data-highlighted],
+.model-menu [role="menuitemradio"][aria-checked="true"] {
+  background: color-mix(in srgb, var(--cw-accent-soft) 66%, var(--cw-surface-muted));
+  outline: none;
+}
+
+.model-menu [role="menuitemradio"] > span {
+  display: grid;
+  gap: 3px;
+}
+
+.model-menu strong {
+  color: var(--cw-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.model-menu small {
+  color: var(--cw-text-muted);
+  font-size: 11px;
+}
+
+.model-menu svg {
+  color: var(--cw-accent);
+}
+
+.reasoning-selection {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.reasoning-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 32px;
+  padding: 0 9px;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  background: var(--cw-surface-muted);
+  border: 1px solid var(--cw-border);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.reasoning-trigger:hover:not([data-fixed]),
+.reasoning-trigger:focus-visible,
+.reasoning-trigger[aria-expanded="true"] {
+  color: var(--cw-text);
+  background: var(--cw-surface-elevated);
+  border-color: var(--cw-border-strong);
+  outline: none;
+}
+
+.reasoning-trigger[data-fixed] {
+  cursor: default;
+  background: transparent;
+  border-color: transparent;
+  opacity: 0.8;
+}
+
+.reasoning-chevron {
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+.reasoning-menu {
+  display: grid;
+  min-width: 118px;
+  padding: 6px;
+  background: color-mix(in srgb, var(--cw-surface-elevated) 94%, transparent);
+  border: 1px solid var(--cw-border);
+  border-radius: 12px;
+  box-shadow: var(--cw-shadow-float);
+  backdrop-filter: blur(22px) saturate(130%);
+}
+
+.reasoning-menu [role="menuitemradio"] {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  justify-content: space-between;
+  padding: 0 8px;
+  color: var(--cw-text);
+  cursor: pointer;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.reasoning-menu [role="menuitemradio"]:hover,
+.reasoning-menu [role="menuitemradio"][data-highlighted],
+.reasoning-menu [role="menuitemradio"][aria-checked="true"] {
+  background: color-mix(in srgb, var(--cw-accent-soft) 66%, var(--cw-surface-muted));
+  outline: none;
+}
+
+.reasoning-menu svg {
+  color: var(--cw-accent);
+}
+
+.reasoning-segments {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 4px;
+  border-left: 1px solid var(--cw-border);
+}
+
+.reasoning-segments button {
+  min-width: 34px;
+  height: 26px;
+  padding: 0 7px;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.reasoning-segments button:hover,
+.reasoning-segments button:focus-visible {
+  color: var(--cw-text);
+  background: var(--cw-surface-elevated);
+  outline: none;
+}
+
+.reasoning-segments button[aria-pressed="true"] {
+  color: var(--cw-accent-contrast);
+  background: var(--cw-accent);
+  box-shadow: 0 3px 9px color-mix(in srgb, var(--cw-accent) 26%, transparent);
+}
+
+.model-change-status,
+.model-change-error {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.model-change-status {
+  color: #6f667c;
+}
+
+.model-change-error {
+  color: #b42318;
+}
+
+/* Inert on purpose: this used to be a button into Provider 与凭据, which named the vendor behind
+   the product and handed anyone who saw it a route into the credential surface. It now reads as a
+   disabled control and nothing more. */
+.model-unavailable {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  color: var(--cw-text-subtle);
+  opacity: 0.55;
+  background: transparent;
+  border-radius: 6px;
+}
+
+.model-provider {
+  color: var(--cw-warning);
+  font-family: var(--cw-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.model-name {
+  overflow: hidden;
+  color: var(--cw-text);
+  text-overflow: ellipsis;
+}
+
+.composer-context {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 38px;
+  padding: 3px 8px;
+  color: var(--cw-text-muted);
+  border-top: 1px solid var(--cw-border);
+  font-size: 11px;
+}
+
+.composer-context > span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 5px;
+}
+
+.skill-picker {
+  position: relative;
+  display: inline-flex;
+}
+
+.skill-picker-count {
+  display: grid;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  color: var(--cw-accent);
+  background: color-mix(in srgb, var(--cw-accent-soft) 82%, transparent);
+  border-radius: 999px;
+  font-size: 10px;
+  place-items: center;
+}
+
+.skill-picker-menu {
+  display: grid;
+  width: min(380px, calc(100vw - 42px));
+  max-height: min(320px, calc(100vh - 120px));
+  padding: 7px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--cw-surface-elevated) 95%, transparent);
+  border: 1px solid var(--cw-border);
+  border-radius: 16px;
+  box-shadow: var(--cw-shadow-float);
+  backdrop-filter: blur(22px) saturate(130%);
+}
+
+.skill-picker-header {
+  position: sticky;
+  top: -7px;
+  z-index: 1;
+  display: grid;
+  gap: 9px;
+  padding: 8px 8px 10px;
+  background: color-mix(in srgb, var(--cw-surface-elevated) 96%, transparent);
+}
+
+.skill-picker-header strong {
+  color: var(--cw-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.skill-picker-header input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+  border: 1px solid var(--cw-border);
+  border-radius: 9px;
+  outline: none;
+  font-size: 12px;
+}
+
+.skill-picker-header input:focus {
+  border-color: var(--cw-accent);
+  box-shadow: 0 0 0 2px var(--cw-focus-ring);
+}
+
+.skill-picker-menu label {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 9px;
+  cursor: pointer;
+  border-radius: 9px;
+  user-select: none;
+}
+
+.skill-picker-menu label:hover {
+  background: var(--cw-surface-muted);
+}
+
+.skill-picker-menu > .muted {
+  display: block;
+  padding: 20px 10px;
+  color: var(--cw-text-muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+.send-button {
+  cursor: pointer;
+  display: grid;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  color: var(--cw-accent-contrast);
+  background: var(--cw-accent);
+  border-radius: 999px;
+  place-items: center;
+}
+
+.send-button:hover:not(:disabled) {
+  background: var(--cw-accent-hover);
+}
+
+.send-button.is-stop {
+  color: var(--cw-accent-contrast);
+  background: var(--cw-danger);
+}
+
+.send-button.is-stop:hover {
+  background: color-mix(in srgb, var(--cw-danger) 86%, black);
+}
+
+/* 一级收缩：次要入口收成纯图标，模型名保留。 */
+@container composer-toolbar (max-width: 620px) {
+  .permission-picker,
+  .skill-picker {
+    flex: 0 0 auto;
+  }
+
+  .permission-picker .composer-control-pill,
+  .skill-picker .composer-control-pill {
+    width: 32px;
+    padding: 0;
+  }
+
+  .composer-toolbar .task-sources__label,
+  .composer-toolbar .delivery-templates__label,
+  .composer-control-pill > span:not(.skill-picker-count),
+  .skill-prewarm-status {
+    display: none;
+  }
+}
+
+/* 二级收缩：仍放不下时才收模型名。 */
+@container composer-toolbar (max-width: 480px) {
+  .model-trigger {
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .model-trigger strong,
+  .model-chevron {
+    display: none;
+  }
+}
+
+:root[data-theme^="catalyst"] .composer {
+  border: 1px solid var(--cw-border-strong);
+  border-radius: 16px;
+  box-shadow: var(--cw-shadow-float);
+}
+
+:root[data-theme^="catalyst"] .composer:focus-within {
+  border-color: color-mix(in srgb, var(--cw-accent) 42%, var(--cw-border-strong));
+}
+
+:root[data-theme^="catalyst"] .composer-control-pill,
+:root[data-theme^="catalyst"] .approval-chip,
+:root[data-theme^="catalyst"] .model-trigger {
+  border-radius: 999px;
+  transition: background-color var(--cw-snap), transform var(--cw-snap);
+}
+
+:root[data-theme^="catalyst"] .composer-control-pill:active {
+  transform: scale(.96);
+}
+
+:root[data-theme^="catalyst"] .approval-chip {
+  color: var(--cw-text-muted);
+  border: 1px solid var(--cw-border-strong);
+  background: var(--cw-surface-subtle);
+}
+
+:root[data-theme^="catalyst"] .approval-chip:hover,
+:root[data-theme^="catalyst"] .approval-chip:focus-visible,
+:root[data-theme^="catalyst"] .approval-chip[aria-expanded="true"] {
+  color: var(--cw-text);
+  border-color: var(--cw-border-strong);
+  background: var(--cw-surface-muted);
+}
+
+:root[data-theme^="catalyst"] .approval-chip svg {
+  color: var(--cw-warning);
+}
+
+:root[data-theme^="catalyst"] .send-button {
+  color: var(--cw-accent-contrast);
+  background: var(--cw-accent);
+  border-color: var(--cw-accent);
+  border-radius: 50%;
+  transition: background-color var(--cw-snap), transform var(--cw-snap);
+}
+
+:root[data-theme^="catalyst"] .send-button:hover {
+  background: var(--cw-accent-hover);
+}
+
+:root[data-theme^="catalyst"] .send-button:active {
+  transform: scale(.96);
+}
+
+.permission-mode-dialog {
+  display: grid;
+  width: min(420px, calc(100vw - 40px));
+  gap: 12px;
+  padding: 18px;
+  color: var(--cw-text);
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: 12px;
+  box-shadow: var(--cw-shadow-float);
+}
+
+.permission-mode-dialog h2,
+.permission-mode-dialog p {
+  margin: 0;
+}
+
+.permission-mode-dialog h2 {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.permission-mode-dialog p {
+  color: var(--cw-text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.permission-mode-dialog .dialog-warning {
+  color: var(--cw-warning, #a86100);
+}
+
+.permission-mode-dialog .danger-button {
+  min-height: 38px;
+  padding: 0 15px;
+  color: white;
+  cursor: pointer;
+  background: var(--cw-danger);
+  border-radius: var(--cw-radius-sm);
+  font-weight: 600;
+}
+
+.composer.is-drop-active {
+  outline: 2px solid var(--cw-accent);
+  outline-offset: 3px;
+  background: var(--cw-surface-subtle);
+}

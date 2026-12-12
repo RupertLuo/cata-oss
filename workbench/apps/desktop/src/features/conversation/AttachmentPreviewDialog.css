@@ -1,0 +1,60 @@
+/* Boundary: Attachment preview dialog component-owned presentation. */
+
+.attachment-preview-backdrop {
+  align-items: center;
+  background: rgb(3 12 22 / 72%);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 36px;
+  position: fixed;
+  z-index: 1200;
+}
+
+.attachment-preview-dialog {
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border);
+  border-radius: 12px;
+  box-shadow: 0 22px 70px rgb(0 0 0 / 32%);
+  color: var(--cw-text);
+  display: grid;
+  max-height: calc(100vh - 72px);
+  max-width: min(1040px, calc(100vw - 72px));
+  overflow: hidden;
+}
+
+.attachment-preview-dialog > header {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 10px 12px;
+}
+
+.attachment-preview-dialog > header span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-preview-dialog > header button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  padding: 4px;
+}
+
+.attachment-preview-dialog > img {
+  max-height: calc(100vh - 130px);
+  max-width: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 680px) {
+  .attachment-preview-backdrop { padding: 14px; }
+  .attachment-preview-dialog { max-width: calc(100vw - 28px); }
+}

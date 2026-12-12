@@ -1,0 +1,9 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AccountAccessState",
+  "type": "string",
+  "enum": [
+    "active",
+    "inviteRequired"
+  ]
+}

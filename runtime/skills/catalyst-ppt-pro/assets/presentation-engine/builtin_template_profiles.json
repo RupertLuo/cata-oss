@@ -1,0 +1,65 @@
+{
+  "schema": "catalyst.builtin-template-profiles.v1",
+  "profiles": [
+    {
+      "template_id": "builtin-white-light-v1",
+      "source_pptx_sha256": "86273ccc0a2497ce439671835a9bb01f6bd4c67cc96d4b4eec2d815c50a019f9",
+      "completion": {
+        "template_name": "Catalyst White Light",
+        "summary": "A restrained light business template with generous white space, quiet green accents, and native Master/Layout structure for evidence-led professional decks.",
+        "mode": "light",
+        "colors": {
+          "background": "#F7F9F7",
+          "primary": "#173A32",
+          "accent": "#D9733A",
+          "text": "#17211D"
+        },
+        "title_font": "Arial for Latin and digits; 楷体 for Chinese text",
+        "body_font": "Arial for Latin and digits; 楷体 for Chinese text",
+        "layout_guidance": [
+          "Use the native title and content safe areas; preserve the calm page rhythm and clear hierarchy.",
+          "Prefer one dominant evidence structure per page over dense repeated card grids.",
+          "Use the orange accent sparingly for conclusions, deltas, or a single focal data point."
+        ],
+        "preserve_rules": [
+          "Preserve the selected source Master, Layout, inherited shapes, margins, and footer system.",
+          "Keep the light neutral canvas and dark green hierarchy consistent across the deck."
+        ],
+        "avoid_rules": [
+          "Do not add decorative bilingual labels or generic consulting chrome absent from the template.",
+          "Do not flatten inherited structure into a whole-page image."
+        ]
+      }
+    },
+    {
+      "template_id": "builtin-dark-finance-v1",
+      "source_pptx_sha256": "53aaeed6712c8ea9d615ae22e48221441339aea791389855c3335da437a5daa8",
+      "completion": {
+        "template_name": "Catalyst Dark Finance",
+        "summary": "A dark institutional finance template with deep green surfaces, muted neutral structure, and controlled orange emphasis for transaction, company, and investment narratives.",
+        "mode": "dark",
+        "colors": {
+          "background": "#10211C",
+          "primary": "#DCE6E0",
+          "accent": "#D9773F",
+          "text": "#F3F5F3"
+        },
+        "title_font": "Arial for Latin and digits; 楷体 for Chinese text",
+        "body_font": "Arial for Latin and digits; 楷体 for Chinese text",
+        "layout_guidance": [
+          "Preserve the native dark canvas, section rhythm, and inherited header/footer geometry.",
+          "Build evidence with editable lines, shapes, tables, and charts inside the selected Layout safe areas.",
+          "Reserve orange for the principal conclusion, key metric, or active step rather than broad decoration."
+        ],
+        "preserve_rules": [
+          "Preserve exact Master/Layout identity, inherited shapes, and native background behavior.",
+          "Maintain high-contrast text and the template's restrained institutional tone."
+        ],
+        "avoid_rules": [
+          "Do not introduce bright unrelated colors, soft consumer gradients, or generic card-wall layouts.",
+          "Do not flatten inherited structure into a whole-page image."
+        ]
+      }
+    }
+  ]
+}

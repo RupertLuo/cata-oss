@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "published": true,
+  "signingKeyId": "runtime-release-root-2026-01",
+  "signingPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7pY8hSVTkBJmHx7dyR5Yt6Z9dlgIoZKVm8AHPlA9H5s=\n-----END PUBLIC KEY-----\n",
+  "platforms": {
+    "darwin-arm64": {
+      "componentSetId": "71693819a9112c90761078ecd7636a1f6427d27206fe21d459c87f437a0ef45d",
+      "manifestDigest": "668875a3a912bb203c27a9533531796b67ce469fb6c93254f9db0a3011063a53",
+      "components": [
+        {
+          "name": "funasr",
+          "contentId": "21a6405a30c7be61f6b838e52bb5150e87801308a7dcea46f682eac48b7a4af3",
+          "url": "https://catalyst-desktop-runtime-prod-hz.oss-cn-hangzhou.aliyuncs.com/desktop-runtime/v1/darwin-arm64/funasr/21a6405a30c7be61f6b838e52bb5150e87801308a7dcea46f682eac48b7a4af3/21a6405a30c7be61f6b838e52bb5150e87801308a7dcea46f682eac48b7a4af3.zip",
+          "length": 835206016,
+          "sha256": "7287442077edc26052845c07d052233e41143253c0f4f5871ed78c6dc049d47b",
+          "manifestSha256": "21a6405a30c7be61f6b838e52bb5150e87801308a7dcea46f682eac48b7a4af3",
+          "fileCount": 9,
+          "unpackedLength": 1038940439
+        }
+      ]
+    },
+    "windows-x64": {
+      "componentSetId": "cc303782982e2a138ec4785154c178a640e8f3dcd44620a698ddd90babb22206",
+      "manifestDigest": "e729f7da5f458ce450ae2b6062740cbd1844b736f6af0a4199cb2b8f01096698",
+      "components": [
+        {
+          "name": "funasr",
+          "contentId": "ed40290302a6eeb5fec550d3d1252279e8f0dd268f46818636d0af2ee5cfd0aa",
+          "url": "https://catalyst-desktop-runtime-prod-hz.oss-cn-hangzhou.aliyuncs.com/desktop-runtime/v1/windows-x64/funasr/ed40290302a6eeb5fec550d3d1252279e8f0dd268f46818636d0af2ee5cfd0aa/ed40290302a6eeb5fec550d3d1252279e8f0dd268f46818636d0af2ee5cfd0aa.zip",
+          "length": 835206029,
+          "sha256": "f203c15dd013d0ee0d7725de7704fedb73248767a0f136c47242ff8aa3f9e0e9",
+          "manifestSha256": "ed40290302a6eeb5fec550d3d1252279e8f0dd268f46818636d0af2ee5cfd0aa",
+          "fileCount": 9,
+          "unpackedLength": 1038940502
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe for operating-expense leverage; excludes customer financials, accounting conclusions, Catalyst code, source branding, and fixed rendering coordinates.",
+  "recipe_id": "operating-leverage-small-multiples",
+  "top_level_family": "full-width-analytic-matrix",
+  "status": "validated-forward-test",
+  "decision_job": "Determine whether scale is producing operating leverage by showing absolute expense and expense-to-revenue ratios for three to five categories on identical periods with explicit investment and normalization interpretation.",
+  "trigger": {"all": ["three-or-more-expense-categories", "three-or-more-common-periods", "expense-and-revenue-values-available"], "prefer_when": ["company-research", "budget-review", "roadshow-cost-discipline"], "reject_when": ["expense-definitions-change", "ratios-use-different-revenue-denominators", "periods-or-currency-conflict"]},
+  "selector": {"selection_priority": 109, "all": [{"path": "recipe_signals.expense_category_count", "operator": "gte", "value": 3}, {"path": "recipe_signals.period_count", "operator": "gte", "value": 3}, {"path": "recipe_signals.absolute_and_ratio_values", "operator": "eq", "value": true}, {"path": "recipe_signals.common_revenue_denominator", "operator": "eq", "value": true}], "reject": [{"path": "recipe_signals.expense_reclassification_unresolved", "operator": "eq", "value": true}]},
+  "required_inputs": [
+    {"field": "periods", "type": "array", "required": true, "purpose": "Declare periods, revenue, currency, unit, and reported/forecast status."},
+    {"field": "expense_categories", "type": "array", "required": true, "purpose": "Declare category expense and expense-to-revenue ratios by period."},
+    {"field": "normalization_items", "type": "array", "required": true, "purpose": "Declare capitalized, non-recurring, reclassified, or stock-based items."},
+    {"field": "operating_leverage_summary", "type": "array", "required": true, "purpose": "State category-level leverage and reinvestment interpretation."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace revenue, expense categories, ratios, and normalization items."}
+  ],
+  "evidence_contract": {"hero_evidence": "Three to five aligned small multiples combining absolute expense bars and expense-to-revenue ratio lines on a common period spine.", "supporting_zones": ["expense-small-multiples", "ratio-change-band", "normalization-and-definition-strip", "operating-leverage-decision"], "source_display": ["period-currency-unit", "revenue-denominator", "expense-definition", "normalization-source"]},
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-operating-leverage-title", "required": true, "capacity": {"max_chars": 50, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "aligned-expense-and-ratio-small-multiples", "required": true, "capacity": {"min_categories": 3, "max_categories": 5, "min_periods": 3, "max_periods": 6}},
+    {"slot_id": "normalization_strip", "role": "expense-definition-and-normalization-items", "required": true, "capacity": {"max_items": 6}},
+    {"slot_id": "decision", "role": "leverage-reinvestment-and-quality-summary", "required": true, "capacity": {"max_chars": 220}},
+    {"slot_id": "sources", "role": "period-currency-denominator-definition-and-sources", "required": true, "capacity": {"max_chars": 210}}
+  ],
+  "composition": {"canvas_ratio": "16:9", "reading_path": "title-across-equal-small-multiples-then-down-to-normalization-and-operating-leverage-call", "silhouette": "three-to-five-equal-combo-chart-panels-over-full-width-definition-strip", "visual_center": "ratio-decline-versus-absolute-investment", "connection_form": "common-period-and-revenue-denominator", "primary_area_share": 0.78, "secondary_area_share": 0.22, "chart_rules": ["same-period-order", "bar-for-absolute-line-for-ratio", "show-ratio-start-end-delta", "flag-definition-changes-and-normalizations"]},
+  "density_budget": {"mode": "finance-dense", "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980}, "quantified_facts": {"min": 18, "target": 28}, "min_supporting_zones": 3, "content_occupancy": {"min": 0.78, "max": 0.88}, "typography": {"title_single_line_preferred": true, "chart_label_min_px_at_1600x900": 13, "body_min_px_at_1600x900": 14}},
+  "financial_integrity_gates": [
+    {"gate_id": "ratio-tieout", "rule": "Each displayed expense ratio equals category expense divided by the common revenue denominator."},
+    {"gate_id": "common-period-currency-unit", "rule": "Revenue and every expense category use identical periods, currency, and unit."},
+    {"gate_id": "category-definition-consistency", "rule": "Expense category definitions remain stable or reclassifications are disclosed."},
+    {"gate_id": "normalization-disclosure", "rule": "Material capitalized, non-recurring, stock-based, or reclassified items are disclosed."},
+    {"gate_id": "leverage-not-cost-cutting-only", "rule": "The conclusion distinguishes ratio leverage from absolute underinvestment or one-off reduction."},
+    {"gate_id": "source-traceability", "rule": "Revenue, expenses, ratios, definitions, and normalization items cite declared source IDs."}
+  ],
+  "fallbacks": [{"condition": "fewer-than-three-categories", "recipe_id": "financial-trend-and-driver-bridge"}, {"condition": "revenue-denominator-missing", "recipe_id": "full-width-analytic-matrix"}, {"condition": "expense-reclassification-unresolved", "recipe_id": "pause-for-expense-reconciliation"}],
+  "diversity_signature": {"silhouette": "equal-combo-chart-panels-over-definition-strip", "reading_path": "horizontal-category-scan-then-normalization", "hero_evidence": "expense-and-ratio-small-multiples", "visual_center": "ratio-decline-versus-absolute-spend", "connection_form": "common-revenue-denominator"},
+  "qa_checks": ["single-line-title-or-explicit-exception", "all-ratios-recalculate", "period-order-and-scales-are-clear", "definitions-and-normalizations-visible", "chart-labels-and-body-meet-minimum-font", "currency-unit-period-and-sources-visible"]
+}

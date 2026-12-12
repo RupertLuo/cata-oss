@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "QuickStartRunParams",
+  "type": "object",
+  "required": [
+    "clientRequestId",
+    "placementRevision",
+    "quickstartId",
+    "quickstartVersion",
+    "threadId",
+    "values"
+  ],
+  "properties": {
+    "clientRequestId": {
+      "type": "string"
+    },
+    "editedPrompt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "placementRevision": {
+      "type": "integer",
+      "format": "int32"
+    },
+    "quickstartId": {
+      "type": "string"
+    },
+    "quickstartVersion": {
+      "type": "string"
+    },
+    "threadId": {
+      "type": "string"
+    },
+    "values": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/QuickStartValueSnapshot"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "QuickStartValueSnapshot": {
+      "type": "object",
+      "required": [
+        "id",
+        "value"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

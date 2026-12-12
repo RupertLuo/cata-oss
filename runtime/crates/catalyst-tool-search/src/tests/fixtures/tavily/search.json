@@ -1,0 +1,18 @@
+{
+  "query": "public example",
+  "answer": null,
+  "images": [],
+  "results": [
+    {
+      "title": "Example Domain",
+      "url": "https://example.com/",
+      "content": "A deterministic public example.",
+      "score": 0.99,
+      "raw_content": null,
+      "future_field": "ignored"
+    }
+  ],
+  "response_time": 0.12,
+  "request_id": "fixture-request-id",
+  "future_envelope_field": true
+}

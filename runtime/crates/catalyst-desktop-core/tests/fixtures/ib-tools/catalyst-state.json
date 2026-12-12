@@ -1,0 +1,59 @@
+{
+  "workspaces": [
+    {
+      "id": "ws-project",
+      "name": "冠军项目",
+      "path": "${PROJECT_ROOT}",
+      "created_at": "2026-06-01T00:00:00.000Z",
+      "metadata_json": {}
+    },
+    {
+      "id": "ws-quickstart",
+      "name": "临时任务 · 行业研究",
+      "path": "${QUICKSTART_ROOT}",
+      "hidden": true,
+      "temporary": true,
+      "metadata_json": {
+        "entry_point": "quickstart",
+        "skill_id": "market-research-report",
+        "skill_title": "行业研究报告撰写"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-parent",
+      "workspace_id": "ws-project",
+      "parent_task_id": "",
+      "title": "估值建模",
+      "status": "doing",
+      "evidence": {
+        "links": [
+          { "kind": "file", "path": "legacy/source.pdf" },
+          { "kind": "url", "url": "https://example.invalid/source" }
+        ]
+      },
+      "created_at": "2026-06-02T00:00:00.000Z",
+      "updated_at": "2026-06-03T00:00:00.000Z"
+    },
+    {
+      "id": "task-child",
+      "workspace_id": "ws-project",
+      "parent_task_id": "task-parent",
+      "title": "尽调核查",
+      "status": "todo",
+      "created_at": "2026-06-02T01:00:00.000Z",
+      "updated_at": "2026-06-03T01:00:00.000Z"
+    }
+  ],
+  "files": [
+    {
+      "id": "evidence-file-1",
+      "workspace_id": "ws-project",
+      "name": "旧 EvidenceFS 资料.pdf",
+      "evidence_file_id": "ev-1"
+    }
+  ],
+  "current_workspace_id": "ws-project",
+  "metadata": {}
+}

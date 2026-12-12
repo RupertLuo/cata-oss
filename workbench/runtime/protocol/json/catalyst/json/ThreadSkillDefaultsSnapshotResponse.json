@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ThreadSkillDefaultsSnapshotResponse",
+  "type": "object",
+  "required": [
+    "revision",
+    "skills",
+    "threadId"
+  ],
+  "properties": {
+    "revision": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/SkillReferenceSnapshot"
+      }
+    },
+    "threadId": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "SkillReferenceSnapshot": {
+      "type": "object",
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

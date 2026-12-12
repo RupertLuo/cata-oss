@@ -1,0 +1,182 @@
+/* Boundary: User message attachments component-owned presentation. */
+.user-message-inputs {
+  display: grid;
+  gap: 8px;
+  align-self: flex-end;
+  justify-self: end;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.user-message-contexts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+  justify-self: end;
+}
+
+.user-message-contexts > span {
+  align-items: center;
+  background: color-mix(in srgb, var(--cw-accent) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cw-accent) 24%, transparent);
+  border-radius: 7px;
+  color: var(--cw-text-muted);
+  display: inline-flex;
+  font-size: 12px;
+  gap: 6px;
+  max-width: 240px;
+  overflow: hidden;
+  padding: 5px 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-message-attachments {
+  display: grid;
+  gap: 8px;
+  justify-self: end;
+  width: min(520px, 100%);
+}
+
+.user-message-attachments.has-primary-image {
+  grid-template-columns: minmax(160px, 1.35fr) minmax(150px, 1fr);
+}
+
+.user-message-attachments.is-image-only {
+  width: min(360px, 100%);
+  grid-template-columns: 1fr;
+}
+
+.user-message-attachment-stack {
+  display: grid;
+  gap: 8px;
+}
+
+.user-message-attachment-card {
+  align-items: center;
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border);
+  border-radius: 9px;
+  color: var(--cw-text);
+  cursor: pointer;
+  display: flex;
+  gap: 9px;
+  min-height: 52px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 8px;
+  text-align: left;
+  width: 100%;
+}
+
+.user-message-attachment-card:hover {
+  background: color-mix(in srgb, var(--cw-surface-elevated) 84%, var(--cw-selection));
+  border-color: color-mix(in srgb, var(--cw-accent) 55%, var(--cw-border));
+}
+
+.user-message-attachment-card.is-image {
+  position: relative;
+}
+
+.attachment-image-number {
+  position: absolute;
+  z-index: 2;
+  top: 7px;
+  left: 7px;
+  padding: 3px 7px;
+  color: white;
+  background: rgb(18 45 72 / 82%);
+  border: 1px solid rgb(255 255 255 / 34%);
+  border-radius: 6px;
+  box-shadow: 0 3px 9px rgb(0 0 0 / 18%);
+  backdrop-filter: blur(8px);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.user-message-attachments.has-primary-image > .user-message-attachment-card.is-image {
+  align-items: stretch;
+  min-height: 112px;
+  padding: 0;
+}
+
+.user-message-attachment-card.is-image > img {
+  aspect-ratio: 16 / 10;
+  background: var(--cw-surface-muted);
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.user-message-attachment-card.is-image > img + .attachment-card-copy {
+  background: linear-gradient(transparent, rgb(0 0 0 / 70%));
+  bottom: 0;
+  color: white;
+  left: 0;
+  padding: 24px 10px 8px;
+  position: absolute;
+  right: 0;
+}
+
+.attachment-card-icon {
+  align-items: center;
+  background: var(--cw-surface-muted);
+  border-radius: 7px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+}
+
+.attachment-type-icon {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.attachment-card-icon .attachment-type-icon .file-type-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.attachment-card-copy {
+  display: grid;
+  min-width: 0;
+}
+
+.attachment-card-copy strong,
+.attachment-card-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-card-copy strong { font-size: 13px; font-weight: 600; }
+.attachment-card-copy small { font-size: 11px; }
+
+.user-message-attachment-card:not(.is-image) .attachment-card-copy strong {
+  color: var(--cw-text);
+}
+
+.user-message-attachment-card:not(.is-image) .attachment-card-copy small {
+  color: var(--cw-text-muted);
+}
+
+.attachment-expand-button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 12px;
+  gap: 5px;
+  justify-self: end;
+  padding: 2px 0;
+}
+
+@media (max-width: 680px) {
+  .user-message-attachments.has-primary-image { grid-template-columns: 1fr; }
+}

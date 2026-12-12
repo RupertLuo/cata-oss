@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://catalyst.local/schemas/project-test-catalog-v2.json",
+  "title": "Catalyst project source test catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "revision",
+    "profiles",
+    "selectionRules",
+    "suites"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "./catalog.schema.json"
+    },
+    "schemaVersion": {
+      "const": 2
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+    },
+    "profiles": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "quick"
+        },
+        {
+          "const": "affected"
+        },
+        {
+          "const": "module"
+        },
+        {
+          "const": "source-complete"
+        }
+      ],
+      "items": false
+    },
+    "selectionRules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/selectionRule"
+      }
+    },
+    "suites": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/suite"
+      }
+    }
+  },
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "selectionRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "patterns",
+        "selectSuites"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]*$"
+        },
+        "patterns": {
+          "$ref": "#/$defs/stringList"
+        },
+        "selectSuites": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command",
+        "args",
+        "cwd"
+      ],
+      "properties": {
+        "command": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._+-]+$"
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cwd": {
+          "type": "string",
+          "minLength": 1
+        },
+        "testPatterns": {
+          "$ref": "#/$defs/stringList"
+        },
+        "excludeTestPatterns": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "qualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targets",
+        "features",
+        "tools",
+        "capabilities",
+        "external"
+      ],
+      "properties": {
+        "targets": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "darwin-arm64",
+              "win32-x64"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "features": {
+          "$ref": "#/$defs/stringList"
+        },
+        "tools": {
+          "$ref": "#/$defs/stringList"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "loopback-listener"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "external": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "targetSkips": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/targetSkip"
+          }
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "access"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9:.-]*$"
+        },
+        "access": {
+          "enum": [
+            "shared",
+            "exclusive"
+          ]
+        }
+      }
+    },
+    "resultPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "failureStatus",
+        "timeoutMs",
+        "retry",
+        "allowSkip"
+      ],
+      "properties": {
+        "failureStatus": {
+          "enum": [
+            "failed-product",
+            "failed-test"
+          ]
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 1000
+        },
+        "retry": {
+          "const": 0
+        },
+        "allowSkip": {
+          "type": "boolean"
+        }
+      }
+    },
+    "suite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "owner",
+        "module",
+        "adapter",
+        "sourceComplete",
+        "sourceScopes",
+        "entry",
+        "qualification",
+        "proves",
+        "doesNotProve",
+        "selectionEdges",
+        "sharedResources",
+        "resultPolicy"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]*$"
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "module": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]*$"
+        },
+        "adapter": {
+          "enum": [
+            "vitest",
+            "node-test",
+            "cargo-test"
+          ]
+        },
+        "sourceComplete": {
+          "type": "boolean"
+        },
+        "sourceScopes": {
+          "$ref": "#/$defs/stringList"
+        },
+        "entry": {
+          "$ref": "#/$defs/entry"
+        },
+        "qualification": {
+          "$ref": "#/$defs/qualification"
+        },
+        "proves": {
+          "$ref": "#/$defs/stringList"
+        },
+        "doesNotProve": {
+          "$ref": "#/$defs/stringList"
+        },
+        "selectionEdges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "sharedResources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          }
+        },
+        "resultPolicy": {
+          "$ref": "#/$defs/resultPolicy"
+        }
+      }
+    },
+    "targetSkip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "testNames"
+      ],
+      "properties": {
+        "target": {
+          "enum": [
+            "darwin-arm64",
+            "win32-x64"
+          ]
+        },
+        "testNames": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    }
+  }
+}

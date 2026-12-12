@@ -1,0 +1,74 @@
+/* Boundary: FollowUpQueue-owned presentation. */
+
+.follow-up-queue {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 10px;
+  margin: 0 0 8px;
+  list-style: none;
+}
+
+.follow-up-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 38px;
+  padding: 7px 8px 7px 12px;
+  background: color-mix(in srgb, var(--cw-surface) 90%, var(--cw-accent) 10%);
+  border: 1px solid var(--cw-border-subtle);
+  border-radius: 10px;
+}
+
+/* Held items never leave the queue on their own; make that visible instead of looking pending. */
+.follow-up-item.is-held {
+  background: color-mix(in srgb, var(--cw-surface) 88%, var(--cw-danger) 12%);
+  border-color: color-mix(in srgb, var(--cw-border-subtle) 60%, var(--cw-danger) 40%);
+}
+
+.follow-up-item.is-held .follow-up-hint {
+  color: var(--cw-danger);
+}
+
+.follow-up-copy {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.follow-up-hint {
+  grid-column: 1;
+  color: var(--cw-text-muted);
+}
+
+.follow-up-actions {
+  display: flex;
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-items: center;
+  gap: 2px;
+}
+
+.follow-up-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 28px;
+  padding: 4px 6px;
+  color: var(--cw-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+}
+
+.follow-up-actions button:hover:not(:disabled) {
+  color: var(--cw-text);
+  background: var(--cw-surface-hover);
+}
+
+.follow-up-error {
+  margin: 0 12px 6px;
+  color: var(--cw-danger);
+  font-size: 12px;
+}

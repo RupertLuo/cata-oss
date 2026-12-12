@@ -1,0 +1,105 @@
+.task-sources {
+  position: relative;
+  flex-shrink: 0;
+}
+.task-sources__trigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: none;
+  color: var(--cw-text-muted, #737373);
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.task-sources__trigger:hover {
+  background: var(--cw-hover, #f3f3f3);
+}
+.task-sources__badge {
+  font-size: 10px;
+}
+.task-sources__popup {
+  box-sizing: border-box;
+  max-height: var(--available-height, 420px);
+  overflow: auto;
+  width: min(330px, calc(100vw - 48px));
+  padding: 12px;
+  border: 1px solid var(--cw-border, #dedede);
+  border-radius: 10px;
+  background: var(--cw-surface-elevated, #fff);
+  color: var(--cw-text, #222);
+  box-shadow: 0 8px 28px #00000014;
+  z-index: 30;
+  font-size: 12px;
+}
+.task-sources__popup > strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.task-sources__popup label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+}
+.task-sources__entry + .task-sources__entry {
+  margin-top: 5px;
+}
+.task-sources__popup label > small {
+  max-width: 48%;
+  text-align: right;
+}
+.task-sources__details {
+  margin: -1px 0 4px 21px;
+  font-size: 11px;
+  color: var(--cw-text-muted, #777);
+  line-height: 1.5;
+}
+.task-sources__details summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.task-sources__details dl {
+  margin: 6px 0 8px;
+}
+.task-sources__details dl > div {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  gap: 7px;
+  margin-top: 4px;
+}
+.task-sources__details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.task-sources__popup label span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.task-sources__popup input {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--cw-text, #222);
+}
+.task-sources__popup small,
+.task-sources__popup p {
+  font-size: 11px;
+  color: var(--cw-text-muted, #777);
+  line-height: 1.55;
+}
+.task-sources__popup p {
+  border-top: 1px solid var(--cw-border, #eee);
+  padding-top: 8px;
+  margin: 7px 0;
+}
+.task-sources__popup button {
+  font: inherit;
+  cursor: pointer;
+}
+.task-sources__popup [role="status"] {
+  font-size: 11px;
+}

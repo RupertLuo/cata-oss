@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "repository": "RupertLuo/catalyst-codex-private",
+  "sourceCommit": "6f34b89c75f9065cfad8b38673c13d120579bc16",
+  "codexRepository": "RupertLuo/codex",
+  "codexRevision": "ac9772e8d572100bc278ade1a1470f456852d46f",
+  "catalystPackageVersion": "0.1.0",
+  "privateSkillBundleFormat": 5,
+  "privateProtocolVersion": 43,
+  "protocolSchemaDigest": "b22aaf4a6e36d76f209d538f7c0f484a58001649d608746977212e70e89306b1"
+}

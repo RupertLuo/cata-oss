@@ -1,0 +1,1176 @@
+{
+  "schema": "catalyst.financial-model-map.v1",
+  "model_id": "project-helix-dcf-sensitivity",
+  "as_of_date": "2026-12-31",
+  "currency": "USD",
+  "unit": "USDm and USD/share",
+  "model_source": {
+    "location": "sources/project-helix-dcf-model.xlsx",
+    "refreshed_at": "2026-07-21T21:00:00+08:00",
+    "source_ids": [
+      "S-HELIX-DCF"
+    ]
+  },
+  "chart_manifest_path": "dcf-sensitivity-chart-data.example.json",
+  "sign_convention": {
+    "debt": "positive_deduction",
+    "cash": "positive_addition",
+    "non_controlling_interest": "positive_deduction",
+    "investments": "positive_addition"
+  },
+  "rounding": {
+    "mode": "half_up"
+  },
+  "inputs": [
+    {
+      "input_id": "fcf-2027",
+      "label": "Unlevered FCF 2027E",
+      "value": 100,
+      "fact_id": "F001",
+      "fact_value_path": "/value/0/value",
+      "fact_period_path": "/value/0/period",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "2027E",
+      "basis": "management-case",
+      "metric_id": "unlevered-fcf"
+    },
+    {
+      "input_id": "fcf-2028",
+      "label": "Unlevered FCF 2028E",
+      "value": 115,
+      "fact_id": "F001",
+      "fact_value_path": "/value/1/value",
+      "fact_period_path": "/value/1/period",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "2028E",
+      "basis": "management-case",
+      "metric_id": "unlevered-fcf"
+    },
+    {
+      "input_id": "fcf-2029",
+      "label": "Unlevered FCF 2029E",
+      "value": 130,
+      "fact_id": "F001",
+      "fact_value_path": "/value/2/value",
+      "fact_period_path": "/value/2/period",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "2029E",
+      "basis": "management-case",
+      "metric_id": "unlevered-fcf"
+    },
+    {
+      "input_id": "fcf-2030",
+      "label": "Unlevered FCF 2030E",
+      "value": 145,
+      "fact_id": "F001",
+      "fact_value_path": "/value/3/value",
+      "fact_period_path": "/value/3/period",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "2030E",
+      "basis": "management-case",
+      "metric_id": "unlevered-fcf"
+    },
+    {
+      "input_id": "fcf-2031",
+      "label": "Unlevered FCF 2031E",
+      "value": 160,
+      "fact_id": "F001",
+      "fact_value_path": "/value/4/value",
+      "fact_period_path": "/value/4/period",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "2031E",
+      "basis": "management-case",
+      "metric_id": "unlevered-fcf"
+    },
+    {
+      "input_id": "wacc-8",
+      "label": "WACC 8.0%",
+      "value": 0.08,
+      "fact_id": "F002",
+      "fact_value_path": "/value/0",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "N/A",
+      "unit": "ratio",
+      "period": "Valuation date",
+      "basis": "sensitivity-assumption",
+      "metric_id": "wacc"
+    },
+    {
+      "input_id": "wacc-9",
+      "label": "WACC 9.0%",
+      "value": 0.09,
+      "fact_id": "F002",
+      "fact_value_path": "/value/1",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "N/A",
+      "unit": "ratio",
+      "period": "Valuation date",
+      "basis": "sensitivity-assumption",
+      "metric_id": "wacc"
+    },
+    {
+      "input_id": "wacc-10",
+      "label": "WACC 10.0%",
+      "value": 0.1,
+      "fact_id": "F002",
+      "fact_value_path": "/value/2",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "N/A",
+      "unit": "ratio",
+      "period": "Valuation date",
+      "basis": "sensitivity-assumption",
+      "metric_id": "wacc"
+    },
+    {
+      "input_id": "growth-1",
+      "label": "Perpetual growth 1.0%",
+      "value": 0.01,
+      "fact_id": "F003",
+      "fact_value_path": "/value/0",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "N/A",
+      "unit": "ratio",
+      "period": "Terminal year",
+      "basis": "sensitivity-assumption",
+      "metric_id": "perpetual-growth"
+    },
+    {
+      "input_id": "growth-2",
+      "label": "Perpetual growth 2.0%",
+      "value": 0.02,
+      "fact_id": "F003",
+      "fact_value_path": "/value/1",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "N/A",
+      "unit": "ratio",
+      "period": "Terminal year",
+      "basis": "sensitivity-assumption",
+      "metric_id": "perpetual-growth"
+    },
+    {
+      "input_id": "growth-3",
+      "label": "Perpetual growth 3.0%",
+      "value": 0.03,
+      "fact_id": "F003",
+      "fact_value_path": "/value/2",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "N/A",
+      "unit": "ratio",
+      "period": "Terminal year",
+      "basis": "sensitivity-assumption",
+      "metric_id": "perpetual-growth"
+    },
+    {
+      "input_id": "debt",
+      "label": "Debt",
+      "value": 400,
+      "fact_id": "F004",
+      "fact_value_path": "/value/debt",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Valuation date",
+      "basis": "valuation-date",
+      "metric_id": "debt"
+    },
+    {
+      "input_id": "cash",
+      "label": "Cash",
+      "value": 100,
+      "fact_id": "F004",
+      "fact_value_path": "/value/cash",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Valuation date",
+      "basis": "valuation-date",
+      "metric_id": "cash"
+    },
+    {
+      "input_id": "nci",
+      "label": "Non-controlling interest",
+      "value": 20,
+      "fact_id": "F004",
+      "fact_value_path": "/value/non_controlling_interest",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Valuation date",
+      "basis": "valuation-date",
+      "metric_id": "non-controlling-interest"
+    },
+    {
+      "input_id": "investments",
+      "label": "Investments",
+      "value": 30,
+      "fact_id": "F004",
+      "fact_value_path": "/value/investments",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Valuation date",
+      "basis": "valuation-date",
+      "metric_id": "investments"
+    },
+    {
+      "input_id": "diluted-shares",
+      "label": "Diluted shares",
+      "value": 100,
+      "fact_id": "F005",
+      "fact_value_path": "/value",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "N/A",
+      "unit": "million shares",
+      "period": "Valuation date",
+      "basis": "valuation-date",
+      "metric_id": "diluted-shares"
+    },
+    {
+      "input_id": "pv-fcf-2027",
+      "label": "Present value of FCF 2027E",
+      "value": 91.74,
+      "fact_id": "F006",
+      "fact_value_path": "/value/forecast_present_values/0",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Valuation date",
+      "basis": "base-case-gordon-growth",
+      "metric_id": "present-value-fcf"
+    },
+    {
+      "input_id": "pv-fcf-2028",
+      "label": "Present value of FCF 2028E",
+      "value": 96.79,
+      "fact_id": "F006",
+      "fact_value_path": "/value/forecast_present_values/1",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Valuation date",
+      "basis": "base-case-gordon-growth",
+      "metric_id": "present-value-fcf"
+    },
+    {
+      "input_id": "pv-fcf-2029",
+      "label": "Present value of FCF 2029E",
+      "value": 100.38,
+      "fact_id": "F006",
+      "fact_value_path": "/value/forecast_present_values/2",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Valuation date",
+      "basis": "base-case-gordon-growth",
+      "metric_id": "present-value-fcf"
+    },
+    {
+      "input_id": "pv-fcf-2030",
+      "label": "Present value of FCF 2030E",
+      "value": 102.72,
+      "fact_id": "F006",
+      "fact_value_path": "/value/forecast_present_values/3",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Valuation date",
+      "basis": "base-case-gordon-growth",
+      "metric_id": "present-value-fcf"
+    },
+    {
+      "input_id": "pv-fcf-2031",
+      "label": "Present value of FCF 2031E",
+      "value": 103.99,
+      "fact_id": "F006",
+      "fact_value_path": "/value/forecast_present_values/4",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Valuation date",
+      "basis": "base-case-gordon-growth",
+      "metric_id": "present-value-fcf"
+    },
+    {
+      "input_id": "forecast-pv",
+      "label": "Forecast-period present value",
+      "value": 495.63,
+      "fact_id": "F006",
+      "fact_value_path": "/value/forecast_present_value",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Valuation date",
+      "basis": "base-case-gordon-growth",
+      "metric_id": "forecast-present-value"
+    },
+    {
+      "input_id": "terminal-value",
+      "label": "Terminal value",
+      "value": 2331.43,
+      "fact_id": "F006",
+      "fact_value_path": "/value/terminal_value",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "2031E",
+      "basis": "base-case-gordon-growth",
+      "metric_id": "terminal-value"
+    },
+    {
+      "input_id": "terminal-pv",
+      "label": "Terminal present value",
+      "value": 1515.27,
+      "fact_id": "F006",
+      "fact_value_path": "/value/terminal_present_value",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Valuation date",
+      "basis": "base-case-gordon-growth",
+      "metric_id": "terminal-present-value"
+    },
+    {
+      "input_id": "enterprise-value",
+      "label": "Enterprise value",
+      "value": 2010.9,
+      "fact_id": "F006",
+      "fact_value_path": "/value/enterprise_value",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Valuation date",
+      "basis": "base-case-gordon-growth",
+      "metric_id": "enterprise-value"
+    },
+    {
+      "input_id": "equity-value",
+      "label": "Equity value",
+      "value": 1720.9,
+      "fact_id": "F006",
+      "fact_value_path": "/value/equity_value",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Valuation date",
+      "basis": "base-case-gordon-growth",
+      "metric_id": "equity-value"
+    },
+    {
+      "input_id": "per-share-value",
+      "label": "Per-share value",
+      "value": 17.21,
+      "fact_id": "F006",
+      "fact_value_path": "/value/per_share_value",
+      "source_ids": [
+        "S-HELIX-DCF"
+      ],
+      "currency": "USD",
+      "unit": "USD/share",
+      "period": "Valuation date",
+      "basis": "base-case-gordon-growth",
+      "metric_id": "dcf-equity-per-share"
+    }
+  ],
+  "checks": [
+    {
+      "check_id": "pv-fcf-2027",
+      "operation": "present_value",
+      "formula": "100 / (1 + 9.0%)^1",
+      "expected": 91.74,
+      "actual": 91.74,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "roles": {
+        "value": "fcf-2027",
+        "discount_rate": "wacc-9"
+      },
+      "parameters": {
+        "periods": 1
+      },
+      "actual_input_id": "pv-fcf-2027"
+    },
+    {
+      "check_id": "pv-fcf-2028",
+      "operation": "present_value",
+      "formula": "115 / (1 + 9.0%)^2",
+      "expected": 96.79,
+      "actual": 96.79,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "roles": {
+        "value": "fcf-2028",
+        "discount_rate": "wacc-9"
+      },
+      "parameters": {
+        "periods": 2
+      },
+      "actual_input_id": "pv-fcf-2028"
+    },
+    {
+      "check_id": "pv-fcf-2029",
+      "operation": "present_value",
+      "formula": "130 / (1 + 9.0%)^3",
+      "expected": 100.38,
+      "actual": 100.38,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "roles": {
+        "value": "fcf-2029",
+        "discount_rate": "wacc-9"
+      },
+      "parameters": {
+        "periods": 3
+      },
+      "actual_input_id": "pv-fcf-2029"
+    },
+    {
+      "check_id": "pv-fcf-2030",
+      "operation": "present_value",
+      "formula": "145 / (1 + 9.0%)^4",
+      "expected": 102.72,
+      "actual": 102.72,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "roles": {
+        "value": "fcf-2030",
+        "discount_rate": "wacc-9"
+      },
+      "parameters": {
+        "periods": 4
+      },
+      "actual_input_id": "pv-fcf-2030"
+    },
+    {
+      "check_id": "pv-fcf-2031",
+      "operation": "present_value",
+      "formula": "160 / (1 + 9.0%)^5",
+      "expected": 103.99,
+      "actual": 103.99,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "roles": {
+        "value": "fcf-2031",
+        "discount_rate": "wacc-9"
+      },
+      "parameters": {
+        "periods": 5
+      },
+      "actual_input_id": "pv-fcf-2031"
+    },
+    {
+      "check_id": "forecast-pv-total",
+      "operation": "discounted_sum",
+      "formula": "Σ FCF(t) / (1 + 9.0%)^t for 2027E-2031E",
+      "expected": 495.63,
+      "actual": 495.63,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "groups": {
+        "values": [
+          "fcf-2027",
+          "fcf-2028",
+          "fcf-2029",
+          "fcf-2030",
+          "fcf-2031"
+        ]
+      },
+      "roles": {"discount_rate": "wacc-9"},
+      "parameters": {"periods": [1, 2, 3, 4, 5]},
+      "actual_input_id": "forecast-pv"
+    },
+    {
+      "check_id": "terminal-value-base",
+      "operation": "terminal_value_gordon",
+      "formula": "160 × (1 + 2.0%) / (9.0% - 2.0%)",
+      "expected": 2331.43,
+      "actual": 2331.43,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "roles": {
+        "cash_flow": "fcf-2031",
+        "discount_rate": "wacc-9",
+        "growth_rate": "growth-2"
+      },
+      "actual_input_id": "terminal-value"
+    },
+    {
+      "check_id": "terminal-pv-base",
+      "operation": "present_value",
+      "formula": "2,331.43 / (1 + 9.0%)^5",
+      "expected": 1515.27,
+      "actual": 1515.27,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "roles": {
+        "value": "terminal-value",
+        "discount_rate": "wacc-9"
+      },
+      "parameters": {
+        "periods": 5
+      },
+      "actual_input_id": "terminal-pv"
+    },
+    {
+      "check_id": "enterprise-value-base",
+      "operation": "sum",
+      "formula": "495.63 + 1,515.27",
+      "expected": 2010.9,
+      "actual": 2010.9,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "input_ids": [
+        "forecast-pv",
+        "terminal-pv"
+      ],
+      "actual_input_id": "enterprise-value"
+    },
+    {
+      "check_id": "equity-value-base",
+      "operation": "ev_to_equity",
+      "formula": "2,010.90 - 400 + 100 - 20 + 30",
+      "expected": 1720.9,
+      "actual": 1720.9,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "roles": {
+        "enterprise_value": "enterprise-value",
+        "debt": "debt",
+        "cash": "cash",
+        "non_controlling_interest": "nci",
+        "investments": "investments"
+      },
+      "actual_input_id": "equity-value"
+    },
+    {
+      "check_id": "per-share-base",
+      "operation": "per_share",
+      "formula": "1,720.90 / 100",
+      "expected": 17.21,
+      "actual": 17.21,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "roles": {
+        "equity_value": "equity-value",
+        "diluted_shares": "diluted-shares"
+      },
+      "actual_input_id": "per-share-value"
+    },
+    {
+      "check_id": "dcf-wacc-8-g-1",
+      "operation": "dcf_per_share",
+      "formula": "(PV of 2027E-2031E FCF at 8.0% + PV of Gordon terminal value at g 1.0% - debt + cash - NCI + investments) / diluted shares",
+      "expected": 17.91,
+      "actual": 17.91,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "groups": {
+        "forecast_cash_flows": [
+          "fcf-2027",
+          "fcf-2028",
+          "fcf-2029",
+          "fcf-2030",
+          "fcf-2031"
+        ]
+      },
+      "roles": {
+        "discount_rate": "wacc-8",
+        "growth_rate": "growth-1",
+        "debt": "debt",
+        "cash": "cash",
+        "non_controlling_interest": "nci",
+        "investments": "investments",
+        "diluted_shares": "diluted-shares"
+      },
+      "parameters": {
+        "periods": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "result_metric_id": "dcf-equity-per-share",
+      "result_currency": "USD",
+      "result_unit": "USD/share",
+      "result_period": "2027E-2031E",
+      "result_basis": "unlevered-fcf-gordon-growth",
+      "chart_series_id": "wacc-8",
+      "chart_category_id": "g-1"
+    },
+    {
+      "check_id": "dcf-wacc-8-g-2",
+      "operation": "dcf_per_share",
+      "formula": "(PV of 2027E-2031E FCF at 8.0% + PV of Gordon terminal value at g 2.0% - debt + cash - NCI + investments) / diluted shares",
+      "expected": 20.71,
+      "actual": 20.71,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "groups": {
+        "forecast_cash_flows": [
+          "fcf-2027",
+          "fcf-2028",
+          "fcf-2029",
+          "fcf-2030",
+          "fcf-2031"
+        ]
+      },
+      "roles": {
+        "discount_rate": "wacc-8",
+        "growth_rate": "growth-2",
+        "debt": "debt",
+        "cash": "cash",
+        "non_controlling_interest": "nci",
+        "investments": "investments",
+        "diluted_shares": "diluted-shares"
+      },
+      "parameters": {
+        "periods": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "result_metric_id": "dcf-equity-per-share",
+      "result_currency": "USD",
+      "result_unit": "USD/share",
+      "result_period": "2027E-2031E",
+      "result_basis": "unlevered-fcf-gordon-growth",
+      "chart_series_id": "wacc-8",
+      "chart_category_id": "g-2"
+    },
+    {
+      "check_id": "dcf-wacc-8-g-3",
+      "operation": "dcf_per_share",
+      "formula": "(PV of 2027E-2031E FCF at 8.0% + PV of Gordon terminal value at g 3.0% - debt + cash - NCI + investments) / diluted shares",
+      "expected": 24.63,
+      "actual": 24.63,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "groups": {
+        "forecast_cash_flows": [
+          "fcf-2027",
+          "fcf-2028",
+          "fcf-2029",
+          "fcf-2030",
+          "fcf-2031"
+        ]
+      },
+      "roles": {
+        "discount_rate": "wacc-8",
+        "growth_rate": "growth-3",
+        "debt": "debt",
+        "cash": "cash",
+        "non_controlling_interest": "nci",
+        "investments": "investments",
+        "diluted_shares": "diluted-shares"
+      },
+      "parameters": {
+        "periods": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "result_metric_id": "dcf-equity-per-share",
+      "result_currency": "USD",
+      "result_unit": "USD/share",
+      "result_period": "2027E-2031E",
+      "result_basis": "unlevered-fcf-gordon-growth",
+      "chart_series_id": "wacc-8",
+      "chart_category_id": "g-3"
+    },
+    {
+      "check_id": "dcf-wacc-9-g-1",
+      "operation": "dcf_per_share",
+      "formula": "(PV of 2027E-2031E FCF at 9.0% + PV of Gordon terminal value at g 1.0% - debt + cash - NCI + investments) / diluted shares",
+      "expected": 15.18,
+      "actual": 15.18,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "groups": {
+        "forecast_cash_flows": [
+          "fcf-2027",
+          "fcf-2028",
+          "fcf-2029",
+          "fcf-2030",
+          "fcf-2031"
+        ]
+      },
+      "roles": {
+        "discount_rate": "wacc-9",
+        "growth_rate": "growth-1",
+        "debt": "debt",
+        "cash": "cash",
+        "non_controlling_interest": "nci",
+        "investments": "investments",
+        "diluted_shares": "diluted-shares"
+      },
+      "parameters": {
+        "periods": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "result_metric_id": "dcf-equity-per-share",
+      "result_currency": "USD",
+      "result_unit": "USD/share",
+      "result_period": "2027E-2031E",
+      "result_basis": "unlevered-fcf-gordon-growth",
+      "chart_series_id": "wacc-9",
+      "chart_category_id": "g-1"
+    },
+    {
+      "check_id": "dcf-wacc-9-g-2",
+      "operation": "dcf_per_share",
+      "formula": "(PV of 2027E-2031E FCF at 9.0% + PV of Gordon terminal value at g 2.0% - debt + cash - NCI + investments) / diluted shares",
+      "expected": 17.21,
+      "actual": 17.21,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "groups": {
+        "forecast_cash_flows": [
+          "fcf-2027",
+          "fcf-2028",
+          "fcf-2029",
+          "fcf-2030",
+          "fcf-2031"
+        ]
+      },
+      "roles": {
+        "discount_rate": "wacc-9",
+        "growth_rate": "growth-2",
+        "debt": "debt",
+        "cash": "cash",
+        "non_controlling_interest": "nci",
+        "investments": "investments",
+        "diluted_shares": "diluted-shares"
+      },
+      "parameters": {
+        "periods": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "result_metric_id": "dcf-equity-per-share",
+      "result_currency": "USD",
+      "result_unit": "USD/share",
+      "result_period": "2027E-2031E",
+      "result_basis": "unlevered-fcf-gordon-growth",
+      "chart_series_id": "wacc-9",
+      "chart_category_id": "g-2"
+    },
+    {
+      "check_id": "dcf-wacc-9-g-3",
+      "operation": "dcf_per_share",
+      "formula": "(PV of 2027E-2031E FCF at 9.0% + PV of Gordon terminal value at g 3.0% - debt + cash - NCI + investments) / diluted shares",
+      "expected": 19.91,
+      "actual": 19.91,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "groups": {
+        "forecast_cash_flows": [
+          "fcf-2027",
+          "fcf-2028",
+          "fcf-2029",
+          "fcf-2030",
+          "fcf-2031"
+        ]
+      },
+      "roles": {
+        "discount_rate": "wacc-9",
+        "growth_rate": "growth-3",
+        "debt": "debt",
+        "cash": "cash",
+        "non_controlling_interest": "nci",
+        "investments": "investments",
+        "diluted_shares": "diluted-shares"
+      },
+      "parameters": {
+        "periods": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "result_metric_id": "dcf-equity-per-share",
+      "result_currency": "USD",
+      "result_unit": "USD/share",
+      "result_period": "2027E-2031E",
+      "result_basis": "unlevered-fcf-gordon-growth",
+      "chart_series_id": "wacc-9",
+      "chart_category_id": "g-3"
+    },
+    {
+      "check_id": "dcf-wacc-10-g-1",
+      "operation": "dcf_per_share",
+      "formula": "(PV of 2027E-2031E FCF at 10.0% + PV of Gordon terminal value at g 1.0% - debt + cash - NCI + investments) / diluted shares",
+      "expected": 13.07,
+      "actual": 13.07,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "groups": {
+        "forecast_cash_flows": [
+          "fcf-2027",
+          "fcf-2028",
+          "fcf-2029",
+          "fcf-2030",
+          "fcf-2031"
+        ]
+      },
+      "roles": {
+        "discount_rate": "wacc-10",
+        "growth_rate": "growth-1",
+        "debt": "debt",
+        "cash": "cash",
+        "non_controlling_interest": "nci",
+        "investments": "investments",
+        "diluted_shares": "diluted-shares"
+      },
+      "parameters": {
+        "periods": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "result_metric_id": "dcf-equity-per-share",
+      "result_currency": "USD",
+      "result_unit": "USD/share",
+      "result_period": "2027E-2031E",
+      "result_basis": "unlevered-fcf-gordon-growth",
+      "chart_series_id": "wacc-10",
+      "chart_category_id": "g-1"
+    },
+    {
+      "check_id": "dcf-wacc-10-g-2",
+      "operation": "dcf_per_share",
+      "formula": "(PV of 2027E-2031E FCF at 10.0% + PV of Gordon terminal value at g 2.0% - debt + cash - NCI + investments) / diluted shares",
+      "expected": 14.59,
+      "actual": 14.59,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "groups": {
+        "forecast_cash_flows": [
+          "fcf-2027",
+          "fcf-2028",
+          "fcf-2029",
+          "fcf-2030",
+          "fcf-2031"
+        ]
+      },
+      "roles": {
+        "discount_rate": "wacc-10",
+        "growth_rate": "growth-2",
+        "debt": "debt",
+        "cash": "cash",
+        "non_controlling_interest": "nci",
+        "investments": "investments",
+        "diluted_shares": "diluted-shares"
+      },
+      "parameters": {
+        "periods": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "result_metric_id": "dcf-equity-per-share",
+      "result_currency": "USD",
+      "result_unit": "USD/share",
+      "result_period": "2027E-2031E",
+      "result_basis": "unlevered-fcf-gordon-growth",
+      "chart_series_id": "wacc-10",
+      "chart_category_id": "g-2"
+    },
+    {
+      "check_id": "dcf-wacc-10-g-3",
+      "operation": "dcf_per_share",
+      "formula": "(PV of 2027E-2031E FCF at 10.0% + PV of Gordon terminal value at g 3.0% - debt + cash - NCI + investments) / diluted shares",
+      "expected": 16.54,
+      "actual": 16.54,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "groups": {
+        "forecast_cash_flows": [
+          "fcf-2027",
+          "fcf-2028",
+          "fcf-2029",
+          "fcf-2030",
+          "fcf-2031"
+        ]
+      },
+      "roles": {
+        "discount_rate": "wacc-10",
+        "growth_rate": "growth-3",
+        "debt": "debt",
+        "cash": "cash",
+        "non_controlling_interest": "nci",
+        "investments": "investments",
+        "diluted_shares": "diluted-shares"
+      },
+      "parameters": {
+        "periods": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "result_metric_id": "dcf-equity-per-share",
+      "result_currency": "USD",
+      "result_unit": "USD/share",
+      "result_period": "2027E-2031E",
+      "result_basis": "unlevered-fcf-gordon-growth",
+      "chart_series_id": "wacc-10",
+      "chart_category_id": "g-3"
+    }
+  ],
+  "chart_bindings": [
+    {
+      "chart_id": "dcf-sensitivity-heatmap",
+      "chart_type": "heatmap",
+      "period": "2027E-2031E",
+      "basis": "unlevered-fcf-gordon-growth",
+      "category_ids": [
+        "g-1",
+        "g-2",
+        "g-3"
+      ],
+      "category_labels": [
+        "g 1.0%",
+        "g 2.0%",
+        "g 3.0%"
+      ],
+      "series": [
+        {
+          "series_id": "wacc-8",
+          "role": "row",
+          "metric_id": "dcf-equity-per-share",
+          "unit": "USD/share",
+          "display_decimals": 2,
+          "check_ids": [
+            "dcf-wacc-8-g-1",
+            "dcf-wacc-8-g-2",
+            "dcf-wacc-8-g-3"
+          ]
+        },
+        {
+          "series_id": "wacc-9",
+          "role": "row",
+          "metric_id": "dcf-equity-per-share",
+          "unit": "USD/share",
+          "display_decimals": 2,
+          "check_ids": [
+            "dcf-wacc-9-g-1",
+            "dcf-wacc-9-g-2",
+            "dcf-wacc-9-g-3"
+          ]
+        },
+        {
+          "series_id": "wacc-10",
+          "role": "row",
+          "metric_id": "dcf-equity-per-share",
+          "unit": "USD/share",
+          "display_decimals": 2,
+          "check_ids": [
+            "dcf-wacc-10-g-1",
+            "dcf-wacc-10-g-2",
+            "dcf-wacc-10-g-3"
+          ]
+        }
+      ],
+      "source_range": {
+        "fact_ids": [
+          "F001",
+          "F002",
+          "F003",
+          "F004",
+          "F005"
+        ],
+        "source_ids": [
+          "S-HELIX-DCF"
+        ]
+      }
+    }
+  ]
+}

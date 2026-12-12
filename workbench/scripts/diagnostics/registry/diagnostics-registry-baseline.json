@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "revision": "001",
+  "modules": [
+    {
+      "id": "observability-bundle-v2",
+      "owner": "electron-main",
+      "consumers": [
+        "diagnostics-analyzer",
+        "support"
+      ],
+      "schema": {
+        "current": 2,
+        "accepted": [
+          2
+        ],
+        "compatibility": "additive-only",
+        "source": {
+          "path": "apps/desktop/electron/observability-contract.mjs",
+          "export": "DIAGNOSTICS_BUNDLE_SCHEMA_VERSION"
+        }
+      },
+      "privacy": {
+        "classification": "support-metadata",
+        "content": "structured-allowlist-only",
+        "controls": [
+          "no-customer-content",
+          "no-stable-user-or-device-identity",
+          "revalidate-before-export"
+        ]
+      },
+      "retention": {
+        "kind": "user-export-only",
+        "location": "user-selected-new-file",
+        "maximumBytes": null,
+        "generations": null
+      },
+      "loss": {
+        "states": [
+          "none",
+          "reported",
+          "unknown"
+        ],
+        "interpretation": "required-module-unavailable-is-insufficient; reported-or-unknown-loss-is-partial"
+      },
+      "analyzer": {
+        "rule": "require-present-module-and-known-schema",
+        "requires": [
+          "observability.events-v1",
+          "observability.safe-errors-v2",
+          "observability.evidence-loss-v1"
+        ]
+      },
+      "tests": [
+        "apps/desktop/electron/observability-contract.test.mjs",
+        "apps/desktop/electron/observability-store.test.mjs",
+        "scripts/tests/diagnostics-registry.test.mjs"
+      ],
+      "deprecation": {
+        "status": "active",
+        "since": null,
+        "replacement": null,
+        "conditions": []
+      },
+      "signals": [
+        {
+          "id": "observability.events-v1",
+          "owner": "electron-main",
+          "consumers": [
+            "diagnostics-analyzer",
+            "support"
+          ],
+          "schema": {
+            "current": 1,
+            "accepted": [
+              1
+            ],
+            "compatibility": "additive-enum-values-exact-record-keys",
+            "source": {
+              "path": "apps/desktop/electron/observability-contract.mjs",
+              "export": "DIAGNOSTICS_EVENT_SCHEMA_VERSION"
+            }
+          },
+          "privacy": {
+            "classification": "support-metadata",
+            "content": "fixed-enums-and-bounded-numbers",
+            "controls": [
+              "reject-unknown-record-keys",
+              "no-path-url-account-or-payload"
+            ]
+          },
+          "retention": {
+            "kind": "bounded-rotating-local",
+            "location": "diagnostics/observability-v1",
+            "maximumBytes": 4194304,
+            "generations": 2
+          },
+          "loss": {
+            "states": [
+              "none",
+              "reported",
+              "unknown"
+            ],
+            "interpretation": "corrupt-future-or-missing-records-lower-analysis-confidence"
+          },
+          "analyzer": {
+            "rule": "validate-exact-event-schema-before-analysis",
+            "requires": []
+          },
+          "tests": [
+            "apps/desktop/electron/observability-contract.test.mjs",
+            "apps/desktop/electron/observability-store.test.mjs",
+            "scripts/tests/diagnostics-registry.test.mjs"
+          ],
+          "deprecation": {
+            "status": "active",
+            "since": null,
+            "replacement": null,
+            "conditions": []
+          }
+        },
+        {
+          "id": "observability.safe-errors-v2",
+          "owner": "electron-main",
+          "consumers": [
+            "diagnostics-analyzer",
+            "support"
+          ],
+          "schema": {
+            "current": 2,
+            "accepted": [
+              2
+            ],
+            "compatibility": "new-schema-required-for-shape-change",
+            "source": {
+              "path": "apps/desktop/electron/observability-contract.mjs",
+              "export": "DIAGNOSTICS_ERROR_RECORD_SCHEMA_VERSION"
+            }
+          },
+          "privacy": {
+            "classification": "support-metadata",
+            "content": "redacted-safe-error-fields",
+            "controls": [
+              "remove-dynamic-message-and-action-for-analysis",
+              "sanitize-secret-location-and-url-text",
+              "revalidate-before-export"
+            ]
+          },
+          "retention": {
+            "kind": "bounded-rotating-local",
+            "location": "diagnostics",
+            "maximumBytes": 8388608,
+            "generations": 2
+          },
+          "loss": {
+            "states": [
+              "none",
+              "reported",
+              "unknown"
+            ],
+            "interpretation": "invalid-or-unavailable-generations-are-manifest-evidence-not-analyzable-records"
+          },
+          "analyzer": {
+            "rule": "project-and-revalidate-safe-errors-before-analysis",
+            "requires": []
+          },
+          "tests": [
+            "apps/desktop/electron/observability-contract.test.mjs",
+            "apps/desktop/electron/observability-store.test.mjs",
+            "scripts/tests/diagnostics-registry.test.mjs"
+          ],
+          "deprecation": {
+            "status": "active",
+            "since": null,
+            "replacement": null,
+            "conditions": []
+          }
+        },
+        {
+          "id": "observability.evidence-loss-v1",
+          "owner": "electron-main",
+          "consumers": [
+            "diagnostics-analyzer",
+            "support"
+          ],
+          "schema": {
+            "current": 1,
+            "accepted": [
+              1
+            ],
+            "compatibility": "additive-queue-ids-exact-snapshot-keys",
+            "source": {
+              "path": "apps/desktop/electron/observability-contract.mjs",
+              "export": "DIAGNOSTICS_ARTIFACT_CONTRACT_VERSION"
+            }
+          },
+          "privacy": {
+            "classification": "support-metadata",
+            "content": "bounded-counters-and-fixed-queue-ids",
+            "controls": [
+              "current-diagnostic-session-only",
+              "no-recursive-loss-recording"
+            ]
+          },
+          "retention": {
+            "kind": "bundle-manifest-snapshot",
+            "location": "observability-bundle-v2.manifest",
+            "maximumBytes": null,
+            "generations": null
+          },
+          "loss": {
+            "states": [
+              "none",
+              "reported",
+              "unknown"
+            ],
+            "interpretation": "exact-lower-bound-and-unavailable-completeness-must-not-be-promoted"
+          },
+          "analyzer": {
+            "rule": "classify-completeness-before-drawing-absence-conclusions",
+            "requires": []
+          },
+          "tests": [
+            "apps/desktop/electron/observability-contract.test.mjs",
+            "apps/desktop/electron/observability-store.test.mjs",
+            "scripts/tests/diagnostics-registry.test.mjs"
+          ],
+          "deprecation": {
+            "status": "active",
+            "since": null,
+            "replacement": null,
+            "conditions": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,760 @@
+{
+  "schema": "catalyst.financial-model-map.v1",
+  "model_id": "project-nova-moic-irr",
+  "as_of_date": "2026-12-31",
+  "currency": "USD",
+  "unit": "USDm, x, and %",
+  "model_source": {
+    "location": "sources/project-nova-returns-model.xlsx",
+    "refreshed_at": "2026-07-21T22:00:00+08:00",
+    "source_ids": [
+      "S-NOVA-RETURN"
+    ]
+  },
+  "chart_manifest_path": "moic-irr-chart-data.example.json",
+  "sign_convention": {
+    "debt": "positive_deduction",
+    "cash": "positive_addition",
+    "non_controlling_interest": "positive_deduction",
+    "investments": "positive_addition"
+  },
+  "rounding": {
+    "mode": "half_up"
+  },
+  "inputs": [
+    {
+      "input_id": "investment-initial",
+      "label": "Initial equity contribution",
+      "value": -500,
+      "fact_id": "F001",
+      "fact_value_path": "/value/0/value",
+      "source_ids": [
+        "S-NOVA-RETURN"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Year 0",
+      "basis": "gross-equity-return",
+      "metric_id": "equity-cash-flow",
+      "fact_period_path": "/value/0/label"
+    },
+    {
+      "input_id": "investment-addon",
+      "label": "Follow-on equity contribution",
+      "value": -50,
+      "fact_id": "F001",
+      "fact_value_path": "/value/1/value",
+      "source_ids": [
+        "S-NOVA-RETURN"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Year 1",
+      "basis": "gross-equity-return",
+      "metric_id": "equity-cash-flow",
+      "fact_period_path": "/value/1/label"
+    },
+    {
+      "input_id": "distribution-y2",
+      "label": "Interim distribution Year 2",
+      "value": 40,
+      "fact_id": "F002",
+      "fact_value_path": "/value/0/value",
+      "source_ids": [
+        "S-NOVA-RETURN"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Year 2",
+      "basis": "gross-equity-return",
+      "metric_id": "equity-cash-flow",
+      "fact_period_path": "/value/0/label"
+    },
+    {
+      "input_id": "distribution-y3",
+      "label": "Interim distribution Year 3",
+      "value": 60,
+      "fact_id": "F002",
+      "fact_value_path": "/value/1/value",
+      "source_ids": [
+        "S-NOVA-RETURN"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Year 3",
+      "basis": "gross-equity-return",
+      "metric_id": "equity-cash-flow",
+      "fact_period_path": "/value/1/label"
+    },
+    {
+      "input_id": "exit-low",
+      "label": "Exit equity proceeds low",
+      "value": 700,
+      "fact_id": "F003",
+      "fact_value_path": "/value/0/value",
+      "source_ids": [
+        "S-NOVA-RETURN"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Exit scenario",
+      "basis": "gross-equity-return",
+      "metric_id": "exit-equity-proceeds"
+    },
+    {
+      "input_id": "exit-base",
+      "label": "Exit equity proceeds base",
+      "value": 850,
+      "fact_id": "F003",
+      "fact_value_path": "/value/1/value",
+      "source_ids": [
+        "S-NOVA-RETURN"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Exit scenario",
+      "basis": "gross-equity-return",
+      "metric_id": "exit-equity-proceeds"
+    },
+    {
+      "input_id": "exit-high",
+      "label": "Exit equity proceeds high",
+      "value": 1000,
+      "fact_id": "F003",
+      "fact_value_path": "/value/2/value",
+      "source_ids": [
+        "S-NOVA-RETURN"
+      ],
+      "currency": "USD",
+      "unit": "USDm",
+      "period": "Exit scenario",
+      "basis": "gross-equity-return",
+      "metric_id": "exit-equity-proceeds"
+    },
+    {
+      "input_id": "time-0",
+      "label": "Cash-flow time Year 0",
+      "value": 0,
+      "fact_id": "F004",
+      "fact_value_path": "/value/0",
+      "source_ids": [
+        "S-NOVA-RETURN"
+      ],
+      "currency": "N/A",
+      "unit": "years",
+      "period": "Investment life",
+      "basis": "cash-flow-timing",
+      "metric_id": "cash-flow-time"
+    },
+    {
+      "input_id": "time-1",
+      "label": "Cash-flow time Year 1",
+      "value": 1,
+      "fact_id": "F004",
+      "fact_value_path": "/value/1",
+      "source_ids": [
+        "S-NOVA-RETURN"
+      ],
+      "currency": "N/A",
+      "unit": "years",
+      "period": "Investment life",
+      "basis": "cash-flow-timing",
+      "metric_id": "cash-flow-time"
+    },
+    {
+      "input_id": "time-2",
+      "label": "Cash-flow time Year 2",
+      "value": 2,
+      "fact_id": "F004",
+      "fact_value_path": "/value/2",
+      "source_ids": [
+        "S-NOVA-RETURN"
+      ],
+      "currency": "N/A",
+      "unit": "years",
+      "period": "Investment life",
+      "basis": "cash-flow-timing",
+      "metric_id": "cash-flow-time"
+    },
+    {
+      "input_id": "time-3",
+      "label": "Cash-flow time Year 3",
+      "value": 3,
+      "fact_id": "F004",
+      "fact_value_path": "/value/3",
+      "source_ids": [
+        "S-NOVA-RETURN"
+      ],
+      "currency": "N/A",
+      "unit": "years",
+      "period": "Investment life",
+      "basis": "cash-flow-timing",
+      "metric_id": "cash-flow-time"
+    },
+    {
+      "input_id": "time-4",
+      "label": "Cash-flow time Year 4",
+      "value": 4,
+      "fact_id": "F004",
+      "fact_value_path": "/value/4",
+      "source_ids": [
+        "S-NOVA-RETURN"
+      ],
+      "currency": "N/A",
+      "unit": "years",
+      "period": "Investment life",
+      "basis": "cash-flow-timing",
+      "metric_id": "cash-flow-time"
+    },
+    {
+      "input_id": "time-5",
+      "label": "Cash-flow time Year 5",
+      "value": 5,
+      "fact_id": "F004",
+      "fact_value_path": "/value/5",
+      "source_ids": [
+        "S-NOVA-RETURN"
+      ],
+      "currency": "N/A",
+      "unit": "years",
+      "period": "Investment life",
+      "basis": "cash-flow-timing",
+      "metric_id": "cash-flow-time"
+    },
+    {
+      "input_id": "time-6",
+      "label": "Cash-flow time Year 6",
+      "value": 6,
+      "fact_id": "F004",
+      "fact_value_path": "/value/6",
+      "source_ids": [
+        "S-NOVA-RETURN"
+      ],
+      "currency": "N/A",
+      "unit": "years",
+      "period": "Investment life",
+      "basis": "cash-flow-timing",
+      "metric_id": "cash-flow-time"
+    }
+  ],
+  "checks": [
+    {
+      "check_id": "moic-exit-low",
+      "operation": "moic",
+      "formula": "(40 + 60 + 700) / (500 + 50)",
+      "expected": 1.45,
+      "actual": 1.45,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "groups": {
+        "investments": [
+          "investment-initial",
+          "investment-addon"
+        ],
+        "proceeds": [
+          "distribution-y2",
+          "distribution-y3",
+          "exit-low"
+        ]
+      },
+      "result_metric_id": "gross-moic",
+      "result_currency": "N/A",
+      "result_unit": "x",
+      "result_period": "investment-life scenarios",
+      "result_basis": "gross-equity-return",
+      "chart_series_id": "gross-moic",
+      "chart_category_id": "exit-low"
+    },
+    {
+      "check_id": "moic-exit-base",
+      "operation": "moic",
+      "formula": "(40 + 60 + 850) / (500 + 50)",
+      "expected": 1.73,
+      "actual": 1.73,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "groups": {
+        "investments": [
+          "investment-initial",
+          "investment-addon"
+        ],
+        "proceeds": [
+          "distribution-y2",
+          "distribution-y3",
+          "exit-base"
+        ]
+      },
+      "result_metric_id": "gross-moic",
+      "result_currency": "N/A",
+      "result_unit": "x",
+      "result_period": "investment-life scenarios",
+      "result_basis": "gross-equity-return",
+      "chart_series_id": "gross-moic",
+      "chart_category_id": "exit-base"
+    },
+    {
+      "check_id": "moic-exit-high",
+      "operation": "moic",
+      "formula": "(40 + 60 + 1000) / (500 + 50)",
+      "expected": 2,
+      "actual": 2,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "groups": {
+        "investments": [
+          "investment-initial",
+          "investment-addon"
+        ],
+        "proceeds": [
+          "distribution-y2",
+          "distribution-y3",
+          "exit-high"
+        ]
+      },
+      "result_metric_id": "gross-moic",
+      "result_currency": "N/A",
+      "result_unit": "x",
+      "result_period": "investment-life scenarios",
+      "result_basis": "gross-equity-return",
+      "chart_series_id": "gross-moic",
+      "chart_category_id": "exit-high"
+    },
+    {
+      "check_id": "irr-h4-exit-low",
+      "operation": "irr",
+      "formula": "IRR([-500 at Y0, -50 at Y1, 40 at Y2, 60 at Y3, 700 at Y4])",
+      "expected": 10.58,
+      "actual": 10.58,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "input_ids": [
+        "investment-initial",
+        "investment-addon",
+        "distribution-y2",
+        "distribution-y3",
+        "exit-low"
+      ],
+      "period_input_ids": [
+        "time-0",
+        "time-1",
+        "time-2",
+        "time-3",
+        "time-4"
+      ],
+      "result_metric_id": "gross-irr",
+      "result_currency": "N/A",
+      "result_unit": "%",
+      "result_period": "investment-life scenarios",
+      "result_basis": "gross-equity-return",
+      "chart_series_id": "holding-4",
+      "chart_category_id": "exit-low"
+    },
+    {
+      "check_id": "irr-h4-exit-base",
+      "operation": "irr",
+      "formula": "IRR([-500 at Y0, -50 at Y1, 40 at Y2, 60 at Y3, 850 at Y4])",
+      "expected": 15.69,
+      "actual": 15.69,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "input_ids": [
+        "investment-initial",
+        "investment-addon",
+        "distribution-y2",
+        "distribution-y3",
+        "exit-base"
+      ],
+      "period_input_ids": [
+        "time-0",
+        "time-1",
+        "time-2",
+        "time-3",
+        "time-4"
+      ],
+      "result_metric_id": "gross-irr",
+      "result_currency": "N/A",
+      "result_unit": "%",
+      "result_period": "investment-life scenarios",
+      "result_basis": "gross-equity-return",
+      "chart_series_id": "holding-4",
+      "chart_category_id": "exit-base"
+    },
+    {
+      "check_id": "irr-h4-exit-high",
+      "operation": "irr",
+      "formula": "IRR([-500 at Y0, -50 at Y1, 40 at Y2, 60 at Y3, 1000 at Y4])",
+      "expected": 20.18,
+      "actual": 20.18,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "input_ids": [
+        "investment-initial",
+        "investment-addon",
+        "distribution-y2",
+        "distribution-y3",
+        "exit-high"
+      ],
+      "period_input_ids": [
+        "time-0",
+        "time-1",
+        "time-2",
+        "time-3",
+        "time-4"
+      ],
+      "result_metric_id": "gross-irr",
+      "result_currency": "N/A",
+      "result_unit": "%",
+      "result_period": "investment-life scenarios",
+      "result_basis": "gross-equity-return",
+      "chart_series_id": "holding-4",
+      "chart_category_id": "exit-high"
+    },
+    {
+      "check_id": "irr-h5-exit-low",
+      "operation": "irr",
+      "formula": "IRR([-500 at Y0, -50 at Y1, 40 at Y2, 60 at Y3, 700 at Y5])",
+      "expected": 8.52,
+      "actual": 8.52,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "input_ids": [
+        "investment-initial",
+        "investment-addon",
+        "distribution-y2",
+        "distribution-y3",
+        "exit-low"
+      ],
+      "period_input_ids": [
+        "time-0",
+        "time-1",
+        "time-2",
+        "time-3",
+        "time-5"
+      ],
+      "result_metric_id": "gross-irr",
+      "result_currency": "N/A",
+      "result_unit": "%",
+      "result_period": "investment-life scenarios",
+      "result_basis": "gross-equity-return",
+      "chart_series_id": "holding-5",
+      "chart_category_id": "exit-low"
+    },
+    {
+      "check_id": "irr-h5-exit-base",
+      "operation": "irr",
+      "formula": "IRR([-500 at Y0, -50 at Y1, 40 at Y2, 60 at Y3, 850 at Y5])",
+      "expected": 12.54,
+      "actual": 12.54,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "input_ids": [
+        "investment-initial",
+        "investment-addon",
+        "distribution-y2",
+        "distribution-y3",
+        "exit-base"
+      ],
+      "period_input_ids": [
+        "time-0",
+        "time-1",
+        "time-2",
+        "time-3",
+        "time-5"
+      ],
+      "result_metric_id": "gross-irr",
+      "result_currency": "N/A",
+      "result_unit": "%",
+      "result_period": "investment-life scenarios",
+      "result_basis": "gross-equity-return",
+      "chart_series_id": "holding-5",
+      "chart_category_id": "exit-base"
+    },
+    {
+      "check_id": "irr-h5-exit-high",
+      "operation": "irr",
+      "formula": "IRR([-500 at Y0, -50 at Y1, 40 at Y2, 60 at Y3, 1000 at Y5])",
+      "expected": 16.05,
+      "actual": 16.05,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "input_ids": [
+        "investment-initial",
+        "investment-addon",
+        "distribution-y2",
+        "distribution-y3",
+        "exit-high"
+      ],
+      "period_input_ids": [
+        "time-0",
+        "time-1",
+        "time-2",
+        "time-3",
+        "time-5"
+      ],
+      "result_metric_id": "gross-irr",
+      "result_currency": "N/A",
+      "result_unit": "%",
+      "result_period": "investment-life scenarios",
+      "result_basis": "gross-equity-return",
+      "chart_series_id": "holding-5",
+      "chart_category_id": "exit-high"
+    },
+    {
+      "check_id": "irr-h6-exit-low",
+      "operation": "irr",
+      "formula": "IRR([-500 at Y0, -50 at Y1, 40 at Y2, 60 at Y3, 700 at Y6])",
+      "expected": 7.13,
+      "actual": 7.13,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "input_ids": [
+        "investment-initial",
+        "investment-addon",
+        "distribution-y2",
+        "distribution-y3",
+        "exit-low"
+      ],
+      "period_input_ids": [
+        "time-0",
+        "time-1",
+        "time-2",
+        "time-3",
+        "time-6"
+      ],
+      "result_metric_id": "gross-irr",
+      "result_currency": "N/A",
+      "result_unit": "%",
+      "result_period": "investment-life scenarios",
+      "result_basis": "gross-equity-return",
+      "chart_series_id": "holding-6",
+      "chart_category_id": "exit-low"
+    },
+    {
+      "check_id": "irr-h6-exit-base",
+      "operation": "irr",
+      "formula": "IRR([-500 at Y0, -50 at Y1, 40 at Y2, 60 at Y3, 850 at Y6])",
+      "expected": 10.46,
+      "actual": 10.46,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "input_ids": [
+        "investment-initial",
+        "investment-addon",
+        "distribution-y2",
+        "distribution-y3",
+        "exit-base"
+      ],
+      "period_input_ids": [
+        "time-0",
+        "time-1",
+        "time-2",
+        "time-3",
+        "time-6"
+      ],
+      "result_metric_id": "gross-irr",
+      "result_currency": "N/A",
+      "result_unit": "%",
+      "result_period": "investment-life scenarios",
+      "result_basis": "gross-equity-return",
+      "chart_series_id": "holding-6",
+      "chart_category_id": "exit-base"
+    },
+    {
+      "check_id": "irr-h6-exit-high",
+      "operation": "irr",
+      "formula": "IRR([-500 at Y0, -50 at Y1, 40 at Y2, 60 at Y3, 1000 at Y6])",
+      "expected": 13.34,
+      "actual": 13.34,
+      "display_decimals": 2,
+      "tolerance": {
+        "absolute": 0.005,
+        "relative": 0
+      },
+      "critical": true,
+      "status": "passed",
+      "input_ids": [
+        "investment-initial",
+        "investment-addon",
+        "distribution-y2",
+        "distribution-y3",
+        "exit-high"
+      ],
+      "period_input_ids": [
+        "time-0",
+        "time-1",
+        "time-2",
+        "time-3",
+        "time-6"
+      ],
+      "result_metric_id": "gross-irr",
+      "result_currency": "N/A",
+      "result_unit": "%",
+      "result_period": "investment-life scenarios",
+      "result_basis": "gross-equity-return",
+      "chart_series_id": "holding-6",
+      "chart_category_id": "exit-high"
+    }
+  ],
+  "chart_bindings": [
+    {
+      "chart_id": "gross-moic-by-exit",
+      "chart_type": "bar",
+      "period": "investment-life scenarios",
+      "basis": "gross-equity-return",
+      "category_ids": [
+        "exit-low",
+        "exit-base",
+        "exit-high"
+      ],
+      "category_labels": [
+        "Exit USD 700m",
+        "Exit USD 850m",
+        "Exit USD 1,000m"
+      ],
+      "series": [
+        {
+          "series_id": "gross-moic",
+          "role": "value",
+          "metric_id": "gross-moic",
+          "unit": "x",
+          "display_decimals": 2,
+          "check_ids": [
+            "moic-exit-low",
+            "moic-exit-base",
+            "moic-exit-high"
+          ]
+        }
+      ],
+      "source_range": {
+        "fact_ids": [
+          "F001",
+          "F002",
+          "F003"
+        ],
+        "source_ids": [
+          "S-NOVA-RETURN"
+        ]
+      }
+    },
+    {
+      "chart_id": "gross-irr-sensitivity",
+      "chart_type": "heatmap",
+      "period": "investment-life scenarios",
+      "basis": "gross-equity-return",
+      "category_ids": [
+        "exit-low",
+        "exit-base",
+        "exit-high"
+      ],
+      "category_labels": [
+        "Exit USD 700m",
+        "Exit USD 850m",
+        "Exit USD 1,000m"
+      ],
+      "series": [
+        {
+          "series_id": "holding-4",
+          "role": "row",
+          "metric_id": "gross-irr",
+          "unit": "%",
+          "display_decimals": 2,
+          "check_ids": [
+            "irr-h4-exit-low",
+            "irr-h4-exit-base",
+            "irr-h4-exit-high"
+          ]
+        },
+        {
+          "series_id": "holding-5",
+          "role": "row",
+          "metric_id": "gross-irr",
+          "unit": "%",
+          "display_decimals": 2,
+          "check_ids": [
+            "irr-h5-exit-low",
+            "irr-h5-exit-base",
+            "irr-h5-exit-high"
+          ]
+        },
+        {
+          "series_id": "holding-6",
+          "role": "row",
+          "metric_id": "gross-irr",
+          "unit": "%",
+          "display_decimals": 2,
+          "check_ids": [
+            "irr-h6-exit-low",
+            "irr-h6-exit-base",
+            "irr-h6-exit-high"
+          ]
+        }
+      ],
+      "source_range": {
+        "fact_ids": [
+          "F001",
+          "F002",
+          "F003",
+          "F004"
+        ],
+        "source_ids": [
+          "S-NOVA-RETURN"
+        ]
+      }
+    }
+  ]
+}

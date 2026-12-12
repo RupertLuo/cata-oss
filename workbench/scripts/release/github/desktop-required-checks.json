@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "contexts": [
+    { "name": "desktop-ci/frontend", "optional": false },
+    { "name": "desktop-ci/rust", "optional": false },
+    { "name": "desktop-ci/release-lock", "optional": false }
+  ]
+}

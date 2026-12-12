@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://catalyst.local/schemas/due-diligence-report/information-request-data.schema.json",
+  "title": "Due Diligence Information Request Proposals",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "mode", "requests"],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["initial-draft", "supplement-revision"]
+    },
+    "requests": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "proposalKey",
+          "sectionRefs",
+          "checklistLinks",
+          "subject",
+          "requestedMaterials",
+          "verificationPurpose",
+          "priority",
+          "coverageBasis",
+          "changeFromPrevious",
+          "recommendedAction",
+          "responseMaterialRefs",
+          "rationale"
+        ],
+        "properties": {
+          "proposalKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "sectionRefs": {
+            "type": "array",
+            "maxItems": 64,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            }
+          },
+          "checklistLinks": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["itemRef", "relationship"],
+              "properties": {
+                "itemRef": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$"
+                },
+                "relationship": {
+                  "type": "string",
+                  "enum": ["unmet", "partial", "conflicting", "followUp"]
+                }
+              }
+            }
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "requestedMaterials": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            }
+          },
+          "verificationPurpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["a", "b", "c"]
+          },
+          "coverageBasis": {
+            "type": "string",
+            "enum": ["missing", "partial", "conflicting", "followUp"]
+          },
+          "changeFromPrevious": {
+            "type": "string",
+            "enum": ["new", "carried", "modified", "resolutionProposed"]
+          },
+          "recommendedAction": {
+            "type": "string",
+            "enum": ["keepOpen", "fulfill", "waive"]
+          },
+          "responseMaterialRefs": {
+            "type": "array",
+            "maxItems": 64,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            }
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        }
+      }
+    }
+  }
+}

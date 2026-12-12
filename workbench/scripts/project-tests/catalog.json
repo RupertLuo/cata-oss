@@ -1,0 +1,3098 @@
+{
+  "$schema": "./catalog.schema.json",
+  "schemaVersion": 2,
+  "revision": "022-test-governance",
+  "profiles": [
+    "quick",
+    "affected",
+    "module",
+    "source-complete"
+  ],
+  "selectionRules": [
+    {
+      "id": "root-node-graph",
+      "patterns": [
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ],
+      "selectSuites": [
+        "renderer-foundations",
+        "renderer-workbench",
+        "renderer-products",
+        "office-docs",
+        "office-sheets",
+        "office-slides",
+        "electron-contracts",
+        "electron-loopback-contracts",
+        "development-tools",
+        "source-performance-validation",
+        "windows-install-verifier-task",
+        "windows-install-verifier-worker",
+        "windows-signing-runner-task"
+      ]
+    },
+    {
+      "id": "root-rust-graph",
+      "patterns": [
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "selectSuites": [
+        "rust-automation",
+        "rust-doctor-engine",
+        "rust-windows-doctor",
+        "rust-protocol",
+        "rust-runtime-client",
+        "rust-broker-reports",
+        "rust-broker-reports-loopback",
+        "rust-core-service",
+        "rust-core-service-loopback-targets",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-local-api",
+        "rust-local-api-loopback",
+        "rust-migration-support",
+        "rust-ppt-pro",
+        "rust-meeting",
+        "rust-projections",
+        "rust-release-runtime",
+        "rust-release-runtime-loopback-targets",
+        "rust-release-runtime-loopback-dev-update",
+        "rust-selected-channel",
+        "rust-selected-channel-loopback-targets",
+        "rust-selected-channel-loopback-rss-client",
+        "rust-selected-channel-loopback-rss-service",
+        "rust-core-service-loopback-wechat-auth",
+        "rust-core-service-loopback-wechat-poller",
+        "rust-xlsx-sidecar"
+      ]
+    },
+    {
+      "id": "rust-client-tls-trust-policy",
+      "patterns": [
+        "Cargo.toml",
+        "crates/release-runtime/Cargo.toml",
+        "crates/selected-channel/Cargo.toml",
+        "crates/broker-reports/Cargo.toml",
+        "crates/core-service/Cargo.toml"
+      ],
+      "selectSuites": [
+        "development-tools"
+      ]
+    },
+    {
+      "id": "office-node-graph",
+      "patterns": [
+        "office/engine/package.json"
+      ],
+      "selectSuites": [
+        "office-docs",
+        "office-sheets",
+        "office-slides"
+      ]
+    },
+    {
+      "id": "shared-local-api-contract",
+      "patterns": [
+        "runtime/protocol/**",
+        "apps/desktop/src/local-backend/**"
+      ],
+      "selectSuites": [
+        "renderer-foundations",
+        "renderer-workbench",
+        "renderer-products",
+        "electron-contracts",
+        "electron-loopback-contracts",
+        "rust-protocol",
+        "rust-local-api",
+        "rust-local-api-loopback"
+      ]
+    },
+    {
+      "id": "test-system-contract",
+      "patterns": [
+        "scripts/project-tests/**",
+        "docs/300-operations/310-testing.md",
+        "docs/300-operations/320-test-commands.md",
+        "DEVELOPMENT.md"
+      ],
+      "selectSuites": [
+        "development-tools"
+      ]
+    },
+    {
+      "id": "handbook-contract",
+      "patterns": [
+        "docs/README.md",
+        "docs/100-foundations/**",
+        "docs/200-concepts/**",
+        "docs/300-operations/**",
+        "docs/400-contracts/**",
+        "docs/generated/**",
+        "scripts/governance/handbook/**",
+        "scripts/governance/handbook/testing-entrypoints.test.mjs",
+        "scripts/README.md"
+      ],
+      "selectSuites": [
+        "development-tools"
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "renderer-foundations",
+      "owner": "desktop-renderer",
+      "module": "renderer",
+      "adapter": "vitest",
+      "sourceScopes": [
+        "apps/desktop/src/*",
+        "apps/desktop/src/app/**",
+        "apps/desktop/src/local-backend/**",
+        "apps/desktop/src/platform/**",
+        "apps/desktop/src/presentation/**",
+        "apps/desktop/src/state/**",
+        "apps/desktop/src/styles/**",
+        "apps/desktop/src/test/**",
+        "apps/desktop/src/ui/**",
+        "apps/desktop/vite.config.ts",
+        "apps/desktop/package.json"
+      ],
+      "entry": {
+        "command": "pnpm",
+        "args": [
+          "exec",
+          "vitest",
+          "run",
+          "--reporter=json"
+        ],
+        "cwd": "apps/desktop",
+        "testPatterns": [
+          "src/*.test.ts*",
+          "src/app/**/*.test.ts*",
+          "src/local-backend/**/*.test.ts*",
+          "src/platform/**/*.test.ts*",
+          "src/presentation/**/*.test.ts*",
+          "src/state/**/*.test.ts*",
+          "src/styles/**/*.test.ts*",
+          "src/test/**/*.test.ts*",
+          "src/ui/**/*.test.ts*"
+        ],
+        "excludeTestPatterns": [
+          "src/test/performance/**/*.test.ts*"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "node",
+          "pnpm"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Renderer startup/session projection and Local API decoding with mocked host/backend boundaries",
+        "State transitions, reusable UI and source architecture constraints in jsdom"
+      ],
+      "doesNotProve": [
+        "Electron process behavior",
+        "Desktop startup",
+        "build or package qualification"
+      ],
+      "selectionEdges": [
+        "renderer-workbench",
+        "renderer-products"
+      ],
+      "sharedResources": [
+        {
+          "id": "vitest:renderer",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 120000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "renderer-workbench",
+      "owner": "desktop-renderer",
+      "module": "renderer",
+      "adapter": "vitest",
+      "sourceScopes": [
+        "apps/desktop/src/features/composer/**",
+        "apps/desktop/src/features/conversation/**",
+        "apps/desktop/src/features/files/**",
+        "apps/desktop/src/features/preview/**",
+        "apps/desktop/src/features/shell/**",
+        "apps/desktop/src/features/side-panel/**",
+        "apps/desktop/src/features/thread-launch/**",
+        "apps/desktop/src/features/user-guide/**",
+        "apps/desktop/src/features/workspace/**",
+        "apps/desktop/vite.config.ts",
+        "apps/desktop/package.json"
+      ],
+      "entry": {
+        "command": "pnpm",
+        "args": [
+          "exec",
+          "vitest",
+          "run",
+          "--reporter=json"
+        ],
+        "cwd": "apps/desktop",
+        "testPatterns": [
+          "src/features/composer/**/*.test.ts*",
+          "src/features/conversation/**/*.test.ts*",
+          "src/features/files/**/*.test.ts*",
+          "src/features/preview/**/*.test.ts*",
+          "src/features/shell/**/*.test.ts*",
+          "src/features/side-panel/**/*.test.ts*",
+          "src/features/thread-launch/**/*.test.ts*",
+          "src/features/user-guide/**/*.test.ts*",
+          "src/features/workspace/**/*.test.ts*"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "node",
+          "pnpm"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Conversation composition, history, workspace/files and previews through local stores and mocked clients",
+        "Renderer interaction and source style constraints; case names identify the specific core workflow"
+      ],
+      "doesNotProve": [
+        "Electron process behavior",
+        "Desktop startup",
+        "build or package qualification"
+      ],
+      "selectionEdges": [
+        "renderer-foundations",
+        "renderer-products"
+      ],
+      "sharedResources": [
+        {
+          "id": "vitest:renderer",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 120000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "renderer-products",
+      "owner": "desktop-renderer",
+      "module": "renderer",
+      "adapter": "vitest",
+      "sourceScopes": [
+        "apps/desktop/src/features/account/**",
+        "apps/desktop/src/features/artifacts/**",
+        "apps/desktop/src/features/automations/**",
+        "apps/desktop/src/features/brand/**",
+        "apps/desktop/src/features/common/**",
+        "apps/desktop/src/features/home-feed/**",
+        "apps/desktop/src/features/financing/**",
+        "apps/desktop/src/features/integrations/**",
+        "apps/desktop/src/features/library/**",
+        "apps/desktop/src/features/launchers/**",
+        "apps/desktop/src/features/meeting/**",
+        "apps/desktop/src/features/model-selection/**",
+        "apps/desktop/src/features/ppt-pro/**",
+        "apps/desktop/src/features/research-repository/**",
+        "apps/desktop/src/features/selected-channel/**",
+        "apps/desktop/src/features/settings/**",
+        "apps/desktop/src/features/todos/**",
+        "apps/desktop/src/features/transfer-station/**",
+        "apps/desktop/vite.config.ts",
+        "apps/desktop/package.json"
+      ],
+      "entry": {
+        "command": "pnpm",
+        "args": [
+          "exec",
+          "vitest",
+          "run",
+          "--reporter=json"
+        ],
+        "cwd": "apps/desktop",
+        "testPatterns": [
+          "src/features/account/**/*.test.ts*",
+          "src/features/artifacts/**/*.test.ts*",
+          "src/features/automations/**/*.test.ts*",
+          "src/features/brand/**/*.test.ts*",
+          "src/features/common/**/*.test.ts*",
+          "src/features/home-feed/**/*.test.ts*",
+          "src/features/financing/**/*.test.ts*",
+          "src/features/integrations/**/*.test.ts*",
+          "src/features/library/**/*.test.ts*",
+          "src/features/launchers/**/*.test.ts*",
+          "src/features/meeting/**/*.test.ts*",
+          "src/features/model-selection/**/*.test.ts*",
+          "src/features/ppt-pro/**/*.test.ts*",
+          "src/features/research-repository/**/*.test.ts*",
+          "src/features/selected-channel/**/*.test.ts*",
+          "src/features/settings/**/*.test.ts*",
+          "src/features/todos/**/*.test.ts*",
+          "src/features/transfer-station/**/*.test.ts*"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "node",
+          "pnpm"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Product feature interaction and state projection through local bindings and mocked clients",
+        "Library, account, meeting, automation and selected-channel Renderer contracts"
+      ],
+      "doesNotProve": [
+        "Electron process behavior",
+        "Desktop startup",
+        "build or package qualification"
+      ],
+      "selectionEdges": [
+        "renderer-foundations",
+        "renderer-workbench"
+      ],
+      "sharedResources": [
+        {
+          "id": "vitest:renderer",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 120000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "office-docs",
+      "owner": "office-docs",
+      "module": "office-docs",
+      "adapter": "vitest",
+      "sourceScopes": [
+        "office/engine/apps/docs/**"
+      ],
+      "entry": {
+        "command": "pnpm",
+        "args": [
+          "--filter",
+          "@genoffice/docs",
+          "exec",
+          "vitest",
+          "run",
+          "--reporter=json"
+        ],
+        "cwd": "office/engine/apps/docs",
+        "testPatterns": [
+          "tests/**/*.test.ts"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "node",
+          "pnpm"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Office Docs application source tests"
+      ],
+      "doesNotProve": [
+        "Real Electron or GUI behavior",
+        "build or package qualification"
+      ],
+      "selectionEdges": [],
+      "sharedResources": [
+        {
+          "id": "vitest:office-docs",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 300000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "office-sheets",
+      "owner": "office-sheets",
+      "module": "office-sheets",
+      "adapter": "vitest",
+      "sourceScopes": [
+        "office/engine/apps/sheets/**"
+      ],
+      "entry": {
+        "command": "pnpm",
+        "args": [
+          "--filter",
+          "@genoffice/sheets",
+          "exec",
+          "vitest",
+          "run",
+          "--reporter=json"
+        ],
+        "cwd": "office/engine/apps/sheets",
+        "testPatterns": [
+          "tests/**/*.test.ts"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "node",
+          "pnpm"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Office Sheets TypeScript application source tests"
+      ],
+      "doesNotProve": [
+        "xlsx-sidecar Rust behavior",
+        "Real Electron or GUI behavior",
+        "build or package qualification"
+      ],
+      "selectionEdges": [],
+      "sharedResources": [
+        {
+          "id": "vitest:office-sheets",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 300000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "office-slides",
+      "owner": "office-slides",
+      "module": "office-slides",
+      "adapter": "vitest",
+      "sourceScopes": [
+        "office/engine/apps/slides/**"
+      ],
+      "entry": {
+        "command": "pnpm",
+        "args": [
+          "--filter",
+          "@genoffice/slides",
+          "exec",
+          "vitest",
+          "run",
+          "--reporter=json"
+        ],
+        "cwd": "office/engine/apps/slides",
+        "testPatterns": [
+          "tests/**/*.test.ts"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "node",
+          "pnpm"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Office Slides application source tests"
+      ],
+      "doesNotProve": [
+        "Real Electron or GUI behavior",
+        "build or package qualification"
+      ],
+      "selectionEdges": [],
+      "sharedResources": [
+        {
+          "id": "vitest:office-slides",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 300000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "electron-contracts",
+      "owner": "electron-main-preload",
+      "module": "electron",
+      "adapter": "node-test",
+      "sourceScopes": [
+        "apps/desktop/electron/**",
+        "apps/desktop/package.json"
+      ],
+      "entry": {
+        "command": "node",
+        "args": [
+          "--test",
+          "--test-reporter=tap",
+          "--test-concurrency=1"
+        ],
+        "cwd": "apps/desktop",
+        "testPatterns": [
+          "electron/**/*.test.mjs",
+          "electron/**/*.test.cjs"
+        ],
+        "excludeTestPatterns": [
+          "electron/browser-tool-server.test.mjs",
+          "electron/desktop-runtime-coordinator.win32.test.mjs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "node"
+        ],
+        "capabilities": [],
+        "external": [],
+        "targetSkips": [
+          {
+            "target": "win32-x64",
+            "testNames": [
+              "temporary collection rejects a retargeted root alias",
+              "a customer empty directory created in the completion window is never replaced or cleaned",
+              "a replacement after file reservation receives no diagnostic bytes",
+              "rejects a retargeted parent alias and retains only the original incomplete reservation",
+              "uses a mode-restricted file on POSIX",
+              "hardens an existing valid preferences file to owner-only permissions",
+              "permission-denied storage drops diagnostics without changing the caller",
+              "export rejects an ancestor symlink retarget without publishing to the new target",
+              "E2E rejects a symlinked temporary-root proof",
+              "E2E rejects a symlinked data root",
+              "mock development rejects a symlink root before writing through it",
+              "keeps a redacted Local Backend stderr log a packaged build can be diagnosed from",
+              "refuses to append through a symlinked active Local Backend log",
+              "refuses to append to a hardlinked active Local Backend log",
+              "stops Local Backend log writes at the byte capacity without rotating",
+              "leaves a symlinked previous Local Backend log untouched and remains bounded",
+              "rejects a symlinked app-data ancestor without creating a log in its target",
+              "drops an append when the bound app-data parent is retargeted",
+              "capacity handling never mutates an existing previous generation",
+              "capacity handling never renames the current generation",
+              "drops an oversized Local Backend diagnostic instead of exceeding the log bound",
+              "never deletes bytes written through an open source file descriptor after quarantine"
+            ]
+          }
+        ]
+      },
+      "proves": [
+        "Main/preload capability shape and source wiring, checked separately from executable behavior",
+        "Host startup, update/recovery and local resource lifecycles through injected Electron/process dependencies and isolated filesystem fixtures"
+      ],
+      "doesNotProve": [
+        "Real Electron startup",
+        "mock Desktop",
+        "native platform qualification"
+      ],
+      "selectionEdges": [],
+      "sharedResources": [
+        {
+          "id": "node-test:electron",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 120000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "electron-loopback-contracts",
+      "owner": "electron-main-preload",
+      "module": "electron",
+      "adapter": "node-test",
+      "sourceScopes": [
+        "apps/desktop/electron/**",
+        "apps/desktop/package.json"
+      ],
+      "entry": {
+        "command": "node",
+        "args": [
+          "--test",
+          "--test-reporter=tap",
+          "--test-concurrency=1"
+        ],
+        "cwd": "apps/desktop",
+        "testPatterns": [
+          "electron/browser-tool-server.test.mjs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "node"
+        ],
+        "capabilities": [
+          "loopback-listener"
+        ],
+        "external": []
+      },
+      "proves": [
+        "Electron loopback listener authentication and lifecycle contracts"
+      ],
+      "doesNotProve": [
+        "Real Electron startup",
+        "mock Desktop",
+        "native platform qualification"
+      ],
+      "selectionEdges": [],
+      "sharedResources": [
+        {
+          "id": "node-test:electron",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 120000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "development-tools",
+      "owner": "development-tooling",
+      "module": "development-tools",
+      "adapter": "node-test",
+      "sourceScopes": [
+        "scripts/**",
+        ".github/tests/**",
+        ".github/workflows/**",
+        "package.json",
+        "DEVELOPMENT.md",
+        "docs/README.md",
+        "docs/100-foundations/**",
+        "docs/200-concepts/**",
+        "docs/300-operations/**",
+        "docs/400-contracts/**",
+        "docs/generated/file-responsibility-map.md",
+        "docs/generated/document-reference-map.md"
+      ],
+      "entry": {
+        "command": "node",
+        "args": [
+          "--test",
+          "--test-reporter=tap"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "scripts/*.test.mjs",
+          "scripts/tests/*.test.mjs",
+          "scripts/project-tests/*.test.mjs",
+          ".github/tests/*.test.mjs",
+          "scripts/development/*.test.mjs",
+          "scripts/development/launch/*.test.mjs",
+          "scripts/development/account-mock/*.test.mjs",
+          "scripts/testing/acceptance/*.test.mjs",
+          "scripts/testing/acceptance/model-usage/*.test.mjs",
+          "scripts/governance/handbook/*.test.mjs",
+          "scripts/governance/source-policy/*.test.mjs",
+          "scripts/governance/error-surfaces/*.test.mjs",
+          "scripts/diagnostics/analyzer/*.test.mjs",
+          "scripts/packaging/electron/*.test.mjs",
+          "scripts/packaging/runtime/*.test.mjs",
+          "scripts/packaging/platform/macos/*.test.mjs",
+          "scripts/shared/async/*.test.mjs",
+          "scripts/release/*.test.mjs",
+          "scripts/release/desktop/*.test.mjs",
+          "scripts/release/github/*.test.mjs",
+          "scripts/release/faynosync/*.test.mjs",
+          "scripts/release/local/*.test.mjs",
+          "scripts/release/operator/*.test.mjs",
+          "scripts/release/operator/windows-install-verifier/*.test.mjs",
+          "scripts/release/operator/windows-runner/*.test.mjs"
+        ],
+        "excludeTestPatterns": [
+          "scripts/release/operator/windows-install-verifier/configure-windows-install-verifier.win32.test.mjs",
+          "scripts/release/operator/windows-install-verifier/windows-install-verifier-worker.win32.test.mjs",
+          "scripts/release/operator/windows-runner/configure-windows-signing-runner.win32.test.mjs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "targetSkips": [
+          {
+            "target": "win32-x64",
+            "testNames": [
+              "macOS launcher has valid Bash syntax",
+              "macOS launcher documents its read-only check mode",
+              "macOS launcher compares its 13.5 floor numerically",
+              "refuses symlink input and never clobbers an output directory",
+              "preserves a replacement output directory and leaves displaced incomplete output unreadable",
+              "writes through reserved handles when the analyzer output path is replaced",
+              "analyzer rejects a retargeted output-parent alias"
+            ]
+          }
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "node"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Repository development and release tooling pure contracts"
+      ],
+      "doesNotProve": [
+        "Release credentials",
+        "real dependencies",
+        "build, package, install, or publication"
+      ],
+      "selectionEdges": [],
+      "sharedResources": [
+        {
+          "id": "node-test:development-tools",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-test",
+        "timeoutMs": 120000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-automation",
+      "owner": "automation",
+      "module": "rust-automation",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/automation/**"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-automation"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "catalyst-automation default-feature source tests"
+      ],
+      "doesNotProve": [
+        "ignored tests",
+        "non-default features",
+        "real dependencies"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-doctor-engine",
+      "owner": "doctor-engine",
+      "module": "rust-doctor-engine",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/catalyst-doctor-engine/**"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-doctor-engine"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "catalyst-doctor-engine default-feature source tests"
+      ],
+      "doesNotProve": [
+        "Windows-native runner behavior",
+        "startup-fault-injection feature"
+      ],
+      "selectionEdges": [
+        "rust-windows-doctor"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-windows-doctor",
+      "owner": "windows-doctor",
+      "module": "rust-windows-doctor",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "apps/windows-doctor/**"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-windows-doctor"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "catalyst-windows-doctor portable default-feature source tests"
+      ],
+      "doesNotProve": [
+        "Windows-native runner behavior",
+        "startup-fault-injection feature"
+      ],
+      "selectionEdges": [],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-protocol",
+      "owner": "protocol",
+      "module": "rust-protocol",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/protocol/**",
+        "runtime/protocol/**"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-protocol"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "catalyst-protocol default-feature source tests"
+      ],
+      "doesNotProve": [
+        "generated protocol freshness against a real Runtime",
+        "non-default features"
+      ],
+      "selectionEdges": [
+        "electron-contracts",
+        "electron-loopback-contracts",
+        "renderer-foundations",
+        "renderer-products",
+        "renderer-workbench",
+        "rust-local-api",
+        "rust-projections",
+        "rust-runtime-client"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-runtime-client",
+      "owner": "agent-runtime-adapter",
+      "module": "rust-runtime-client",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/codex-runtime-client/**"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-codex-runtime-client",
+          "--",
+          "--skip",
+          "process::tests::delayed_inherited_stderr_fixture",
+          "--skip",
+          "real_process_is_reaped_after_shutdown",
+          "--skip",
+          "host_owned_runtime_carrier"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Agent Runtime adapter default-feature source tests without helper or real app-server ignores"
+      ],
+      "doesNotProve": [
+        "ignored real Runtime tests",
+        "real app-server",
+        "platform process qualification"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-runtime-client-real-app-server",
+      "owner": "agent-runtime-adapter",
+      "module": "rust-runtime-client",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/codex-runtime-client/Cargo.toml"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-codex-runtime-client",
+          "--test",
+          "process",
+          "real_process_is_reaped_after_shutdown",
+          "--",
+          "--ignored",
+          "--exact"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": [
+          "CATALYST_APP_SERVER_BIN"
+        ]
+      },
+      "proves": [
+        "Agent Runtime adapter process lifecycle against the configured real app-server"
+      ],
+      "doesNotProve": [
+        "Other ignored Runtime scenarios",
+        "Product Account or provider authorization",
+        "Desktop startup or packaged platform qualification"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": false
+    },
+    {
+      "id": "rust-broker-reports",
+      "owner": "broker-reports",
+      "module": "rust-broker-reports",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/broker-reports/src/**",
+        "crates/broker-reports/Cargo.toml"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-broker-reports",
+          "--lib"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Broker Reports pure library source tests"
+      ],
+      "doesNotProve": [
+        "real broker dependency",
+        "network qualification"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-broker-reports-loopback",
+      "owner": "broker-reports",
+      "module": "rust-broker-reports",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/broker-reports/tests/**",
+        "crates/broker-reports/Cargo.toml"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-broker-reports"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "crates/broker-reports/tests/content.rs",
+          "crates/broker-reports/tests/download.rs",
+          "crates/broker-reports/tests/report_hub.rs",
+          "crates/broker-reports/tests/service.rs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [
+          "loopback-listener"
+        ],
+        "external": []
+      },
+      "proves": [
+        "Broker Reports loopback HTTP integration contracts"
+      ],
+      "doesNotProve": [
+        "real broker dependency",
+        "network qualification"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-core-service",
+      "owner": "local-backend",
+      "module": "rust-core-service",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/core-service/**"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-core-service",
+          "--lib",
+          "--bin",
+          "catalyst-core-service",
+          "--",
+          "--skip",
+          "research_repository::broker_reports::tests",
+          "--skip",
+          "selected_channel::rss::poller::tests",
+          "--skip",
+          "selected_channel::wechat::auth::tests",
+          "--skip",
+          "core_port_serves_a_real_profile_to_the_wechat_tab"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "crates/core-service/tests/automation_scheduler.rs",
+          "crates/core-service/tests/automations.rs",
+          "crates/core-service/tests/broker_reports.rs",
+          "crates/core-service/tests/cli.rs",
+          "crates/core-service/tests/command_port.rs",
+          "crates/core-service/tests/doctor.rs",
+          "crates/core-service/tests/event_bridge.rs",
+          "crates/core-service/tests/followed_companies.rs",
+          "crates/core-service/tests/install_desktop_runtime_cli.rs",
+          "crates/core-service/tests/integrations.rs",
+          "crates/core-service/tests/interactions.rs",
+          "crates/core-service/tests/meeting_command_policy.rs",
+          "crates/core-service/tests/meeting_delete_recovery.rs",
+          "crates/core-service/tests/meeting_file_integrity.rs",
+          "crates/core-service/tests/meeting_generation.rs",
+          "crates/core-service/tests/meeting_job_runtime_correctness.rs",
+          "crates/core-service/tests/meeting_job_termination.rs",
+          "crates/core-service/tests/meeting_jobs.rs",
+          "crates/core-service/tests/meeting_live_finalization_recovery.rs",
+          "crates/core-service/tests/meeting_live_seal_recovery.rs",
+          "crates/core-service/tests/meeting_recovery.rs",
+          "crates/core-service/tests/meeting_runtime.rs",
+          "crates/core-service/tests/meeting_runtime_ownership.rs",
+          "crates/core-service/tests/meeting_storage_escape.rs",
+          "crates/core-service/tests/meeting_transcript_termination.rs",
+          "crates/core-service/tests/meeting_transcription.rs",
+          "crates/core-service/tests/model_usage.rs",
+          "crates/core-service/tests/model_usage_acceptance.rs",
+          "crates/core-service/tests/ppt_pro.rs",
+          "crates/core-service/tests/runtime.rs",
+          "crates/core-service/tests/runtime_selection.rs",
+          "crates/core-service/tests/selected_channel.rs",
+          "crates/core-service/tests/selected_channel_home.rs",
+          "crates/core-service/tests/service.rs",
+          "crates/core-service/tests/settings_store.rs",
+          "crates/core-service/tests/smoke.rs",
+          "crates/core-service/tests/usage_outbox.rs",
+          "crates/core-service/tests/usage_uploader.rs",
+          "crates/core-service/tests/workspace_command_port.rs",
+          "crates/core-service/tests/workspace_file_roots.rs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Local Backend pure library, binary, and qualified integration source tests"
+      ],
+      "doesNotProve": [
+        "ignored real dependency tests",
+        "mock-product-account feature",
+        "Desktop startup"
+      ],
+      "selectionEdges": [
+        "electron-contracts",
+        "electron-loopback-contracts",
+        "renderer-foundations",
+        "renderer-products",
+        "renderer-workbench"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 300000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-core-service-loopback-targets",
+      "owner": "local-backend",
+      "module": "rust-core-service",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/core-service/tests/**",
+        "crates/core-service/Cargo.toml"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-core-service"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "crates/core-service/tests/prepare_dev_runtime_cli.rs",
+          "crates/core-service/tests/qcc_browser_adapter.rs",
+          "crates/core-service/tests/selected_channel_poller.rs",
+          "crates/core-service/tests/stage_production_runtime_cli.rs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [
+          "loopback-listener"
+        ],
+        "external": []
+      },
+      "proves": [
+        "Local Backend loopback integration targets"
+      ],
+      "doesNotProve": [
+        "ignored real dependency tests",
+        "mock-product-account feature",
+        "Desktop startup"
+      ],
+      "selectionEdges": [
+        "electron-contracts",
+        "electron-loopback-contracts",
+        "renderer-foundations",
+        "renderer-products",
+        "renderer-workbench"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-core-service-loopback-broker-reports",
+      "owner": "local-backend",
+      "module": "rust-core-service",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/core-service/src/research_repository/broker_reports.rs",
+        "crates/core-service/Cargo.toml"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-core-service",
+          "--lib",
+          "research_repository::broker_reports::tests"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [
+          "loopback-listener"
+        ],
+        "external": []
+      },
+      "proves": [
+        "Local Backend Broker Reports loopback module contracts"
+      ],
+      "doesNotProve": [
+        "ignored real dependency tests",
+        "mock-product-account feature",
+        "Desktop startup"
+      ],
+      "selectionEdges": [
+        "electron-contracts",
+        "electron-loopback-contracts",
+        "renderer-foundations",
+        "renderer-products",
+        "renderer-workbench"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-core-service-loopback-rss-poller",
+      "owner": "local-backend",
+      "module": "rust-core-service",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/core-service/src/selected_channel/rss/poller.rs",
+        "crates/core-service/Cargo.toml"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-core-service",
+          "--lib",
+          "selected_channel::rss::poller::tests"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [
+          "loopback-listener"
+        ],
+        "external": []
+      },
+      "proves": [
+        "Local Backend Selected Channel RSS poller loopback module contracts"
+      ],
+      "doesNotProve": [
+        "ignored real dependency tests",
+        "mock-product-account feature",
+        "Desktop startup"
+      ],
+      "selectionEdges": [
+        "electron-contracts",
+        "electron-loopback-contracts",
+        "renderer-foundations",
+        "renderer-products",
+        "renderer-workbench"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-core-service-loopback-wechat-auth",
+      "owner": "local-backend",
+      "module": "rust-core-service",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/core-service/src/selected_channel/wechat/auth.rs",
+        "crates/core-service/Cargo.toml"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-core-service",
+          "--lib",
+          "selected_channel::wechat::auth::tests"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [
+          "loopback-listener"
+        ],
+        "external": []
+      },
+      "proves": [
+        "Local Backend WeChat token authentication loopback module contracts"
+      ],
+      "doesNotProve": [
+        "real Product Account authentication",
+        "external network qualification",
+        "Desktop startup"
+      ],
+      "selectionEdges": [
+        "electron-contracts",
+        "electron-loopback-contracts",
+        "renderer-foundations",
+        "renderer-products",
+        "renderer-workbench"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-core-service-loopback-wechat-poller",
+      "owner": "local-backend",
+      "module": "rust-core-service",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/core-service/src/selected_channel/runtime.rs",
+        "crates/core-service/src/selected_channel/wechat/subscription_poller.rs",
+        "crates/core-service/tests/wechat_subscription_poller.rs",
+        "crates/core-service/Cargo.toml"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-core-service"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "crates/core-service/tests/wechat_subscription_poller.rs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [
+          "loopback-listener"
+        ],
+        "external": []
+      },
+      "proves": [
+        "Local Backend WeChat subscription poller loopback integration contracts"
+      ],
+      "doesNotProve": [
+        "real WeChat Hub behavior",
+        "external network qualification",
+        "Desktop startup"
+      ],
+      "selectionEdges": [
+        "electron-contracts",
+        "electron-loopback-contracts",
+        "renderer-foundations",
+        "renderer-products",
+        "renderer-workbench"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-local-api",
+      "owner": "local-api",
+      "module": "rust-local-api",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/local-api/**"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-local-api",
+          "--lib"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "crates/local-api/tests/*.rs"
+        ],
+        "excludeTestPatterns": [
+          "crates/local-api/tests/server.rs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "catalyst-local-api default-feature source tests"
+      ],
+      "doesNotProve": [
+        "mock-product-account feature",
+        "real cross-process Desktop behavior"
+      ],
+      "selectionEdges": [
+        "electron-contracts",
+        "electron-loopback-contracts",
+        "renderer-foundations",
+        "renderer-products",
+        "renderer-workbench",
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets",
+        "rust-core-service-loopback-wechat-auth",
+        "rust-core-service-loopback-wechat-poller",
+        "rust-local-api-loopback"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-local-api-loopback",
+      "owner": "local-api",
+      "module": "rust-local-api",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/local-api/src/server.rs",
+        "crates/local-api/tests/server.rs",
+        "crates/local-api/Cargo.toml"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-local-api"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "crates/local-api/tests/server.rs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [
+          "loopback-listener"
+        ],
+        "external": []
+      },
+      "proves": [
+        "catalyst-local-api loopback HTTP and WebSocket server contracts"
+      ],
+      "doesNotProve": [
+        "real cross-process Desktop behavior",
+        "non-loopback network exposure"
+      ],
+      "selectionEdges": [],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-migration-support",
+      "owner": "migration-support",
+      "module": "rust-migration-support",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/migration-support/**"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "migration-support"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "migration-support default-feature source tests"
+      ],
+      "doesNotProve": [
+        "consumer startup behavior",
+        "customer upgrade qualification"
+      ],
+      "selectionEdges": [
+        "rust-automation",
+        "rust-broker-reports",
+        "rust-broker-reports-loopback",
+        "rust-core-service",
+        "rust-core-service-loopback-targets",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-wechat-auth",
+        "rust-core-service-loopback-wechat-poller",
+        "rust-local-api",
+        "rust-local-api-loopback",
+        "rust-meeting",
+        "rust-selected-channel",
+        "rust-selected-channel-loopback-targets",
+        "rust-selected-channel-loopback-rss-client",
+        "rust-selected-channel-loopback-rss-service"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-ppt-pro",
+      "owner": "ppt-pro",
+      "module": "rust-ppt-pro",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/ppt-pro/**"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-ppt-pro"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "catalyst-ppt-pro default-feature source tests"
+      ],
+      "doesNotProve": [
+        "Office process behavior",
+        "real document dependencies"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets",
+        "rust-local-api"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-meeting",
+      "owner": "meeting",
+      "module": "rust-meeting",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/meeting/**"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-meeting"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "catalyst-meeting default-feature source tests"
+      ],
+      "doesNotProve": [
+        "real microphone or transcription dependencies",
+        "Desktop meeting flow"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-projections",
+      "owner": "projections",
+      "module": "rust-projections",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/projections/**"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-projections"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "catalyst-projections default-feature source tests"
+      ],
+      "doesNotProve": [
+        "cross-process event delivery",
+        "non-default features"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-release-runtime",
+      "owner": "release-runtime",
+      "module": "rust-release-runtime",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/release-runtime/**"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-release-runtime",
+          "--lib",
+          "--",
+          "--skip",
+          "dev_update::tests"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "crates/release-runtime/tests/bounded_read.rs",
+          "crates/release-runtime/tests/desktop_component_lock.rs",
+          "crates/release-runtime/tests/runtime_lock_v3.rs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Release Runtime pure library and qualified integration source tests"
+      ],
+      "doesNotProve": [
+        "ignored real release tests",
+        "credentials",
+        "publication qualification"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-release-runtime-loopback-targets",
+      "owner": "release-runtime",
+      "module": "rust-release-runtime",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/release-runtime/tests/**",
+        "crates/release-runtime/Cargo.toml"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-release-runtime"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "crates/release-runtime/tests/desktop_component_install.rs",
+          "crates/release-runtime/tests/dev_update.rs",
+          "crates/release-runtime/tests/production_stage.rs",
+          "crates/release-runtime/tests/release_cache.rs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [
+          "loopback-listener"
+        ],
+        "external": []
+      },
+      "proves": [
+        "Release Runtime loopback integration targets"
+      ],
+      "doesNotProve": [
+        "ignored real release tests",
+        "credentials",
+        "publication qualification"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-release-runtime-loopback-dev-update",
+      "owner": "release-runtime",
+      "module": "rust-release-runtime",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/release-runtime/src/dev_update.rs",
+        "crates/release-runtime/Cargo.toml"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-release-runtime",
+          "--lib",
+          "dev_update::tests",
+          "--",
+          "--skip",
+          "dev_update::tests::file_lock_child_helper"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [
+          "loopback-listener"
+        ],
+        "external": []
+      },
+      "proves": [
+        "Release Runtime development update loopback module contracts"
+      ],
+      "doesNotProve": [
+        "ignored real release tests",
+        "credentials",
+        "publication qualification"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-release-runtime-real-release",
+      "owner": "release-runtime",
+      "module": "rust-release-runtime",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/release-runtime/tests/real_release.rs"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-release-runtime",
+          "--test",
+          "real_release",
+          "prepares_the_pinned_real_release",
+          "--",
+          "--ignored",
+          "--exact"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": [
+          "private GitHub Runtime and Skill releases"
+        ]
+      },
+      "proves": [
+        "Release Runtime against the pinned private Runtime and Skill releases"
+      ],
+      "doesNotProve": [
+        "Other ignored release scenarios",
+        "Credential provisioning or authorization policy",
+        "Publication or Desktop installation qualification"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": false
+    },
+    {
+      "id": "rust-selected-channel",
+      "owner": "selected-channel",
+      "module": "rust-selected-channel",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/selected-channel/**"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-selected-channel",
+          "--lib",
+          "--",
+          "--skip",
+          "rss::client::tests",
+          "--skip",
+          "rss::service::tests"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "crates/selected-channel/tests/article.rs",
+          "crates/selected-channel/tests/followed_companies_conversation_sql.rs",
+          "crates/selected-channel/tests/followed_companies_diff.rs",
+          "crates/selected-channel/tests/followed_companies_login.rs",
+          "crates/selected-channel/tests/followed_companies_pacing.rs",
+          "crates/selected-channel/tests/followed_companies_search.rs",
+          "crates/selected-channel/tests/followed_companies_service_boundary.rs",
+          "crates/selected-channel/tests/followed_companies_store.rs",
+          "crates/selected-channel/tests/followed_companies_update.rs",
+          "crates/selected-channel/tests/followed_companies_update_lifecycle.rs",
+          "crates/selected-channel/tests/followed_companies_user_action.rs",
+          "crates/selected-channel/tests/home_exports.rs",
+          "crates/selected-channel/tests/home_snapshot.rs",
+          "crates/selected-channel/tests/home_store.rs",
+          "crates/selected-channel/tests/legacy_content_paths.rs",
+          "crates/selected-channel/tests/public_surface.rs",
+          "crates/selected-channel/tests/qcc_module_preparation.rs",
+          "crates/selected-channel/tests/qcc_workflow.rs",
+          "crates/selected-channel/tests/store.rs",
+          "crates/selected-channel/tests/store_v7.rs",
+          "crates/selected-channel/tests/wechat_account_scope.rs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Selected Channel pure library and qualified integration source tests"
+      ],
+      "doesNotProve": [
+        "ignored real network tests",
+        "real account qualification"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets",
+        "rust-core-service-loopback-wechat-auth",
+        "rust-core-service-loopback-wechat-poller"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-selected-channel-loopback-targets",
+      "owner": "selected-channel",
+      "module": "rust-selected-channel",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/selected-channel/tests/**",
+        "crates/selected-channel/Cargo.toml"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-selected-channel"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "crates/selected-channel/tests/catalog_merge.rs",
+          "crates/selected-channel/tests/download.rs",
+          "crates/selected-channel/tests/refresh.rs",
+          "crates/selected-channel/tests/rss_native.rs",
+          "crates/selected-channel/tests/server.rs",
+          "crates/selected-channel/tests/service.rs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [
+          "loopback-listener"
+        ],
+        "external": []
+      },
+      "proves": [
+        "Selected Channel loopback integration targets"
+      ],
+      "doesNotProve": [
+        "ignored real network tests",
+        "real account qualification"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-selected-channel-loopback-rss-client",
+      "owner": "selected-channel",
+      "module": "rust-selected-channel",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/selected-channel/src/rss/client.rs",
+        "crates/selected-channel/src/rss/client/tests.rs",
+        "crates/selected-channel/Cargo.toml"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-selected-channel",
+          "--lib",
+          "rss::client::tests"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [
+          "loopback-listener"
+        ],
+        "external": []
+      },
+      "proves": [
+        "Selected Channel RSS client loopback module contracts"
+      ],
+      "doesNotProve": [
+        "ignored real network tests",
+        "real account qualification"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-selected-channel-loopback-rss-service",
+      "owner": "selected-channel",
+      "module": "rust-selected-channel",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "crates/selected-channel/src/rss/service.rs",
+        "crates/selected-channel/Cargo.toml"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "catalyst-selected-channel",
+          "--lib",
+          "rss::service::tests"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [
+          "loopback-listener"
+        ],
+        "external": []
+      },
+      "proves": [
+        "Selected Channel RSS service loopback module contracts"
+      ],
+      "doesNotProve": [
+        "ignored real network tests",
+        "real account qualification"
+      ],
+      "selectionEdges": [
+        "rust-core-service",
+        "rust-core-service-loopback-broker-reports",
+        "rust-core-service-loopback-rss-poller",
+        "rust-core-service-loopback-targets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "rust-xlsx-sidecar",
+      "owner": "office-sheets",
+      "module": "rust-xlsx-sidecar",
+      "adapter": "cargo-test",
+      "sourceScopes": [
+        "office/engine/apps/sheets/native/xlsx-engine/**"
+      ],
+      "entry": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "xlsx-sidecar"
+        ],
+        "cwd": "."
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "cargo"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "xlsx-sidecar default-feature source tests"
+      ],
+      "doesNotProve": [
+        "Office Sheets TypeScript behavior",
+        "release sidecar build or package qualification"
+      ],
+      "selectionEdges": [
+        "office-sheets"
+      ],
+      "sharedResources": [
+        {
+          "id": "cargo-target:workspace-default",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 180000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": true
+    },
+    {
+      "id": "source-performance-validation",
+      "owner": "development-tooling",
+      "module": "source-performance",
+      "adapter": "node-test",
+      "sourceScopes": [
+        "scripts/testing/performance/**",
+        "apps/desktop/src/test/performance/**",
+        "apps/desktop/src/features/preview/*performance*",
+        "crates/local-api/tests/performance_event_burst.rs",
+        "crates/meeting/tests/performance_long_meeting.rs",
+        "docs/300-operations/325-source-performance-validation.md",
+        "package.json"
+      ],
+      "entry": {
+        "command": "node",
+        "args": [
+          "--test",
+          "--test-reporter=tap"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "scripts/testing/performance/*.test.mjs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "darwin-arm64",
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "node"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Synthetic source-performance runner argument, report allowlist, no-clobber, fixed-seed, and injected storage contracts"
+      ],
+      "doesNotProve": [
+        "Performance scenarios, GUI, real slow storage, customer data, build, or packaged behavior"
+      ],
+      "selectionEdges": [],
+      "sharedResources": [
+        {
+          "id": "performance-results:source",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-test",
+        "timeoutMs": 120000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": false
+    },
+    {
+      "id": "windows-install-verifier-task",
+      "owner": "development-tooling",
+      "module": "development-tools",
+      "adapter": "node-test",
+      "sourceScopes": [
+        "scripts/release/operator/windows-install-verifier/configure-windows-install-verifier.ps1",
+        "scripts/release/operator/windows-install-verifier/request-windows-install-verification.ps1",
+        "scripts/release/operator/windows-install-verifier/configure-windows-install-verifier.win32.test.mjs"
+      ],
+      "entry": {
+        "command": "node",
+        "args": [
+          "--test",
+          "--test-reporter=tap"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "scripts/release/operator/windows-install-verifier/configure-windows-install-verifier.win32.test.mjs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "node",
+          "pwsh"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Windows install verifier task native process contract"
+      ],
+      "doesNotProve": [
+        "Release credentials",
+        "real dependencies",
+        "build, package, install, or publication"
+      ],
+      "selectionEdges": [],
+      "sharedResources": [
+        {
+          "id": "node-test:development-tools",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-test",
+        "timeoutMs": 120000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": false
+    },
+    {
+      "id": "windows-install-verifier-worker",
+      "owner": "development-tooling",
+      "module": "development-tools",
+      "adapter": "node-test",
+      "sourceScopes": [
+        "scripts/release/operator/windows-install-verifier/windows-install-ticket.mjs",
+        "scripts/release/operator/windows-install-verifier/windows-install-verifier-worker.mjs",
+        "scripts/release/operator/windows-install-verifier/windows-install-verifier-trust.json",
+        "scripts/release/operator/windows-install-verifier/verify-windows-install.ps1",
+        "scripts/release/operator/windows-install-verifier/verify-installed-runtime.mjs",
+        "scripts/release/operator/windows-install-verifier/windows-install-verifier-worker.fixture.mjs",
+        "scripts/release/operator/windows-install-verifier/windows-install-verifier-worker.win32.test.mjs"
+      ],
+      "entry": {
+        "command": "node",
+        "args": [
+          "--test",
+          "--test-reporter=tap"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "scripts/release/operator/windows-install-verifier/windows-install-verifier-worker.win32.test.mjs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "node"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Windows install verifier worker native process contract"
+      ],
+      "doesNotProve": [
+        "Release credentials",
+        "real dependencies",
+        "build, package, install, or publication"
+      ],
+      "selectionEdges": [],
+      "sharedResources": [
+        {
+          "id": "node-test:development-tools",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-test",
+        "timeoutMs": 120000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": false
+    },
+    {
+      "id": "windows-signing-runner-task",
+      "owner": "development-tooling",
+      "module": "development-tools",
+      "adapter": "node-test",
+      "sourceScopes": [
+        "scripts/release/operator/windows-runner/configure-windows-signing-runner.ps1",
+        "scripts/release/operator/windows-runner/configure-windows-signing-runner.win32.test.mjs"
+      ],
+      "entry": {
+        "command": "node",
+        "args": [
+          "--test",
+          "--test-reporter=tap"
+        ],
+        "cwd": ".",
+        "testPatterns": [
+          "scripts/release/operator/windows-runner/configure-windows-signing-runner.win32.test.mjs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "node",
+          "pwsh"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Windows signing runner native process contract"
+      ],
+      "doesNotProve": [
+        "Release credentials",
+        "real dependencies",
+        "build, package, install, or publication"
+      ],
+      "selectionEdges": [],
+      "sharedResources": [
+        {
+          "id": "node-test:development-tools",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-test",
+        "timeoutMs": 120000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": false
+    },
+    {
+      "id": "windows-desktop-runtime-path",
+      "owner": "electron-main-preload",
+      "module": "electron",
+      "adapter": "node-test",
+      "sourceScopes": [
+        "apps/desktop/electron/**",
+        "apps/desktop/package.json"
+      ],
+      "entry": {
+        "command": "node",
+        "args": [
+          "--test",
+          "--test-reporter=tap",
+          "--test-concurrency=1"
+        ],
+        "cwd": "apps/desktop",
+        "testPatterns": [
+          "electron/desktop-runtime-coordinator.win32.test.mjs"
+        ]
+      },
+      "qualification": {
+        "targets": [
+          "win32-x64"
+        ],
+        "features": [
+          "default"
+        ],
+        "tools": [
+          "node"
+        ],
+        "capabilities": [],
+        "external": []
+      },
+      "proves": [
+        "Windows extended-length paths returned by the Runtime installer"
+      ],
+      "doesNotProve": [
+        "Other Electron contracts",
+        "real Runtime installation",
+        "non-Windows platforms"
+      ],
+      "selectionEdges": [],
+      "sharedResources": [
+        {
+          "id": "node-test:electron",
+          "access": "exclusive"
+        }
+      ],
+      "resultPolicy": {
+        "failureStatus": "failed-product",
+        "timeoutMs": 120000,
+        "retry": 0,
+        "allowSkip": false
+      },
+      "sourceComplete": false
+    }
+  ]
+}

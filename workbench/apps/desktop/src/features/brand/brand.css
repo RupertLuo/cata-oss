@@ -1,0 +1,4 @@
+/* The application theme owns logo appearance, including explicit theme overrides. */
+[data-theme="catalyst-dark"] .cata-brand-icon {
+  content: url("../../../build/icon-dark.png");
+}

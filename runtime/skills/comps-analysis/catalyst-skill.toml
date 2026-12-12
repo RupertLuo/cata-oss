@@ -1,0 +1,13 @@
+schema_version = 2
+skill_id = "comps-analysis"
+version = "1.1.0"
+required_capability = "skill.comps-analysis"
+dependencies = ["xlsx"]
+
+[runtime]
+files = [
+  "assets/Comparable_Companies_Template.xlsx",
+  "assets/delivery-profile.yaml",
+  "assets/xlsx-profile.yaml",
+  "examples/format-fixture.yaml",
+]

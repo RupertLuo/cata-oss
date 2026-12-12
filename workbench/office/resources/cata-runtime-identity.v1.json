@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "kernelProtocolVersion": 1,
+  "revisionCodecs": {
+    "document": 1,
+    "spreadsheet": 1,
+    "presentation": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "crates/catalyst-auth-server/src/service/auth.rs": 507,
+  "crates/catalyst-codex/src/anthropic/request.rs": 1047,
+  "crates/catalyst-codex/src/anthropic/stream.rs": 768,
+  "crates/catalyst-codex/src/anthropic/transport.rs": 1027,
+  "crates/catalyst-codex/src/credential_validation.rs": 772,
+  "crates/catalyst-codex/src/search/metaso.rs": 559,
+  "crates/catalyst-codex/src/search/state.rs": 527,
+  "crates/catalyst-codex/src/search/tavily.rs": 901,
+  "crates/catalyst-codex/src/search/tool.rs": 1044,
+  "crates/catalyst-runtime/src/test_support.rs": 642,
+  "crates/catalyst-codex/src/tui_model_runtime.rs": 543,
+  "crates/catalyst-private-skills/src/materialize.rs": 503
+}

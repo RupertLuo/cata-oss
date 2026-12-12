@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "url": "https://example.com/",
+      "raw_content": "# Example Domain\n\nPublic sample content.",
+      "images": [],
+      "future_field": "ignored"
+    }
+  ],
+  "failed_results": [],
+  "response_time": 0.02,
+  "request_id": "fixture-request-id"
+}

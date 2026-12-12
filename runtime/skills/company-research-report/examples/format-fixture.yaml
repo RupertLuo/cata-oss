@@ -1,0 +1,48 @@
+# Boundary: Deterministic format-only fixture for company-research-report; not client content, factual claims, or a Golden Output.
+schema_version: 1
+skill_id: company-research-report
+purpose: Validate the optional browser-native HTML structure, conditional sections, assets, print behavior and visual QA.
+input:
+  entity: 示例科技公司
+  company_type: private-company
+  as_of: "2026-07-12"
+  confidentiality: FORMAT FIXTURE — NOT FOR DISTRIBUTION
+  synthetic_fixture: true
+  explicit_market_strategy_request: false
+expected:
+  required_pages_or_sections:
+    - report-cover
+    - research-scope
+    - executive-summary
+    - company-identity
+    - business-model
+    - operating-drivers-and-unit-economics
+    - industry-and-competition
+    - financial-quality
+    - forecast-and-scenarios
+    - governance-and-capital-structure
+    - valuation-and-comparables
+    - catalysts-and-risks
+    - diligence-actions
+    - sources-and-limitations
+    - management-claims-verification
+    - public-information-coverage
+    - customer-order-and-delivery-evidence
+    - financing-cap-table-and-runway
+    - listed-comparable-anchors
+  forbidden_sections:
+    - optional-market-strategy-appendix
+  hard_checks:
+    - fixed_template_contract
+    - no_unresolved_template_markers
+    - times_new_roman_for_latin_and_digits
+    - kaiti_for_chinese
+    - no_external_font_loading
+    - self_contained_assets
+    - no_absolute_file_urls
+    - no_broken_resources
+    - no_console_errors
+    - no_overflow
+    - stable_section_anchors
+    - print_preview
+    - screenshot_every_page_or_state

@@ -1,0 +1,7 @@
+# Boundary: User-facing Skill metadata; owns display and invocation hints, not business workflow or runtime dependencies.
+interface:
+  display_name: "投资协议审阅"
+  short_description: "证据化审阅投资协议并交付报告、批注与确定性修订"
+  default_prompt: "使用 $investment-agreement-review 审阅我提供的投资协议及相关文件；按原件哈希和条款证据建立 finding 台账，核对跨文件冲突与否定性结论，默认交付独立审阅报告和不覆盖原件的批注版，仅对已批准的确定性文字问题保留修订痕迹，并列明需补材料及人工复核。"
+policy:
+  allow_implicit_invocation: true

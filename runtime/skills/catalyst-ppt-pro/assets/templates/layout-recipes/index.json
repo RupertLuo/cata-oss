@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill recipe registry; lists finance layout recipes and does not contain customer facts, model prompts, UI behavior, or rendering code.",
+  "recipes": [
+    {
+      "recipe_id": "transaction-sources-uses-and-dilution",
+      "file": "transaction-sources-uses-and-dilution.json",
+      "top_level_family": "transaction-structure-and-sources-uses",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "risk-heatmap-and-decision-conditions",
+      "file": "risk-heatmap-and-decision-conditions.json",
+      "top_level_family": "risk-heatmap-and-decision-conditions",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "parallel-contract-cash-goods-flows",
+      "file": "parallel-contract-cash-goods-flows.json",
+      "top_level_family": "business-model-loop-and-value-chain",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "competitive-positioning-and-peer-evidence",
+      "file": "competitive-positioning-and-peer-evidence.json",
+      "top_level_family": "competitive-landscape-and-two-axis-positioning",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "current-target-transition-path",
+      "file": "current-target-transition-path.json",
+      "top_level_family": "before-after-and-transition-path",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "transaction-timeline-and-decision-gates",
+      "file": "transaction-timeline-and-decision-gates.json",
+      "top_level_family": "execution-time-river-and-decision-gates",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "valuation-football-field-and-price-bridge",
+      "file": "valuation-football-field-and-price-bridge.json",
+      "top_level_family": "valuation-axis-and-football-field",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "legal-entity-mutation-sequence",
+      "file": "legal-entity-mutation-sequence.json",
+      "top_level_family": "transaction-structure-and-sources-uses",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "issue-impact-resolution-ledger",
+      "file": "issue-impact-resolution-ledger.json",
+      "top_level_family": "risk-heatmap-and-decision-conditions",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "market-penetration-funnel-and-white-space",
+      "file": "market-penetration-funnel-and-white-space.json",
+      "top_level_family": "hero-trend-chart-and-annotation-rail",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "product-portfolio-fit-matrix",
+      "file": "product-portfolio-fit-matrix.json",
+      "top_level_family": "full-width-analytic-matrix",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "capability-stack-and-proof-band",
+      "file": "capability-stack-and-proof-band.json",
+      "top_level_family": "thesis-spine-and-evidence-staircase",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "adjusted-earnings-reconciliation",
+      "file": "adjusted-earnings-reconciliation.json",
+      "top_level_family": "financial-trend-and-driver-bridge",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "market-growth-and-ranking-dashboard",
+      "file": "market-growth-and-ranking-dashboard.json",
+      "top_level_family": "hero-trend-chart-and-annotation-rail",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "growth-driver-to-outlook-map",
+      "file": "growth-driver-to-outlook-map.json",
+      "top_level_family": "thesis-spine-and-evidence-staircase",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "segment-growth-small-multiples",
+      "file": "segment-growth-small-multiples.json",
+      "top_level_family": "hero-trend-chart-and-annotation-rail",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "margin-mix-profitability-dashboard",
+      "file": "margin-mix-profitability-dashboard.json",
+      "top_level_family": "financial-trend-and-driver-bridge",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "operating-leverage-small-multiples",
+      "file": "operating-leverage-small-multiples.json",
+      "top_level_family": "full-width-analytic-matrix",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "liquidity-and-cash-conversion-dashboard",
+      "file": "liquidity-and-cash-conversion-dashboard.json",
+      "top_level_family": "financial-trend-and-driver-bridge",
+      "status": "validated-forward-test"
+    },
+    {
+      "recipe_id": "ownership-control-subsidiary-tree",
+      "file": "ownership-control-subsidiary-tree.json",
+      "top_level_family": "transaction-structure-and-sources-uses",
+      "status": "validated-forward-test"
+    }
+  ]
+}

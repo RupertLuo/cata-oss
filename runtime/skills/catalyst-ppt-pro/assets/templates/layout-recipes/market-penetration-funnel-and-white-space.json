@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe; defines finance inputs and quality gates for market penetration funnels, not customer facts, market forecasts, Catalyst product code, or rendering implementation.",
+  "recipe_id": "market-penetration-funnel-and-white-space",
+  "top_level_family": "hero-trend-chart-and-annotation-rail",
+  "status": "validated-forward-test",
+  "decision_job": "Explain where conversion is lost between a common addressable population and the current paid product, then quantify how explicit penetration scenarios change cases, revenue, and the decision implication.",
+  "trigger": {
+    "all": [
+      "three-or-more-funnel-stages-with-one-denominator",
+      "stage-values-and-penetration-rates-available",
+      "at-least-one-explicit-penetration-scenario"
+    ],
+    "prefer_when": [
+      "population-to-diagnosis-to-treatment-to-product-conversion",
+      "cross-market-penetration-gap",
+      "category-adoption-white-space"
+    ],
+    "reject_when": [
+      "time-series-change-is-the-primary-question",
+      "stages-use-incompatible-denominators",
+      "scenario-values-cannot-be-tied-out"
+    ]
+  },
+  "selector": {
+    "selection_priority": 110,
+    "all": [
+      {"path": "recipe_signals.funnel_stage_count", "operator": "gte", "value": 3},
+      {"path": "recipe_signals.common_denominator", "operator": "eq", "value": true},
+      {"path": "recipe_signals.penetration_rates_available", "operator": "eq", "value": true},
+      {"path": "recipe_signals.scenario_count", "operator": "gte", "value": 1}
+    ],
+    "reject": [
+      {"path": "recipe_signals.time_series_primary", "operator": "eq", "value": true}
+    ]
+  },
+  "required_inputs": [
+    {"field": "population_base", "type": "object", "required": true, "purpose": "Lock the denominator, unit, period, geography, and source."},
+    {"field": "stages", "type": "array", "required": true, "purpose": "Declare ordered funnel stages, values, denominator rates, and loss explanations."},
+    {"field": "scenarios", "type": "array", "required": true, "purpose": "Declare penetration, implied cases, unit economics, and implied revenue for each scenario."},
+    {"field": "unit_economics", "type": "object", "required": true, "purpose": "Lock ASP or revenue-per-case assumptions and currency."},
+    {"field": "decision_implications", "type": "array", "required": true, "purpose": "State what must be validated before using the white-space case."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace denominator, stages, rates, scenarios, and unit economics."}
+  ],
+  "evidence_contract": {
+    "hero_evidence": "A descending stage funnel using one denominator, with stage losses annotated and scenario cases tied to penetration rates.",
+    "supporting_zones": [
+      "stage-loss-explanations",
+      "current-base-and-benchmark-scenario-rail",
+      "case-and-revenue-sensitivity-band",
+      "decision-and-validation-implication"
+    ],
+    "source_display": ["denominator-definition", "as-of-date", "unit-and-currency", "scenario-assumption-source"]
+  },
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-takeaway-title", "required": true, "capacity": {"max_chars": 48, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "ordered-penetration-funnel", "required": true, "capacity": {"min_stages": 3, "max_stages": 5}},
+    {"slot_id": "loss_annotations", "role": "conversion-loss-and-cause-labels", "required": true, "capacity": {"max_chars_per_stage": 34}},
+    {"slot_id": "scenario_rail", "role": "current-base-and-benchmark-scenarios", "required": true, "capacity": {"max_scenarios": 4}},
+    {"slot_id": "sensitivity", "role": "penetration-case-and-revenue-sensitivity", "required": true, "capacity": {"max_rows": 4}},
+    {"slot_id": "decision", "role": "white-space-implication-and-validation-conditions", "required": true, "capacity": {"max_chars": 180}},
+    {"slot_id": "sources", "role": "source-period-denominator-unit-and-currency", "required": true, "capacity": {"max_chars": 180}}
+  ],
+  "composition": {
+    "canvas_ratio": "16:9",
+    "reading_path": "single-line-title-to-descending-funnel-to-loss-labels-to-scenario-rail-to-bottom-sensitivity-and-decision",
+    "silhouette": "large-descending-funnel-plus-dark-scenario-rail-plus-bottom-sensitivity-bars",
+    "visual_center": "lowest-current-product-stage-and-gap-to-base-scenario",
+    "connection_form": "nested-stage-funnel-with-shared-denominator-and-scenario-expansion",
+    "primary_area_share": 0.68,
+    "secondary_area_share": 0.32,
+    "layout_rules": [
+      "keep-all-stage-values-on-one-unit-scale",
+      "place-loss-labels-outside-the-funnel-without-overlap",
+      "use-one-dark-scenario-rail-rather-than-repeated-cards",
+      "keep-the-title-on-one-line-when-readable"
+    ]
+  },
+  "density_budget": {
+    "mode": "finance-dense",
+    "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980},
+    "quantified_facts": {"min": 10, "target": 18},
+    "min_supporting_zones": 3,
+    "content_occupancy": {"min": 0.78, "max": 0.88},
+    "typography": {"title_single_line_preferred": true, "body_min_px_at_1600x900": 14, "footnote_min_px_at_1600x900": 10}
+  },
+  "financial_integrity_gates": [
+    {"gate_id": "common-denominator", "rule": "Every stage rate uses the declared population denominator or explicitly shows a separate conversion rate."},
+    {"gate_id": "monotonic-funnel", "rule": "Ordered stage values never increase unless the page explicitly labels a re-entry or multi-cohort adjustment."},
+    {"gate_id": "penetration-tieout", "rule": "Each displayed penetration rate equals stage value divided by the common denominator within display tolerance."},
+    {"gate_id": "scenario-case-tieout", "rule": "Each scenario case value equals denominator multiplied by scenario penetration within display tolerance."},
+    {"gate_id": "revenue-tieout", "rule": "Scenario revenue equals implied cases multiplied by the declared revenue-per-case assumption, currency, and unit."},
+    {"gate_id": "source-traceability", "rule": "Denominator, stages, benchmarks, and unit economics cite source IDs or remain qualified."}
+  ],
+  "fallbacks": [
+    {"condition": "time-series-is-primary", "recipe_id": "hero-trend-chart-and-annotation-rail"},
+    {"condition": "only-two-stages", "recipe_id": "before-after-and-transition-path"},
+    {"condition": "denominators-incompatible", "recipe_id": "pause-for-denominator-normalization"}
+  ],
+  "diversity_signature": {
+    "silhouette": "descending-funnel-with-scenario-rail-and-bottom-sensitivity",
+    "reading_path": "top-down-funnel-then-right-scenario-then-bottom-white-space",
+    "hero_evidence": "population-to-paid-product-penetration-funnel",
+    "visual_center": "current-product-stage-and-base-case-gap",
+    "connection_form": "conversion-funnel-and-scenario-expansion"
+  },
+  "qa_checks": [
+    "title-is-one-line-or-has-an-explicit-two-line-exception",
+    "funnel-stage-labels-and-values-do-not-wrap-unintentionally",
+    "loss-annotations-do-not-overlap-stage-bars-or-scenario-rail",
+    "current-base-and-benchmark-use-the-same-denominator",
+    "scenario-case-and-revenue-values-tie-out",
+    "source-period-unit-and-currency-are-visible"
+  ]
+}

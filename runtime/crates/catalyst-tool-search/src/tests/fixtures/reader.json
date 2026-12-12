@@ -1,0 +1,9 @@
+{
+  "title": "Example Domain",
+  "url": "https://example.com/",
+  "author": "IANA",
+  "date": "2026-01-01",
+  "markdown": "# Example Domain\n\nPublic sample content.",
+  "credits": 1,
+  "futureField": "ignored"
+}

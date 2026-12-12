@@ -1,0 +1,48 @@
+{
+  "fixtureSchemaVersion": 1,
+  "remoteDiagnostic": {
+    "code": "AUTH_SERVER_UNAVAILABLE",
+    "message": "Runtime request to https://private.example/api/account?view=full#fragment failed at '/Users/Synthetic User/private account.json'.",
+    "action": "Inspect \"C:\\Users\\Synthetic User\\private account.json\" then open file:///Users/Synthetic/support.txt"
+  },
+  "expectedStableBody": {
+    "status": 503,
+    "code": "auth_server_unavailable",
+    "message": "Catalyst authentication is unavailable.",
+    "action": "Retry after authentication service recovers.",
+    "retryable": true,
+    "diagnostic": {
+      "source": "runtime",
+      "rawCode": "AUTH_SERVER_UNAVAILABLE",
+      "rawMessage": "Runtime request to [REDACTED] failed at '[PATH]'.",
+      "rawAction": "Inspect \"[PATH]\" then open [PATH]"
+    }
+  },
+  "expectedRendererRecord": {
+    "level": "error",
+    "source": "runtime",
+    "operation": "local-api.post",
+    "status": 503,
+    "code": "auth_server_unavailable",
+    "message": "Catalyst authentication is unavailable.",
+    "action": "Retry after authentication service recovers.",
+    "retryable": true,
+    "diagnostic": {
+      "rawCode": "AUTH_SERVER_UNAVAILABLE",
+      "rawMessage": "Runtime request to [REDACTED] failed at '[PATH]'.",
+      "rawAction": "Inspect \"[PATH]\" then open [PATH]"
+    }
+  },
+  "rendererUntrustedDiagnostic": {
+    "source": "runtime",
+    "rawCode": "/private/path",
+    "rawMessage": "password=synthetic-secret open /Users/Synthetic/private.txt",
+    "rawAction": "Bearer synthetic-token then visit https://private.example/account"
+  },
+  "expectedRendererUntrustedDiagnostic": {
+    "source": "runtime",
+    "rawCode": null,
+    "rawMessage": "password=[REDACTED] open [PATH]",
+    "rawAction": "Bearer [REDACTED] then visit [REDACTED]"
+  }
+}

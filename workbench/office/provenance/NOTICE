@@ -1,0 +1,21 @@
+Cata Office SDK notice
+
+This monorepo was assembled from two non-squashed Git subtree imports whose
+histories remain ancestors of main:
+
+* editor-sdk import HEAD: f9c01b281c632695cab09eed099159c00b4e78f2
+* office-engine import HEAD: fed6086d7b0d5caeaceb3af2659cd49911fb55b9
+
+The office-engine component retains its upstream GenOffice lineage and its
+Apache License 2.0 text and notices in office-engine/LICENSE.
+
+The editor-sdk component is a compatible reimplementation of the Cata
+Office editor service protocol. The compatibility
+work is kept separate from vendor code and assets: no third-party executable,
+decompiler pseudocode, embedded archive, vendor template, frontend bundle, or
+vendor UI asset is included. Observed protocol metadata is normalized and
+labeled as compatibility data.
+
+Aggregation with the Apache-2.0 GenOffice component does not relicense the
+Editor SDK compatibility component. See LICENSE.md and the retained component
+licenses and notices for the applicable terms.

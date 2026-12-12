@@ -1,0 +1,96 @@
+<!-- Boundary: Skill-owned deterministic HTML presentation template; contains no business conclusions. -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{DOCUMENT_TITLE}}</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #5b6578;
+      --line: #d8dee8;
+      --soft: #f4f7fb;
+      --paper: #ffffff;
+      --accent: #1f4e79;
+      --accent-soft: #eaf1f8;
+      --positive: #1f6f4a;
+      --warning: #8a5a00;
+      --negative: #8d2f2f;
+      --shadow: 0 10px 28px rgba(23, 32, 51, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { background: #eef2f7; color: var(--ink); font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    body { margin: 0; overflow-x: hidden; line-height: 1.65; }
+    a { color: var(--accent); text-underline-offset: 0.16em; overflow-wrap: anywhere; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+    .report-shell { width: min(1480px, calc(100% - 40px)); margin: 32px auto 56px; }
+    .report-header { padding: 42px 48px; color: #fff; background: linear-gradient(135deg, #173957, #1f4e79); border-radius: 18px; box-shadow: var(--shadow); }
+    .eyebrow { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; opacity: 0.78; }
+    h1 { margin: 0; max-width: 1100px; overflow-wrap: anywhere; font-size: clamp(30px, 4vw, 48px); line-height: 1.2; letter-spacing: -0.02em; }
+    .report-meta { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 22px; font-size: 14px; opacity: 0.9; }
+    main { display: grid; min-width: 0; gap: 22px; margin-top: 22px; }
+    section { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 30px 34px; box-shadow: var(--shadow); }
+    h2 { margin: 0 0 18px; color: var(--accent); font-size: 24px; line-height: 1.3; }
+    h3 { margin: 0; font-size: 19px; line-height: 1.35; }
+    p { margin: 0 0 12px; }
+    ul { margin: 0; padding-left: 1.25em; }
+    li + li { margin-top: 7px; }
+    .metric-grid { display: grid; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 20px; }
+    .metric { padding: 16px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; }
+    .metric-value { display: block; font-size: 28px; font-weight: 760; color: var(--accent); }
+    .metric-label { color: var(--muted); font-size: 13px; }
+    .scope-grid { display: grid; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .scope-item { min-width: 0; overflow-wrap: anywhere; padding: 16px 18px; background: var(--soft); border-radius: 12px; }
+    .scope-label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 1040px; background: #fff; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+    th { position: sticky; top: 0; z-index: 1; color: #fff; background: var(--accent); font-size: 13px; white-space: nowrap; }
+    tbody tr:nth-child(even) { background: #fafbfd; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .rating { display: inline-flex; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 750; white-space: nowrap; }
+    .rating-strong { color: var(--positive); background: #e8f5ee; }
+    .rating-weak { color: var(--warning); background: #fff3d8; }
+    .rating-context { color: var(--accent); background: var(--accent-soft); }
+    .rating-excluded { color: var(--negative); background: #fdebec; }
+    .case-list { display: grid; gap: 16px; }
+    .case-card { min-width: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .case-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 20px; background: var(--soft); }
+    .case-card-meta { margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .case-card-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+    .case-field { min-width: 0; overflow-wrap: anywhere; padding: 16px 20px; border-top: 1px solid var(--line); }
+    .case-field:nth-child(odd) { border-right: 1px solid var(--line); }
+    .case-field-wide { grid-column: 1 / -1; border-right: 0 !important; }
+    .field-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 12px; font-weight: 750; letter-spacing: 0.03em; }
+    .source-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .source-chip { display: inline-flex; padding: 3px 8px; border: 1px solid #b9c9da; border-radius: 999px; background: #f5f9fd; font-size: 12px; text-decoration: none; }
+    .boundary { border-left: 5px solid var(--accent); }
+    .footer-note { margin-top: 18px; color: var(--muted); font-size: 12px; text-align: center; }
+    @media (max-width: 720px) {
+      .report-shell { width: min(100% - 20px, 1480px); margin-top: 10px; }
+      .report-header { padding: 28px 22px; border-radius: 12px; }
+      section { padding: 22px 18px; border-radius: 12px; }
+      .case-card-header { flex-direction: column; }
+      .case-card-body { grid-template-columns: 1fr; }
+      .metric-grid, .scope-grid { grid-template-columns: 1fr; }
+      .case-field, .case-field:nth-child(odd) { border-right: 0; }
+      h1 { font-size: 30px; }
+    }
+    @media print {
+      html { background: #fff; }
+      .report-shell { width: 100%; margin: 0; }
+      .report-header, section { box-shadow: none; break-inside: avoid; }
+      .report-header { border-radius: 0; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; font-size: 9pt; }
+      th { position: static; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+<!--SKILL_REPORT_CONTENT-->
+</body>
+</html>

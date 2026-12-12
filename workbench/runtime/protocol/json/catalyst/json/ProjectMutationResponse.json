@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProjectMutationResponse",
+  "type": "object",
+  "required": [
+    "eventSequence",
+    "project"
+  ],
+  "properties": {
+    "eventSequence": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0.0
+    },
+    "project": {
+      "$ref": "#/definitions/ProjectSnapshot"
+    }
+  },
+  "definitions": {
+    "ProjectSnapshot": {
+      "type": "object",
+      "required": [
+        "createdAt",
+        "id",
+        "name",
+        "root",
+        "updatedAt"
+      ],
+      "properties": {
+        "createdAt": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "root": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 3,
+  "signingKeyId": "runtime-release-root-2026-02",
+  "signingPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAzGd20FExE8Ne+PHrXvhQmQUzg6+oHNJjaFzPuTRlzDI=\n-----END PUBLIC KEY-----\n",
+  "platforms": {
+    "windows-x64": {
+      "releaseTag": "v0.1.0-rc.18",
+      "version": "0.1.0-rc.18",
+      "sourceCommit": "a12e7829961fb058f89efd171798dbc013d4a994",
+      "packageRoot": "catalyst-funasr",
+      "sourceRevision": "a12e7829961fb058f89efd171798dbc013d4a994",
+      "archive": {
+        "url": "https://api.github.com/repos/RupertLuo/catalyst-funasr-runtime-private/releases/assets/556649076",
+        "name": "funasr-runtime-windows-x64-0.1.0-rc.18.zip",
+        "length": 23217550,
+        "sha256": "ddd0d4a643d1f58551982b74da1258906dc4bdf681a331ff70a79162786adc3d"
+      },
+      "manifest": {
+        "url": "https://api.github.com/repos/RupertLuo/catalyst-funasr-runtime-private/releases/assets/556649075",
+        "name": "funasr-release-manifest-windows-x64.json",
+        "length": 7847,
+        "sha256": "7482dedc93e00a9dc313c5de483a6f3556274bc6134eba26efa7fda6775925b9"
+      },
+      "signature": {
+        "url": "https://api.github.com/repos/RupertLuo/catalyst-funasr-runtime-private/releases/assets/556651395",
+        "name": "funasr-release-manifest-windows-x64.sig.json",
+        "length": 151,
+        "sha256": "ac3cf6169e7f4db03533243639af806cf28279db90c4d9c0742f8a638fbfeaf4"
+      }
+    },
+    "darwin-arm64": {
+      "releaseTag": "v0.1.0-rc.18",
+      "version": "0.1.0-rc.18",
+      "sourceCommit": "a12e7829961fb058f89efd171798dbc013d4a994",
+      "packageRoot": "funasr-portable-mac-arm64",
+      "sourceRevision": "a12e7829961fb058f89efd171798dbc013d4a994",
+      "archive": {
+        "url": "https://api.github.com/repos/RupertLuo/catalyst-funasr-runtime-private/releases/assets/556643946",
+        "name": "funasr-runtime-darwin-arm64-0.1.0-rc.18.tar.gz",
+        "length": 32062983,
+        "sha256": "74cd92d30215e033f0a43a48ec4b2dfe95810ecf97c3f21ea6ff41cfbbb0c904"
+      },
+      "manifest": {
+        "url": "https://api.github.com/repos/RupertLuo/catalyst-funasr-runtime-private/releases/assets/556643947",
+        "name": "funasr-release-manifest-darwin-arm64.json",
+        "length": 5467,
+        "sha256": "06195ae29911743491a430524c9d187d10f44af58932589af78750058c84fee4"
+      }
+    }
+  }
+}

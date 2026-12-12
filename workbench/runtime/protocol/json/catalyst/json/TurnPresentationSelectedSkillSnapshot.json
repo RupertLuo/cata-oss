@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TurnPresentationSelectedSkillSnapshot",
+  "type": "object",
+  "required": [
+    "displayName",
+    "id",
+    "source",
+    "version"
+  ],
+  "properties": {
+    "displayName": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/definitions/TurnPresentationSkillSourceSnapshot"
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "TurnPresentationSkillSourceSnapshot": {
+      "type": "string",
+      "enum": [
+        "explicit",
+        "quickStart",
+        "legacy"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+// No invented production service. Supply the HTTPS origin when one exists.
+CATA_SERVICE_URL =
+#include? "../Local.xcconfig"

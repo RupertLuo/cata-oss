@@ -1,0 +1,316 @@
+{
+  "_boundary": "Standalone Skill vendored-runtime patch evidence. It records deterministic reliability changes and does not define Catalyst product runtime or release state.",
+  "schema": "catalyst.vendored-runtime-patches.v1",
+  "upstream_commit": "24da34f4522f3bdb2ee7b03ebf1b717234c3ccbc",
+  "hash_algorithm": "sha256",
+  "patches": [
+    {
+      "path": "requirements.txt",
+      "operation": "modified",
+      "upstream_sha256": "55333b197569535e55cdbe7af06a44797c1a3360ee751f48393868c4254ecf40",
+      "current_sha256": "a918868dda81387335b3cb835af5eb6351d6201c8e981c1c6a4d0acafcbc20d6",
+      "purpose": "document the qualified core dependency constraint"
+    },
+    {
+      "path": "constraints-core-tested.txt",
+      "operation": "added",
+      "upstream_sha256": null,
+      "current_sha256": "c78955844a5ff4f100a51c0a6ec89c8b031a1678f1e70f20162a4f74fab335b2",
+      "purpose": "pin the release-qualified core export stack"
+    },
+    {
+      "path": "references/ai-image-comparison/README.md",
+      "operation": "modified",
+      "upstream_sha256": "2357acf81e83964dc98d485e67b957b8719367ca3a7d3f2626efc1ffcead3267",
+      "current_sha256": "10c241c58d1b38acfbc5bd4adf614de8d4d051e2622ddd5fc1a50ea65851f6e3",
+      "purpose": "document the development-only palette/type gallery distribution boundary"
+    },
+    {
+      "path": "references/strategist.md",
+      "operation": "modified",
+      "upstream_sha256": "e2b8b00ee7d5789a33baa1e392f614a0d54794a3321edc7969690c5aec926ff0",
+      "current_sha256": "7d15673bf6280bd4bd2dea978e52dd856c54c536c7444c6cc3d53f7c81ef9340",
+      "purpose": "adapt upstream a6f38bec low-confidence chart recall fallback gate without replacing Catalyst financial template selection"
+    },
+    {
+      "path": "references/cli/chart-recall.md",
+      "operation": "modified",
+      "upstream_sha256": "305f21998d171cb2cd66a19670e8669d16a08f29d96824de11e40f84231dae8a",
+      "current_sha256": "32e51a8b155b35f6b3998939154be1d74b5d282dfb567bfb4b8c21a40ea26ac3",
+      "purpose": "document the explicit one-shot semantic fallback for low-confidence chart recall"
+    },
+    {
+      "path": "references/cli/svg-pipeline.md",
+      "operation": "modified",
+      "upstream_sha256": "cf4dac465e55da4a0e78f8e2d25967ba25c8609880a6c380be72f9f7d37db0b4",
+      "current_sha256": "5470a60d22693438d6d3143206df533deb342aff4252a7ab88f9e449f0c14ff1",
+      "purpose": "document the explicit preserve, reflow, and split text-flow export contract"
+    },
+    {
+      "path": "references/pptx-structure-interface.md",
+      "operation": "modified",
+      "upstream_sha256": "da400ce8f9882e9cb2ac6940ba713eee5974fe13270fd9eac62245d81dbbd384",
+      "current_sha256": "5c11c750fc56c5674e97114f915daefee50d8e7965724433eb6aaf151153a40b",
+      "purpose": "document fixed imported text frames and generated preserve-mode autofit semantics"
+    },
+    {
+      "path": "scripts/beautify_identity.py",
+      "operation": "modified",
+      "upstream_sha256": "d167fb3217f139003f0db9275af2905fca4f46bae1a9116986110ded4e3e01e0",
+      "current_sha256": "7ea1f694ba2c26cb7b1ec64b82c92501b1f96fee1afdb97a4ae9f08995ccb8be",
+      "purpose": "adapt upstream 5e2115aa script-aware theme-font identity for Hans, Hant, Jpan, and Hang"
+    },
+    {
+      "path": "scripts/chart_recall.py",
+      "operation": "modified",
+      "upstream_sha256": "9654285ea44fd1823aa5428d7b4472ee7bbfe7baa08366cbf80dad71b5f255d3",
+      "current_sha256": "fe629908ea748b99a61dfd275b7352d3bbf74d56a93f51bcd27616509dd7ffc8",
+      "purpose": "resolve chart templates from the portable Skill asset directory and adapt upstream a6f38bec explicit low-confidence semantic fallback"
+    },
+    {
+      "path": "scripts/check_annotations.py",
+      "operation": "modified",
+      "upstream_sha256": "1046cd459fd37979dae3817991fe30c14ab0da23b025c52890778d9dd7e4df52",
+      "current_sha256": "954507b99b4d1f84c68b1c75c9f3000c5619f704c7ba51dc4c9489d6471cb1f0",
+      "purpose": "apply upstream 7b8c47b2 numeric slide-roster ordering to annotation scans and declare the deterministic Skill boundary"
+    },
+    {
+      "path": "scripts/config.py",
+      "operation": "modified",
+      "upstream_sha256": "0c8d281d0885cf756e80e2c2ebc06faff4f805b7793be1cf5aec0f2b8786b283",
+      "current_sha256": "c303603451e5d9858444c7062af9dee09574afd3a1d00292e14b17bf50e84268",
+      "purpose": "isolate Catalyst configuration and resolve portable Skill asset directories"
+    },
+    {
+      "path": "scripts/finalize_svg.py",
+      "operation": "modified",
+      "upstream_sha256": "ba5fb901b72ea283596dc6ba4d61e1960326510b288884d50b57283dcb04e48e",
+      "current_sha256": "55e1042902365e3c0c3ed4a10413b3c9a1ac219bf628d752dd6a0e606266ae53",
+      "purpose": "write content-bound SVG finalization evidence"
+    },
+    {
+      "path": "scripts/image_gen.py",
+      "operation": "modified",
+      "upstream_sha256": "b1523c0aaa58d8b82402603eddbc76c7e0453cff513e648d29afa5123861749c",
+      "current_sha256": "6bd3f8a31299a2220328a45ee4ec5e6297e70f92820523daaaabee7cc91d0b4c",
+      "purpose": "disable legacy Confirm UI reads in Catalyst adapter mode"
+    },
+    {
+      "path": "scripts/icon_sync.py",
+      "operation": "modified",
+      "upstream_sha256": "ba13940b944819a22c0fdc27ccd1c2af93ef4552abe018c732e06960205218a8",
+      "current_sha256": "e5ded98aaf7cbad1363cfe525000e22c86c1997fecc631e14a2abd3c49e57a7e",
+      "purpose": "resolve the icon library from the portable Skill asset directory"
+    },
+    {
+      "path": "scripts/native_payloads.py",
+      "operation": "modified",
+      "upstream_sha256": "4d793b9ec17dc9fd9a43ca7df4f15a7ddeb2692424ac64a31dc72f59744d5443",
+      "current_sha256": "f9e81fa6735ad9ccbec7f9ff4bb888189507ca325d1799c1eb3e38928cc76687",
+      "purpose": "key native payload cache entries by content SHA-256"
+    },
+    {
+      "path": "scripts/native_enhance_pptx_core.py",
+      "operation": "modified",
+      "upstream_sha256": "d8afc93149ec5c618f80d778f65b337f645b5858bd81667fa00694dbc40c7455",
+      "current_sha256": "8371aad91d4fd039816bd43f5edfe9103fcb0040a75c7c469f2d490f8334cf57",
+      "purpose": "adapt upstream d936c190 notes-part relationship preservation so display order never rewires existing notes"
+    },
+    {
+      "path": "scripts/pptx_template_import.py",
+      "operation": "modified",
+      "upstream_sha256": "d7c27758d61edf248c09c114f1d02dfd7bd1ee0c3815e2de74ba8a0d892fa57c",
+      "current_sha256": "1b4a4a9e8794fea19d2b91881842d1cfd2ed66b50515fcdf2c2ecb0ce0753b3f",
+      "purpose": "adapt upstream d936c190 staged template import and preserve unmanaged workspace files across repeated imports"
+    },
+    {
+      "path": "scripts/pptx_to_svg/converter.py",
+      "operation": "modified",
+      "upstream_sha256": "845c9d9fbcd20ce6f8ba7aa140c676d6333ae9a8095231f1873b2aff3cbbb289",
+      "current_sha256": "735fa97f69f38f78a070d5f3435437bf8cfdc4ab3199a9c64f013802569cd4cb",
+      "purpose": "adapt upstream d936c190 transactional workspace publication and upstream 5e2115aa supplemental CJK theme-font extraction"
+    },
+    {
+      "path": "scripts/pptx_to_svg/txbody_to_svg.py",
+      "operation": "modified",
+      "upstream_sha256": "4b26adde0346247b2910c1d53a5bfdcf70a95902f754aaa36c827dcfa076dd70",
+      "current_sha256": "8f2e5061b017d634ec6dc65623ffecf216b7c117a2317b4da77be178f92f1f60",
+      "purpose": "adapt upstream 5e2115aa per-run language and theme-font preservation during PPTX import"
+    },
+    {
+      "path": "scripts/pptx_to_svg/effect_to_svg.py",
+      "operation": "modified",
+      "upstream_sha256": "5dd3aa68191f5e1f6256d10514e44430a468802666e43606c4b70a3712bfd20c",
+      "current_sha256": "128dc895db7b50cc2cb0eabc8c38b4d016d47455ce90c8eee0a085e7918b63f6",
+      "purpose": "adapt upstream 53324fea fail-closed outer-shadow transform and rotation validation"
+    },
+    {
+      "path": "scripts/pptx_to_svg/fill_to_svg.py",
+      "operation": "modified",
+      "upstream_sha256": "e443549c871dbfee7a2fb1d2d380efe10b9ffaa0d8a0973d2ba7e1f8d26dff80",
+      "current_sha256": "95002369aceb1c1d533c1b7ec31e824f8bb06a28d25d718106e16d112dba3aef",
+      "purpose": "adapt upstream 3740034d and b49f3591 reversible radial point-focus import"
+    },
+    {
+      "path": "scripts/pptx_to_svg/shape_walker.py",
+      "operation": "modified",
+      "upstream_sha256": "fe675cfc457a599fe712e99a1a482e1c3144ac0f1dde3e379efc9f702771d7c8",
+      "current_sha256": "6dff81eed551b889c1cd7283599a59fe8f3acaa02d958bac68529682d68031a1",
+      "purpose": "adapt upstream 53324fea effective ancestor rotation tracking for effect fidelity"
+    },
+    {
+      "path": "scripts/pptx_to_svg/slide_to_svg.py",
+      "operation": "modified",
+      "upstream_sha256": "535de441c528aa21542a0445c75e208808ebd7eeab117ba7db4ecfe06bf3c8e0",
+      "current_sha256": "440ddda97c7173a03df7368d68f7b6e897032779dfd70158a43946d976b9ae31",
+      "purpose": "adapt upstream d936c190 tolerant missing-media localization plus 272e6f77, 3997d028, and 53324fea picture-effect fidelity"
+    },
+    {
+      "path": "scripts/project_specs.py",
+      "operation": "modified",
+      "upstream_sha256": "69dc424a335751b3571d5f3a26a56e53798371f997e361f5ce0fdc2a896dedf1",
+      "current_sha256": "29a91203dd8dc5050715238f408be8e10faa84f4479b97d4504cc04c2f98f835",
+      "purpose": "resolve project schemas and scaffolds from the portable Skill asset directory"
+    },
+    {
+      "path": "scripts/project_utils.py",
+      "operation": "modified",
+      "upstream_sha256": "6564c7053473498b44e3091f50cecaa2167a929fb69b1715a2c569badbd4099d",
+      "current_sha256": "3bfa139e5e8cec5971532e052107216f6503190c05340d91e95d105c53fb774c",
+      "purpose": "apply upstream 7b8c47b2 numeric slide-roster ordering to project inventory and declare the deterministic Skill boundary"
+    },
+    {
+      "path": "scripts/resource_paths.py",
+      "operation": "modified",
+      "upstream_sha256": "44f0c4b402276afc23c994301cdfba69bdc0bbd3de172183ce63fb287a416e98",
+      "current_sha256": "f21cec10fc91b5144fb697a860e8536ef37c56b7ae35c99b9078575c5f6ff9c1",
+      "purpose": "resolve shared presentation resources from the portable Skill asset directory"
+    },
+    {
+      "path": "scripts/svg_finalize/embed_icons.py",
+      "operation": "modified",
+      "upstream_sha256": "16747c96cf186064bc6cf541178d6aab64ab47fe3ac0216c1e4b0133bde3bc79",
+      "current_sha256": "862ee3f98075c1c771d63eae10006ade789a0bb3509d364f0f6a0b601c7e2edb",
+      "purpose": "embed icons from the portable Skill asset directory"
+    },
+    {
+      "path": "scripts/svg_finalize/flatten_tspan.py",
+      "operation": "modified",
+      "upstream_sha256": "20f23a27bf234ca92ddaa9c78fdcadd9191a1df37ed43b009992b608b7b7d641",
+      "current_sha256": "745ff17b83b3446c944a6dbf3cf51dd3531913f91765f130bdbb83931ce90db0",
+      "purpose": "adapt upstream 8a5416ac and 3e54e96f hard-line preservation, dx/dy positioning, and nested positional-tspan fail-closed behavior"
+    },
+    {
+      "path": "scripts/slide_roster.py",
+      "operation": "added",
+      "upstream_sha256": null,
+      "current_sha256": "6c692ce20d09013d4593597ccb82fa1c4267ac448206a657f04709467dfe2027",
+      "purpose": "adapt the dependency-free numeric SVG roster helper from upstream 7b8c47b2"
+    },
+    {
+      "path": "scripts/svg_quality_checker.py",
+      "operation": "modified",
+      "upstream_sha256": "9191fe5e4c22d68475c79b6be959bd2140fb84dbea6183b81ed7199dd0512229",
+      "current_sha256": "c6794eda6c1bcef6a90aad74313138c48c7e7114d315674640ecaa05ce19396e",
+      "purpose": "support strict unresolved-warning failure, numeric slide ordering, and the same nested positional-tspan failure contract as export"
+    },
+    {
+      "path": "scripts/svg_to_pptx/drawingml/context.py",
+      "operation": "modified",
+      "upstream_sha256": "00a0fafa24b6052887d343675cd828326bcb423b8b24dd9fdf8c75834916a8ec",
+      "current_sha256": "f4e51682a8e07331f130e2d50df2aab13a49dc30579c98fce633cb230de263d9",
+      "purpose": "adapt upstream 8a5416ac explicit preserve, reflow, and split text-flow policy with legacy option compatibility"
+    },
+    {
+      "path": "scripts/svg_to_pptx/drawingml/converter.py",
+      "operation": "modified",
+      "upstream_sha256": "c2dd051cc9461d2d33f1357295b6830eb5957d298fb782aa1bc5b5cecd7d5415",
+      "current_sha256": "34627c409f7474fb1c5c239230e9a6ce37ba014d5911745248c294c97c82d090",
+      "purpose": "bind trace to the visible SVG inventory, preserve reflected-group rotation, route text-flow modes, and flatten upstream 272e6f77/3997d028 picture-effect carriers"
+    },
+    {
+      "path": "scripts/svg_to_pptx/drawingml/elements.py",
+      "operation": "modified",
+      "upstream_sha256": "79ca400dfc0f87588578a563a28c3c85442c42e5700bd02a6b6f905da873bec7",
+      "current_sha256": "849ceddf9f6704a458ade0ea282c7d04318bb65cd71a22d5f8457d8b8b0168ad",
+      "purpose": "preserve editable mixed-script runs and reflected text frames while adapting upstream hard breaks, per-run width headroom, and 272e6f77 native picture effects"
+    },
+    {
+      "path": "scripts/svg_to_pptx/drawingml/styles.py",
+      "operation": "modified",
+      "upstream_sha256": "aeec37d29be9436de01e43db4356662cdb11fdeb0034a3945d74bcc62af04f4f",
+      "current_sha256": "31303903d1061fa77ea38a25298a2990bfc93939983458dd808888414849cb1e",
+      "purpose": "adapt upstream 3740034d and b49f3591 reversible radial point-focus export"
+    },
+    {
+      "path": "scripts/svg_to_pptx/pptx_package/discovery.py",
+      "operation": "modified",
+      "upstream_sha256": "59133176b309b46d8f6f440b7eb1f1015c2ffc9ebf48fe182af056aa88694683",
+      "current_sha256": "e13488e355d2187ac77742c898d280501c8f0743c933f6619cb727117567f4cc",
+      "purpose": "apply upstream 7b8c47b2 numeric slide-roster ordering to editable PPTX export and declare the deterministic Skill boundary"
+    },
+    {
+      "path": "scripts/svg_to_pptx/drawingml/theme_fonts.py",
+      "operation": "modified",
+      "upstream_sha256": "fb2796fdd0e587b5faf2b94e7620aae7f99cdcc151f83d680ddd2f38f804cebd",
+      "current_sha256": "2cb54d0c7f431905c4b0e24a4b662c199a55efa3cfee9ae492bdeeeeacc100f4",
+      "purpose": "complete missing Latin or East Asian font slots from an unambiguous project theme contract"
+    },
+    {
+      "path": "scripts/svg_to_pptx/drawingml/utils.py",
+      "operation": "modified",
+      "upstream_sha256": "6f9aafba8bcc5d138cc35a31995f53b77d649e2a2d43175c978d581e15614ef2",
+      "current_sha256": "53e32138d6469c6b89229156045f42819ea186ba9a140d83d35ba0210a3c440a",
+      "purpose": "preserve multilingual font routing while adapting upstream picture-effect carrier and radial-focus validation"
+    },
+    {
+      "path": "scripts/svg_to_pptx/pptx_package/builder.py",
+      "operation": "modified",
+      "upstream_sha256": "88fdbb4bb81f2da46907d6415f4b5417a4be25c837ea01fd7718d654e305c0af",
+      "current_sha256": "c68de24da1467acf87fffa66f9579b1ec7911a2c42365bcd2f10dbf53dc7009b",
+      "purpose": "bind trace to output bytes and slide roster, validate OPC relationships, and expose explicit text-flow routing with legacy compatibility"
+    },
+    {
+      "path": "scripts/svg_to_pptx/pptx_package/cli.py",
+      "operation": "modified",
+      "upstream_sha256": "142ee5d9bc8ac21113fd45062ae1a0652e40e6f870af0e7cb8ac3d296892745c",
+      "current_sha256": "7c2cbe9afc28472e729c56f4036285b6c323d9e00d7ca74012384e9c95d67423",
+      "purpose": "verify notes and fail-closed delivery receipts while exposing preserve-by-default, reflow, and split text-flow CLI modes"
+    },
+    {
+      "path": "scripts/svg_to_pptx/tspan_flattener.py",
+      "operation": "modified",
+      "upstream_sha256": "3a6c21ef027041e4eb2c617f3c6419d46f86c2bad95efafaad29927b610ee404",
+      "current_sha256": "c9c6e4f50a5e79c1dec481e02d1cf1dc54a3e4dad852f6cdd5a062c86f67db37",
+      "purpose": "share upstream 8a5416ac preserve-line-break and nested positional-tspan validation behavior with export"
+    },
+    {
+      "path": "scripts/svg_to_pptx/pptx_package/template_compiled_cache.py",
+      "operation": "added",
+      "upstream_sha256": null,
+      "current_sha256": "abb7c0a987091e241accfd7cafde21833ce5f298616bd733ccc46d8f9cb3baf1",
+      "purpose": "persist content-addressed hydrated template XML"
+    },
+    {
+      "path": "scripts/svg_to_pptx/pptx_package/template_structure.py",
+      "operation": "modified",
+      "upstream_sha256": "d51ace3ea17f3b446e7589fb3a1ea15824e6e7be8f4c6fd57da15c2c4b5a782f",
+      "current_sha256": "d47325395336228235e8a223d3dfec13a3651940d4087d35e466ec17cf73ad3e",
+      "purpose": "key in-process template parse caches by content SHA-256 and accept closed picture-effect carriers as structured atoms"
+    },
+    {
+      "path": "scripts/total_md_split.py",
+      "operation": "modified",
+      "upstream_sha256": "e42bf1b8f3566ee20224d04942ec654d9081733cdf6e943710bcc1d51f94bd0b",
+      "current_sha256": "20ea764ffeccaae5fdf9c91c25d730d2a7b0b1369ccfc39ae0b45c4658ebebf4",
+      "purpose": "apply upstream 7b8c47b2 numeric slide-roster ordering to notes splitting and declare the deterministic Skill boundary"
+    },
+    {
+      "path": "scripts/visual_review.py",
+      "operation": "modified",
+      "upstream_sha256": "9d0f77a74c74d27293a2e539f54994a8ba0d2379888d6c0fcbe2ba5115315deb",
+      "current_sha256": "74594f0ce1e86575a6ca710290b62f32ee67126710561eba9eea73f309619ecd",
+      "purpose": "apply upstream 7b8c47b2 numeric slide-roster ordering to visual review and declare the deterministic Skill boundary"
+    }
+  ]
+}

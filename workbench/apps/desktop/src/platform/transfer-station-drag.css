@@ -1,0 +1,64 @@
+.catalyst-transfer-drag-preview {
+  position: fixed;
+  top: -1000px;
+  left: -1000px;
+  display: grid;
+  width: 220px;
+  gap: 3px;
+  padding: 10px 12px;
+  overflow: hidden;
+  color: var(--cw-text, #171717);
+  background: var(--cw-surface-elevated, #fff);
+  border: 1px solid var(--cw-border-strong, #d7d7d2);
+  border-radius: var(--cw-radius-md, 12px);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 16%);
+  pointer-events: none;
+}
+
+.catalyst-transfer-drag-preview strong,
+.catalyst-transfer-drag-preview small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.catalyst-transfer-drag-preview strong {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 18px;
+}
+
+.catalyst-transfer-drag-preview small {
+  color: var(--cw-text-muted, #6b7280);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+
+.catalyst-transfer-drag-preview.is-capsule {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  min-width: 140px;
+  max-width: 280px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+}
+
+.catalyst-transfer-drag-preview.is-capsule svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--cw-text-muted, #6b7280);
+}
+
+.catalyst-transfer-drag-preview.is-capsule strong {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}

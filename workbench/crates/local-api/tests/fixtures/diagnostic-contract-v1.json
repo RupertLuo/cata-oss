@@ -1,0 +1,39 @@
+{
+  "contractRevision": 2,
+  "frame": {
+    "t": "diagnostic",
+    "schemaVersion": 1,
+    "serviceInstanceId": "service-random",
+    "event": {
+      "component": "agentRuntime",
+      "phase": "terminal",
+      "sequence": 3,
+      "runtimeRequestId": 17,
+      "parentOperationId": null,
+      "operation": "agentRuntimeThreadRead",
+      "result": "timeout",
+      "durationMs": 30001
+    },
+    "lossSummary": {
+      "schemaVersion": 1,
+      "runtimeObserver": {
+        "accepted": 4,
+        "forwarded": 3,
+        "dropped": 1,
+        "rejected": 0
+      },
+      "runtimeRelay": {
+        "accepted": 3,
+        "forwarded": 3,
+        "dropped": 0,
+        "rejected": 0
+      },
+      "stdioDiagnostic": {
+        "accepted": 3,
+        "forwarded": 2,
+        "dropped": 1,
+        "rejected": 0
+      }
+    }
+  }
+}

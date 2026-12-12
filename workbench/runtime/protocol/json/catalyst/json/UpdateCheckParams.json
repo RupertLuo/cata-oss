@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UpdateCheckParams",
+  "type": "object",
+  "required": [
+    "anonymousDeviceId",
+    "appId",
+    "arch",
+    "currentVersion",
+    "platform"
+  ],
+  "properties": {
+    "anonymousDeviceId": {
+      "type": "string"
+    },
+    "appId": {
+      "type": "string"
+    },
+    "arch": {
+      "type": "string"
+    },
+    "currentVersion": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

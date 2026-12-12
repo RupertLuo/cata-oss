@@ -1,0 +1,194 @@
+/* Shared loading vocabulary — pairs with ui/components/feedback/Loading.tsx.
+ * Brand ring for pages/regions · inline spinner for buttons/status · shimmer
+ * skeletons for lists. All colours via --cw-* tokens; loops honour reduced-motion. */
+
+/* ── Ring spinner ─────────────────────────────────────────────────────────── */
+.cw-spinner {
+  display: inline-block;
+  width: var(--cw-spinner-size, 20px);
+  height: var(--cw-spinner-size, 20px);
+  border: 2px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  vertical-align: -0.15em;
+  animation: cw-spin 0.72s linear infinite;
+}
+
+@keyframes cw-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Friendly waiting state ───────────────────────────────────────────────── */
+.cw-loading {
+  display: flex;
+  align-items: center;
+  color: var(--cw-text-muted);
+}
+
+.cw-loading-orb {
+  display: grid;
+  place-items: center;
+  color: var(--cw-accent);
+}
+
+.cw-loading-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cw-loading-label {
+  color: var(--cw-text);
+  font-weight: 500;
+  animation: cw-loading-breathe 2s ease-in-out infinite;
+}
+
+.cw-loading-detail {
+  margin-top: 2px;
+  color: var(--cw-text-faint);
+  font-size: 12px;
+}
+
+@keyframes cw-loading-breathe {
+  50% { opacity: 0.55; }
+}
+
+/* Inline: compact row for status lines, toolbars, buttons' neighbours. */
+.cw-loading--inline {
+  gap: var(--cw-space-2);
+  font-size: 12px;
+}
+
+.cw-loading--inline .cw-loading-orb { color: var(--cw-accent); }
+.cw-loading--inline .cw-loading-label { font-weight: 400; color: var(--cw-text-muted); }
+
+/* Region: centred column for a panel or list area. */
+.cw-loading--region {
+  flex-direction: column;
+  gap: var(--cw-space-3);
+  justify-content: center;
+  padding: clamp(32px, 8vh, 72px) var(--cw-space-5);
+  text-align: center;
+}
+
+.cw-loading--region .cw-loading-orb {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cw-accent) 8%, var(--cw-surface));
+  box-shadow: 0 0 0 1px var(--cw-border) inset;
+}
+
+/* Page: whole feature / first screen. Fills its box, generous breathing room. */
+.cw-loading--page {
+  flex-direction: column;
+  gap: var(--cw-space-4);
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  justify-content: center;
+  padding: var(--cw-space-6);
+  text-align: center;
+}
+
+.cw-loading--page .cw-loading-orb {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cw-accent) 9%, var(--cw-surface));
+  box-shadow: 0 0 0 1px var(--cw-border) inset, var(--cw-shadow-float);
+  animation: cw-loading-halo 2.4s ease-in-out infinite;
+}
+
+.cw-loading--page .cw-loading-label { font-size: 14px; }
+
+@keyframes cw-loading-halo {
+  50% { box-shadow: 0 0 0 1px var(--cw-border-strong) inset, var(--cw-shadow-float); transform: scale(1.03); }
+}
+
+/* ── Shimmer skeletons ────────────────────────────────────────────────────── */
+.cw-skeleton {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--cw-surface-muted);
+  border-radius: var(--cw-radius-sm);
+}
+
+.cw-skeleton::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--cw-text) 7%, transparent),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: cw-skeleton-shimmer 1.5s ease-in-out infinite;
+  content: "";
+}
+
+@keyframes cw-skeleton-shimmer {
+  100% { transform: translateX(100%); }
+}
+
+.cw-skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cw-space-4);
+  width: 100%;
+  padding: var(--cw-space-4);
+}
+
+.cw-skeleton-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cw-space-2);
+}
+
+/* ── Magnetic dots ────────────────────────────────────────────────────────────
+ * Pairs with features/common/MagneticDots.tsx. Two dots pulled together and
+ * apart; the gooey filter on the container fuses them at the midpoint. Colour is
+ * currentColor so the call site decides light/dark; the filter reference and the
+ * gap arrive as inline style from the component. */
+.cw-magnetic-dots {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  line-height: 0;
+}
+
+.cw-magnetic-dots > span {
+  display: block;
+  flex: 0 0 auto;
+  background: currentColor;
+  border-radius: 999px;
+}
+
+/* Defs only — carries the filter, paints nothing, takes no room in the flex row. */
+.cw-magnetic-dots-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ── Reduced motion: hold still, keep the meaning ─────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .cw-spinner {
+    animation-duration: 1.6s;
+  }
+
+  .cw-loading-label,
+  .cw-loading--page .cw-loading-orb {
+    animation: none;
+  }
+
+  .cw-skeleton::after {
+    animation: none;
+    transform: none;
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe; defines dated transaction milestones, owners, deliverables, dependencies, and decision gates, not customer transaction advice, legal conclusions, Catalyst product code, or rendering implementation.",
+  "recipe_id": "transaction-timeline-and-decision-gates",
+  "top_level_family": "execution-time-river-and-decision-gates",
+  "status": "validated-forward-test",
+  "decision_job": "Turn a transaction or financing workplan into one dated critical-path river that makes sequence, dependency, accountable owner, accepted deliverable, and objective GO or PAUSE conditions auditable on a single page.",
+  "trigger": {
+    "all": [
+      "four-or-more-dated-milestones",
+      "milestone-owner-and-deliverable-mapping",
+      "two-or-more-objective-decision-gates"
+    ],
+    "prefer_when": [
+      "ipo-placement-ma-financing-or-board-authorization-timeline",
+      "critical-path-and-stop-conditions-drive-the-decision",
+      "management-needs-one-page-execution-accountability"
+    ],
+    "reject_when": [
+      "parallel-responsibility-matrix-is-primary",
+      "milestone-dates-or-dependencies-are-unavailable",
+      "decision-gates-are-subjective-or-unowned"
+    ]
+  },
+  "selector": {
+    "selection_priority": 128,
+    "all": [
+      {"path": "recipe_signals.milestone_count", "operator": "gte", "value": 4},
+      {"path": "recipe_signals.dated_milestones", "operator": "eq", "value": true},
+      {"path": "recipe_signals.owner_deliverable_mapping", "operator": "eq", "value": true},
+      {"path": "recipe_signals.decision_gate_count", "operator": "gte", "value": 2}
+    ],
+    "reject": [
+      {"path": "recipe_signals.parallel_workstreams_primary", "operator": "eq", "value": true},
+      {"path": "recipe_signals.dates_unavailable", "operator": "eq", "value": true}
+    ]
+  },
+  "required_inputs": [
+    {"field": "execution_context", "type": "object", "required": true, "purpose": "Lock the transaction, as-of date, overall start and end dates, time unit, and critical-path convention."},
+    {"field": "phases", "type": "array", "required": true, "purpose": "Declare three to five ordered execution phases and their date windows."},
+    {"field": "milestones", "type": "array", "required": true, "purpose": "Declare each dated milestone, phase, owner, deliverable, dependency, status, and linked decision gate."},
+    {"field": "owners", "type": "array", "required": true, "purpose": "Define accountable internal and external owners using stable IDs."},
+    {"field": "deliverables", "type": "array", "required": true, "purpose": "Define each output, accountable owner, acceptance criterion, and evidence source."},
+    {"field": "decision_gates", "type": "array", "required": true, "purpose": "Define objective GO, PAUSE, or CONDITIONAL criteria and the consequence of each result."},
+    {"field": "critical_path", "type": "array", "required": true, "purpose": "Declare the milestone sequence that determines the target completion date."},
+    {"field": "decision_implications", "type": "array", "required": true, "purpose": "State schedule risk, ownership bottleneck, and the decision required now."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace dates, owners, deliverables, dependencies, and gate thresholds."}
+  ],
+  "evidence_contract": {
+    "hero_evidence": "A full-width dated milestone river with proportional phase spans, dependency-linked nodes, owner and deliverable labels, and visible GO or PAUSE gate markers.",
+    "supporting_zones": [
+      "phase-and-date-scale",
+      "owner-and-deliverable-accountability-band",
+      "decision-gate-criteria-ledger",
+      "critical-path-and-schedule-risk-summary"
+    ],
+    "source_display": ["as-of-date", "overall-target-date", "calendar-or-business-day-basis", "gate-threshold-source", "schedule-assumption"]
+  },
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-execution-takeaway", "required": true, "capacity": {"max_chars": 52, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "dated-critical-path-milestone-river", "required": true, "capacity": {"min_milestones": 4, "max_milestones": 8, "max_phases": 5}},
+    {"slot_id": "accountability", "role": "owner-deliverable-and-dependency-band", "required": true, "capacity": {"max_rows": 8, "max_columns": 5}},
+    {"slot_id": "gate_ledger", "role": "go-pause-criteria-owner-and-consequence", "required": true, "capacity": {"min_rows": 2, "max_rows": 4}},
+    {"slot_id": "decision", "role": "critical-path-risk-and-immediate-action", "required": true, "capacity": {"max_chars": 220}},
+    {"slot_id": "sources", "role": "source-date-calendar-and-assumption-note", "required": true, "capacity": {"max_chars": 220}}
+  ],
+  "alignment_contract": {
+    "grid_anchors": ["timeline-and-bottom-ledger-left-edge", "date-axis-start-and-end", "right-decision-rail-left-edge"],
+    "shared_baselines": ["phase-band-and-timeline-top", "gate-ledger-and-decision-zone-bottom"],
+    "space_use": "The milestone river occupies the dominant page width and expands vertically through owner and deliverable labels; the gate ledger and decision summary fill the lower body without a decorative void.",
+    "whitespace_reason": null
+  },
+  "composition": {
+    "canvas_ratio": "16:9",
+    "reading_path": "single-line-title-to-phase-scale-to-critical-path-nodes-to-owner-deliverable-band-to-gate-ledger-and-immediate-action",
+    "silhouette": "full-width-milestone-river-over-lower-gate-ledger-with-narrow-decision-rail",
+    "visual_center": "critical-path-node-and-the-next-binding-decision-gate",
+    "connection_form": "proportional-date-axis-with-dependency-lines-gate-markers-and-accountability-rows",
+    "primary_area_share": 0.7,
+    "secondary_area_share": 0.3,
+    "layout_rules": [
+      "map-every-milestone-to-the-common-date-axis",
+      "keep-owner-and-deliverable-attached-to-their-milestone",
+      "show-dependencies-as-sequence-not-floating-labels",
+      "reserve-red-for-pause-or-binding-gate-conditions",
+      "fill-the-body-before-reducing-font-size"
+    ]
+  },
+  "density_budget": {
+    "mode": "finance-dense",
+    "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980},
+    "quantified_facts": {"min": 10, "target": 20},
+    "min_supporting_zones": 3,
+    "content_occupancy": {"min": 0.79, "max": 0.9},
+    "typography": {"title_single_line_preferred": true, "milestone_label_min_px_at_1600x900": 15, "ledger_body_min_px_at_1600x900": 14, "footnote_min_px_at_1600x900": 10}
+  },
+  "financial_integrity_gates": [
+    {"gate_id": "ordered-time-axis", "rule": "Every phase and milestone uses the declared calendar, falls within the overall start and end dates, and appears in chronological order."},
+    {"gate_id": "dependency-integrity", "rule": "Every dependency references an existing earlier milestone; the dependency graph is acyclic and the declared critical path is continuous."},
+    {"gate_id": "owner-deliverable-coverage", "rule": "Every milestone has one accountable owner and at least one accepted deliverable; every deliverable has an owner and testable acceptance criterion."},
+    {"gate_id": "decision-gate-link", "rule": "Every decision gate is linked to one existing milestone and every milestone that claims a gate references the same gate ID."},
+    {"gate_id": "gate-criteria-testable", "rule": "Every GO, PAUSE, or CONDITIONAL gate declares an objective metric or evidence test, operator, threshold, accountable owner, and consequence."},
+    {"gate_id": "critical-path-target", "rule": "The critical path ends at the target completion milestone and no path milestone ends after the overall target date."},
+    {"gate_id": "status-as-of-date", "rule": "Completed, current, delayed, and pending statuses are evaluated against the declared as-of date and do not imply future completion."},
+    {"gate_id": "source-traceability", "rule": "Dates, owners, deliverables, dependencies, gate thresholds, and schedule assumptions cite declared source IDs."}
+  ],
+  "fallbacks": [
+    {"condition": "parallel-workstreams-primary", "recipe_id": "responsibility-deliverable-workplan"},
+    {"condition": "dates-or-dependencies-unavailable", "recipe_id": "pause-for-execution-plan"},
+    {"condition": "only-one-decision-gate", "recipe_id": "single-milestone-decision-page"}
+  ],
+  "diversity_signature": {
+    "silhouette": "full-width-time-river-with-lower-gate-ledger",
+    "reading_path": "date-scale-to-critical-path-to-owner-deliverable-to-go-pause",
+    "hero_evidence": "dated-milestone-river-and-binding-gates",
+    "visual_center": "next-binding-gate-on-critical-path",
+    "connection_form": "time-proportional-node-sequence-with-dependency-and-gate-links"
+  },
+  "qa_checks": [
+    "title-is-one-line-or-has-an-explicit-two-line-exception",
+    "phase-spans-and-milestone-nodes-use-one-common-date-axis",
+    "milestone-labels-owner-and-deliverable-do-not-wrap-or-collide",
+    "every-dependency-points-to-an-earlier-visible-node",
+    "every-open-gate-shows-test-threshold-owner-and-consequence",
+    "gate-ledger-text-is-horizontally-and-vertically-centered",
+    "as-of-date-target-date-calendar-basis-and-sources-are-visible",
+    "timeline-and-lower-evidence-zones-use-the-full-body-height"
+  ]
+}

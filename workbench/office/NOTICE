@@ -1,0 +1,8 @@
+# Cata Office notices
+
+This Workbench import retains the upstream notices and licenses with the imported source:
+
+- [`provenance/NOTICE`](provenance/NOTICE) is the Cata Office SDK root notice.
+- [`engine/NOTICE`](engine/NOTICE) is the Office engine notice.
+- [`provenance/LICENSE.md`](provenance/LICENSE.md), [`engine/LICENSE`](engine/LICENSE), and notices adjacent to third-party source or fixtures contain the applicable license texts.
+

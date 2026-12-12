@@ -1,0 +1,94 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.54cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{amsmath,amssymb}
+$if(numbersections)$
+$else$
+\setcounter{secnumdepth}{-\maxdimen}
+$endif$
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{%
+  \sbox\pandoc@box{#1}%
+  \ifdim\wd\pandoc@box>\linewidth
+    \resizebox{\linewidth}{!}{\usebox\pandoc@box}%
+  \else
+    \usebox\pandoc@box
+  \fi}
+\makeatother
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{caption}
+\captionsetup{labelformat=empty}
+\usepackage{longtable,booktabs,array,calc,etoolbox}
+\AtBeginEnvironment{longtable}{\scriptsize\sloppy\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.2}}
+\newcounter{none}
+\usepackage{setspace}
+\usepackage{xurl}
+\usepackage{hyperref}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
+\setCJKmainfont[
+  Path={$cjk-font-dir$/},
+  UprightFont={$cjk-regular$},
+$if(cjk-bold)$
+  BoldFont={$cjk-bold$}
+$else$
+  AutoFakeBold=$cjk-fake-bold$
+$endif$
+]{$cjk-family$}
+\xeCJKDeclareCharClass{CJK}{"2460 -> "2469}
+\doublespacing
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newenvironment{CSLReferences}[2]
+  {\begin{list}{}{
+    \setlength{\itemindent}{0pt}
+    \setlength{\leftmargin}{0pt}
+    \setlength{\parsep}{0pt}
+    \ifodd #1
+      \setlength{\leftmargin}{\cslhangindent}
+      \setlength{\itemindent}{-1\cslhangindent}
+    \fi
+    \setlength{\itemsep}{#2\baselineskip}}}
+  {\end{list}}
+\providecommand{\citeproctext}{}
+\makeatletter
+\def\@biblabel#1{}
+\makeatother
+\newcommand{\CSLBlock}[1]{#1\hfill\break}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{2em}{#1}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\dimexpr\linewidth-2em\relax}{#1}\break}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\title{$title$}
+\author{$if(subtitle)$$subtitle$$endif$}
+\date{$date$}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\clearpage
+$if(toc)$
+\tableofcontents
+\clearpage
+$endif$
+$if(lof)$
+\begingroup
+\renewcommand{\numberline}[1]{}
+\listoffigures
+\endgroup
+\clearpage
+$endif$
+$if(lot)$
+\begingroup
+\renewcommand{\numberline}[1]{}
+\listoftables
+\endgroup
+\clearpage
+$endif$
+$body$
+\end{document}

@@ -1,0 +1,13 @@
+{
+  "algorithm": "XChaCha20-Poly1305",
+  "kek": "KSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSk",
+  "kek_id": "kek-vector",
+  "release": {
+    "skill_id": "skill.evidence-draft",
+    "version": "1.2.3",
+    "ciphertext_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  "data_key": "HR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0",
+  "nonce": "NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1",
+  "ciphertext": "wHVnF0mazxPswpKWASDvhcUFVMBH_M_ip18GnKjlP-L85rt3VNINtF6rYqGErKGg"
+}

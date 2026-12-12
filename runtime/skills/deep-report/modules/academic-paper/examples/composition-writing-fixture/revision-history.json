@@ -1,0 +1,34 @@
+{
+  "schema": "paper-internal-revision-example/1",
+  "manuscript_before": "mixed-manuscript-v1.md",
+  "manuscript_after": "mixed-manuscript-v3.md",
+  "rounds_used": 2,
+  "max_rounds": 2,
+  "rounds": [
+    {
+      "round": 1,
+      "finding_ids": ["paper-writing-01"],
+      "assignments": [
+        {"finding": "paper-writing-01", "section": "2", "context": "agent:root/paper_writer_repair_1"},
+        {"finding": "paper-writing-01", "section": "summary", "context": "agent:root/paper_abstract_repair_1"},
+        {"finding": "paper-writing-01", "section": "citations", "context": "agent:root/paper_citation_repair_1"}
+      ],
+      "technical_interruptions": 0,
+      "independent_recheck": "mixed-assessment-v2.md",
+      "decision": "revise"
+    },
+    {
+      "round": 2,
+      "finding_ids": ["paper-visual-development-02"],
+      "assignments": [
+        {"finding": "paper-visual-development-02", "section": "figures", "context": "agent:root/paper_visualizer_v3"},
+        {"finding": "paper-visual-development-02", "section": "integrated body", "context": "agent:root/paper_integrator_v3"},
+        {"finding": "paper-visual-development-02", "section": "citations", "context": "agent:root/paper_citation_v3"}
+      ],
+      "technical_interruptions": 0,
+      "independent_recheck": "mixed-assessment-v3.md",
+      "decision": "ready"
+    }
+  ],
+  "unresolved_core_findings": []
+}

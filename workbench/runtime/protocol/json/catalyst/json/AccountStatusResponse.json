@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AccountStatusResponse",
+  "type": "object",
+  "required": [
+    "authenticated"
+  ],
+  "properties": {
+    "access": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/AccountAccessState"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "authenticated": {
+      "type": "boolean"
+    },
+    "capabilities": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "deviceId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "user": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/AccountUserSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "definitions": {
+    "AccountAccessState": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inviteRequired"
+      ]
+    },
+    "AccountRoleSnapshot": {
+      "type": "string",
+      "enum": [
+        "user",
+        "developer",
+        "admin"
+      ]
+    },
+    "AccountUserSnapshot": {
+      "type": "object",
+      "required": [
+        "email",
+        "id",
+        "name",
+        "role"
+      ],
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/definitions/AccountRoleSnapshot"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

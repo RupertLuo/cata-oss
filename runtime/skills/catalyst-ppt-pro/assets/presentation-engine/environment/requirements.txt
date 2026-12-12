@@ -1,0 +1,23 @@
+# Boundary: standalone Skill dependency declaration.
+#
+# Requires Python >= 3.10. pip cannot enforce an interpreter floor from a
+# requirements file, so the engine checks it at startup: on an older
+# interpreter the qualified core stack simply has no installable
+# distribution, and the failure reads as "dependency missing" however many
+# times it is installed. The floor comes from Pillow 12.2.0 (>=3.10);
+# python-pptx 1.0.2 and XlsxWriter 3.2.9 both accept >=3.8.
+# Core editable-PPTX stack
+python-pptx>=1.0.2,<2
+XlsxWriter>=3.2.9,<4
+Pillow>=12.2.0,<13
+
+# Optional local file-intake and analysis helpers
+PyMuPDF>=1.23.0
+mammoth>=1.6.0
+markdownify>=0.11.6
+beautifulsoup4>=4.12.0
+ebooklib>=0.18
+nbconvert>=7.0.0
+openpyxl>=3.1.0
+numpy>=1.20.0
+requests>=2.31.0

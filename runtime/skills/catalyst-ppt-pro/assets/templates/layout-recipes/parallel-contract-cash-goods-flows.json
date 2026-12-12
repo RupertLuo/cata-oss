@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe for business-model and value-chain flow evidence; it does not provide tax, legal, accounting or Catalyst product conclusions and contains no rendering implementation.",
+  "recipe_id": "parallel-contract-cash-goods-flows",
+  "top_level_family": "business-model-loop-and-value-chain",
+  "status": "validated-forward-test",
+  "decision_job": "Explain how contracts, cash and goods move through the same stable counterparties, where economics accrue, and which control points determine revenue quality, working capital and scalability.",
+  "trigger": {
+    "all": ["four-or-more-stable-participant-nodes", "contract-cash-and-goods-flows", "monetization-or-profit-pool-metrics"],
+    "prefer_when": ["cross-border-distribution-or-trading-model", "cash-timing-differs-from-goods-delivery", "control-points-drive-revenue-quality"],
+    "reject_when": ["participant-ids-cannot-be-reconciled", "only-one-flow-type-is-known", "industry-chain-positioning-without-transaction-flows-is-primary"]
+  },
+  "selector": {
+    "selection_priority": 131,
+    "all": [
+      {"path": "recipe_signals.node_count", "operator": "gte", "value": 4},
+      {"path": "recipe_signals.contract_cash_goods_available", "operator": "eq", "value": true},
+      {"path": "recipe_signals.stable_counterparty_ids", "operator": "eq", "value": true},
+      {"path": "recipe_signals.economics_available", "operator": "eq", "value": true}
+    ],
+    "reject": [
+      {"path": "recipe_signals.flow_nodes_unreconciled", "operator": "eq", "value": true},
+      {"path": "recipe_signals.single_flow_only", "operator": "eq", "value": true}
+    ]
+  },
+  "required_inputs": [
+    {"field": "model_context", "type": "object", "required": true, "purpose": "Lock period, geography, currency, unit, recognition basis and perimeter."},
+    {"field": "nodes", "type": "array", "required": true, "purpose": "Define stable participant IDs, roles and jurisdictions shared by all flow lanes."},
+    {"field": "contract_flows", "type": "array", "required": true, "purpose": "Declare agreement direction, obligation, pricing and title or control terms."},
+    {"field": "cash_flows", "type": "array", "required": true, "purpose": "Declare payer, payee, amount or share, timing and collection terms."},
+    {"field": "goods_flows", "type": "array", "required": true, "purpose": "Declare shipper, receiver, physical step, title transfer and delivery evidence."},
+    {"field": "economics", "type": "array", "required": true, "purpose": "Quantify revenue, gross margin, working-capital days and profit pools by relevant node or link."},
+    {"field": "control_points", "type": "array", "required": true, "purpose": "Identify pricing, inventory, title, acceptance, collection and concentration controls."},
+    {"field": "decision_implications", "type": "array", "required": true, "purpose": "State revenue-quality, cash-conversion and scalability implications."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace nodes, flows, recognition, economics and control evidence."}
+  ],
+  "evidence_contract": {
+    "hero_evidence": "Three parallel, directionally explicit contract, cash and goods lanes sharing one participant spine, with economics and control points attached to the exact link they qualify.",
+    "supporting_zones": ["shared-participant-spine", "parallel-flow-lanes", "profit-pool-and-working-capital-rail", "control-point-and-revenue-recognition-strip"],
+    "source_display": ["period", "currency-and-unit", "revenue-recognition-basis", "title-transfer-basis", "cash-timing-basis"]
+  },
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-business-model-takeaway", "required": true, "capacity": {"max_chars": 54, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "shared-node-contract-cash-goods-flow-system", "required": true, "capacity": {"min_nodes": 4, "max_nodes": 7, "flow_types": 3}},
+    {"slot_id": "economics", "role": "profit-pool-working-capital-and-unit-economics-rail", "required": true, "capacity": {"max_metrics": 10}},
+    {"slot_id": "decision", "role": "revenue-quality-control-and-scalability-implications", "required": true, "capacity": {"max_chars": 240}},
+    {"slot_id": "sources", "role": "period-recognition-title-transfer-and-source-note", "required": true, "capacity": {"max_chars": 240}}
+  ],
+  "alignment_contract": {"grid_anchors": ["shared-node-centers-across-all-lanes", "lane-label-left-edge", "economics-rail-top"], "shared_baselines": ["contract-cash-goods-lane-start", "control-point-and-decision-strip"], "space_use": "Parallel lanes expand across the full body width and attach economics beneath the relevant links; no detached card grid replaces the flow logic.", "whitespace_reason": null},
+  "composition": {
+    "canvas_ratio": "16:9",
+    "reading_path": "assertion-title-to-participant-spine-to-contract-lane-to-cash-lane-to-goods-lane-to-profit-pool-and-controls",
+    "silhouette": "full-width-participant-spine-with-three-stacked-flow-lanes-and-lower-economics-rail",
+    "visual_center": "cash-and-goods-timing-divergence-around-the-key-monetization-node",
+    "connection_form": "three-color-directional-lines-sharing-stable-node-identities",
+    "primary_area_share": 0.74,
+    "secondary_area_share": 0.26,
+    "layout_rules": ["reuse-identical-node-centers-in-all-flow-lanes", "show-direction-and-timing-on-every-link", "attach-economics-to-node-or-link", "reserve-red-for-control-break-or-cash-gap", "avoid-boxed-html-card-composition"]
+  },
+  "density_budget": {"mode": "finance-dense", "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980}, "quantified_facts": {"min": 12, "target": 24}, "min_supporting_zones": 3, "content_occupancy": {"min": 0.8, "max": 0.91}, "typography": {"title_single_line_preferred": true, "node_label_min_px_at_1600x900": 15, "flow_label_min_px_at_1600x900": 14, "footnote_min_px_at_1600x900": 10}},
+  "financial_integrity_gates": [
+    {"gate_id": "stable-node-ids", "rule": "Every contract, cash and goods link references the same declared participant ID namespace."},
+    {"gate_id": "flow-referential-integrity", "rule": "Every flow source and target exists and no link points to itself without an explicit loop purpose."},
+    {"gate_id": "direction-and-timing", "rule": "Every link declares direction and timing; cash and goods timing differences are explicit."},
+    {"gate_id": "economics-link", "rule": "Revenue, margin, take rate and working-capital metrics attach to an existing node or flow and use a declared period and unit."},
+    {"gate_id": "revenue-recognition-control", "rule": "The declared recognition point is consistent with contract obligation, title or control transfer and delivery evidence."},
+    {"gate_id": "cash-reconciliation", "rule": "Declared cash-in and cash-out shares or amounts reconcile to the selected perimeter or disclose the residual."},
+    {"gate_id": "source-traceability", "rule": "Nodes, terms, flows, economics and controls cite declared source IDs."}
+  ],
+  "fallbacks": [
+    {"condition": "industry-position-only", "recipe_id": "value-chain-profit-pool-map"},
+    {"condition": "single-directional-process-primary", "recipe_id": "operating-process-and-control-points"},
+    {"condition": "flow-identities-unreconciled", "recipe_id": "pause-for-counterparty-mapping"}
+  ],
+  "diversity_signature": {"silhouette": "shared-node-spine-with-three-parallel-lanes", "reading_path": "participants-to-contract-to-cash-to-goods-to-economics", "hero_evidence": "contract-cash-goods-flow-system", "visual_center": "monetization-node-and-cash-timing-gap", "connection_form": "parallel-directional-lanes-sharing-node-centers"},
+  "qa_checks": ["node-centers-align-across-all-three-lanes", "every-link-has-direction-and-readable-label", "cash-and-goods-timing-differences-are-visible", "economics-attach-to-relevant-node-or-link", "no-flow-label-collisions", "page-fills-body-height-without-card-grid-or-bottom-void"]
+}

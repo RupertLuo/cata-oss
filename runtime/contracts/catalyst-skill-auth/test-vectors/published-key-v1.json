@@ -1,0 +1,19 @@
+{
+  "comment": "Bundle format 4 publishes the data key directly over the operator channel; there is no release envelope to unseal. Both the Rust and Node authorization services must accept this exact publish shape and store the same key.",
+  "identity": {
+    "skill_id": "skill.evidence-draft",
+    "version": "1.2.3",
+    "ciphertext_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  "required_capability": "skill.evidence-draft",
+  "data_key": "HR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0",
+  "published_key": {
+    "identity": {
+      "skill_id": "skill.evidence-draft",
+      "version": "1.2.3",
+      "ciphertext_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "required_capability": "skill.evidence-draft",
+    "data_key": "HR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0"
+  }
+}

@@ -1,0 +1,88 @@
+/* Boundary: History rerun dialog component-owned presentation. */
+
+.history-rerun-status {
+  padding: 0 4px;
+  color: var(--cw-text-muted);
+  font-size: 11px;
+}
+
+.history-rerun-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  padding: 24px;
+  background: rgb(15 23 42 / 32%);
+  place-items: center;
+}
+
+.history-rerun-dialog {
+  width: min(560px, 100%);
+  padding: 18px;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-md);
+  box-shadow: var(--cw-shadow-float);
+}
+
+.history-rerun-dialog h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.history-rerun-dialog p,
+.history-rerun-dialog label {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0;
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+
+.history-rerun-dialog textarea {
+  min-height: 132px;
+  padding: 10px;
+  resize: vertical;
+  color: var(--cw-text);
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+}
+
+.history-rerun-dialog textarea:focus {
+  border-color: var(--cw-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cw-accent) 13%, transparent);
+}
+
+.history-rerun-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.history-rerun-dialog-actions button {
+  padding: 7px 12px;
+  border: 1px solid var(--cw-border);
+  border-radius: 8px;
+}
+
+.history-rerun-dialog-actions button:last-child {
+  color: white;
+  background: var(--cw-accent);
+  border-color: var(--cw-accent);
+}
+
+.history-rerun-progress,
+.history-rerun-recovery {
+  padding: 8px 16px;
+  color: var(--cw-warning);
+  background: color-mix(in srgb, var(--cw-warning) 8%, var(--cw-canvas));
+  border-bottom: 1px solid var(--cw-border);
+  font-size: 12px;
+}
+
+.history-rerun-progress {
+  color: var(--cw-text-muted);
+}

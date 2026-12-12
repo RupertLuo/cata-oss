@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "QuickStartHistorySnapshot",
+  "type": "object",
+  "required": [
+    "quickstartId",
+    "status",
+    "title",
+    "updatedAt"
+  ],
+  "properties": {
+    "quickstartId": {
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/definitions/QuickStartHistoryStatusSnapshot"
+    },
+    "threadId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "turnId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": "integer",
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "QuickStartHistoryStatusSnapshot": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "failed"
+      ]
+    }
+  }
+}

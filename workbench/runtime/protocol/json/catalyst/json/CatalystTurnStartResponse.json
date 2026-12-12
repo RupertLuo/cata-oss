@@ -1,0 +1,201 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CatalystTurnStartResponse",
+  "type": "object",
+  "required": [
+    "clientRequestId",
+    "input",
+    "presentation",
+    "threadId",
+    "turnId"
+  ],
+  "properties": {
+    "clientRequestId": {
+      "type": "string"
+    },
+    "input": {
+      "$ref": "#/definitions/TurnInputSnapshot"
+    },
+    "presentation": {
+      "$ref": "#/definitions/TurnPresentationSnapshot"
+    },
+    "threadId": {
+      "type": "string"
+    },
+    "turnId": {
+      "type": "string"
+    }
+  },
+  "definitions": {
+    "TurnAttachmentEntryKindSnapshot": {
+      "type": "string",
+      "enum": [
+        "file",
+        "directory"
+      ]
+    },
+    "TurnAttachmentKindSnapshot": {
+      "type": "string",
+      "enum": [
+        "file",
+        "image"
+      ]
+    },
+    "TurnAttachmentSnapshot": {
+      "type": "object",
+      "required": [
+        "kind",
+        "name",
+        "path"
+      ],
+      "properties": {
+        "entryKind": {
+          "$ref": "#/definitions/TurnAttachmentEntryKindSnapshot"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TurnAttachmentSnapshot"
+          }
+        },
+        "kind": {
+          "$ref": "#/definitions/TurnAttachmentKindSnapshot"
+        },
+        "name": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TurnInputSnapshot": {
+      "type": "object",
+      "required": [
+        "attachments",
+        "clientRequestId",
+        "threadId",
+        "turnId"
+      ],
+      "properties": {
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TurnAttachmentSnapshot"
+          }
+        },
+        "clientRequestId": {
+          "type": "string"
+        },
+        "threadId": {
+          "type": "string"
+        },
+        "turnId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TurnPresentationProfileSnapshot": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "default"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "TurnPresentationSelectedSkillSnapshot": {
+      "type": "object",
+      "required": [
+        "displayName",
+        "id",
+        "source",
+        "version"
+      ],
+      "properties": {
+        "displayName": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/definitions/TurnPresentationSkillSourceSnapshot"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TurnPresentationSkillSourceSnapshot": {
+      "type": "string",
+      "enum": [
+        "explicit",
+        "quickStart",
+        "legacy"
+      ]
+    },
+    "TurnPresentationSnapshot": {
+      "type": "object",
+      "required": [
+        "profile",
+        "selectedSkills",
+        "turnId",
+        "visibleSkills"
+      ],
+      "properties": {
+        "profile": {
+          "$ref": "#/definitions/TurnPresentationProfileSnapshot"
+        },
+        "selectedSkills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TurnPresentationSelectedSkillSnapshot"
+          }
+        },
+        "turnId": {
+          "type": "string"
+        },
+        "visibleSkills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TurnPresentationVisibleSkillSnapshot"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "TurnPresentationVisibleSkillSnapshot": {
+      "type": "object",
+      "required": [
+        "displayName",
+        "id",
+        "version"
+      ],
+      "properties": {
+        "displayName": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

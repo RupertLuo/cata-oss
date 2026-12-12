@@ -1,0 +1,344 @@
+# Boundary: Skill-owned declarative DOCX presentation profile; not renderer implementation or business content.
+schema_version: 1
+id: investment-agreement-review
+document:
+  page:
+    size: A4
+    orientation: landscape
+    margins:
+      top: 18mm
+      right: 15mm
+      bottom: 18mm
+      left: 15mm
+  footer_distance: 12.7mm
+tokens:
+  fonts:
+    body_cjk: KaiTi
+    heading_cjk: KaiTi
+    latin: Times New Roman
+  colors:
+    primary: "#7F0000"
+    secondary: "#44546A"
+    risk: "#C00000"
+    table_header: "#F4CCCC"
+    table_alternate: "#FCF3F3"
+styles:
+  Normal:
+    type: paragraph
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+  AgreementReviewBody:
+    type: paragraph
+    display_name: AgreementReview Body
+    based_on: Normal
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 12pt
+    paragraph:
+      alignment: justify
+      first_line_indent: 2em
+      line_spacing: 1.5
+      space_before: 6pt
+      space_after: 6pt
+      widow_control: true
+  AgreementReviewCoverTitle:
+    type: paragraph
+    display_name: AgreementReview Cover Title
+    based_on: Title
+    next: AgreementReviewBody
+    run:
+      cjk_font: "{fonts.heading_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 20pt
+      bold: true
+      color: "{colors.primary}"
+    paragraph:
+      alignment: center
+      first_line_indent: 0em
+      space_before: 100pt
+      space_after: 16pt
+      keep_with_next: true
+  AgreementReviewCoverSubtitle:
+    type: paragraph
+    display_name: AgreementReview Cover Subtitle
+    based_on: AgreementReviewBody
+    next: AgreementReviewBody
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 11pt
+      color: "{colors.secondary}"
+    paragraph:
+      alignment: center
+      first_line_indent: 0em
+      space_after: 8pt
+  AgreementReviewHeading1:
+    type: paragraph
+    display_name: AgreementReview Heading 1
+    based_on: Heading1
+    next: AgreementReviewBody
+    outline_level: 0
+    run:
+      cjk_font: "{fonts.heading_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 14pt
+      bold: true
+      color: "{colors.primary}"
+    paragraph:
+      space_before: 14pt
+      space_after: 8pt
+      keep_with_next: true
+  AgreementReviewHeading2:
+    type: paragraph
+    display_name: AgreementReview Heading 2
+    based_on: Heading2
+    next: AgreementReviewBody
+    outline_level: 1
+    run:
+      cjk_font: "{fonts.heading_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 13pt
+      bold: true
+      color: "{colors.secondary}"
+    paragraph:
+      space_before: 10pt
+      space_after: 6pt
+      keep_with_next: true
+  AgreementReviewHeading3:
+    type: paragraph
+    display_name: AgreementReview Heading 3
+    based_on: Heading3
+    next: AgreementReviewBody
+    outline_level: 2
+    run:
+      cjk_font: "{fonts.heading_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 12pt
+      bold: true
+      color: "{colors.secondary}"
+    paragraph:
+      space_before: 8pt
+      space_after: 4pt
+      keep_with_next: true
+  TOC1:
+    type: paragraph
+    display_name: TOC 1
+    based_on: Normal
+    next: TOC1
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 12pt
+      color: "#000000"
+    paragraph:
+      alignment: left
+      first_line_indent: 0em
+      left_indent: 0pt
+      space_before: 0pt
+      space_after: 0pt
+      tab_stops:
+        - position: 267mm
+          alignment: right
+          leader: dot
+  TOC2:
+    type: paragraph
+    display_name: TOC 2
+    based_on: Normal
+    next: TOC2
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 12pt
+      color: "#000000"
+    paragraph:
+      alignment: left
+      first_line_indent: 0em
+      left_indent: 12pt
+      space_before: 0pt
+      space_after: 0pt
+      tab_stops:
+        - position: 267mm
+          alignment: right
+          leader: dot
+  TOC3:
+    type: paragraph
+    display_name: TOC 3
+    based_on: Normal
+    next: TOC3
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 12pt
+      color: "#000000"
+    paragraph:
+      alignment: left
+      first_line_indent: 0em
+      left_indent: 24pt
+      space_before: 0pt
+      space_after: 0pt
+      tab_stops:
+        - position: 267mm
+          alignment: right
+          leader: dot
+  AgreementReviewTableCaption:
+    type: paragraph
+    display_name: AgreementReview Table Caption
+    based_on: AgreementReviewBody
+    next: AgreementReviewBody
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 9.5pt
+      bold: true
+    paragraph:
+      alignment: center
+      first_line_indent: 0em
+      space_before: 4.75pt
+      space_after: 4.75pt
+      keep_with_next: true
+  AgreementReviewRiskHeading:
+    type: paragraph
+    display_name: AgreementReview Risk Heading
+    based_on: Heading2
+    next: AgreementReviewBody
+    outline_level: 1
+    run:
+      cjk_font: "{fonts.heading_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 13pt
+      bold: true
+      color: "{colors.risk}"
+    paragraph:
+      space_before: 10pt
+      space_after: 6pt
+      keep_with_next: true
+  AgreementReviewMainTable:
+    type: table
+    display_name: AgreementReview Main Table
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 9pt
+  AgreementReviewSupportingTable:
+    type: table
+    display_name: AgreementReview Supporting Table
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 10.5pt
+  AgreementReviewMainTableHeader:
+    type: paragraph
+    display_name: AgreementReview Main Table Header
+    based_on: Normal
+    next: AgreementReviewMainTableHeader
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 9pt
+      bold: true
+      color: "#FFFFFF"
+    paragraph:
+      alignment: center
+      first_line_indent: 0em
+      line_spacing: 1
+      space_before: 0pt
+      space_after: 0pt
+  AgreementReviewMainTableBody:
+    type: paragraph
+    display_name: AgreementReview Main Table Body
+    based_on: Normal
+    next: AgreementReviewMainTableBody
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 9pt
+    paragraph:
+      first_line_indent: 0em
+      line_spacing: 1
+      space_before: 0pt
+      space_after: 0pt
+  AgreementReviewSupportingTableHeader:
+    type: paragraph
+    display_name: AgreementReview Supporting Table Header
+    based_on: Normal
+    next: AgreementReviewSupportingTableHeader
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 10.5pt
+      bold: true
+      color: "#FFFFFF"
+    paragraph:
+      alignment: center
+      first_line_indent: 0em
+      line_spacing: 1
+      space_before: 0pt
+      space_after: 0pt
+  AgreementReviewSupportingTableBody:
+    type: paragraph
+    display_name: AgreementReview Supporting Table Body
+    based_on: Normal
+    next: AgreementReviewSupportingTableBody
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 10.5pt
+    paragraph:
+      first_line_indent: 0em
+      line_spacing: 1
+      space_before: 0pt
+      space_after: 0pt
+tables:
+  agreement-review-main:
+    style: AgreementReviewMainTable
+    layout: autofit
+    width: 100%
+    max_columns: 8
+    column_widths: [24mm, 25mm, 32mm, 18mm, 48mm, 45mm, 48mm, 27mm]
+    column_alignments: [center, center, left, center, left, left, left, center]
+    repeat_header: true
+    allow_row_break_across_pages: false
+    row_height:
+      minimum: 0.7cm
+      rule: at_least
+    vertical_alignment: center
+    cell_padding:
+      top: 4pt
+      right: 4pt
+      bottom: 4pt
+      left: 4pt
+    border: single;4;7F0000
+    header_fill: "{colors.primary}"
+    header_color: "#FFFFFF"
+    header_bold: true
+    body_fill: "#FFFFFF"
+    alternate_fill: "{colors.table_alternate}"
+  agreement-review-supporting:
+    style: AgreementReviewSupportingTable
+    layout: autofit
+    width: 100%
+    max_columns: 6
+    column_widths: auto
+    repeat_header: true
+    allow_row_break_across_pages: false
+    row_height:
+      minimum: 0.7cm
+      rule: at_least
+    identifier_headers: [序号, 编号, "No.", "#"]
+    identifier_alignment: center
+    numeric_alignment: right
+    text_alignment: left
+    vertical_alignment: center
+    cell_padding:
+      top: 4pt
+      right: 5pt
+      bottom: 4pt
+      left: 5pt
+    border: single;4;7F0000
+    header_fill: "{colors.primary}"
+    header_color: "#FFFFFF"
+    header_bold: true
+    body_fill: "#FFFFFF"
+    alternate_fill: "{colors.table_alternate}"

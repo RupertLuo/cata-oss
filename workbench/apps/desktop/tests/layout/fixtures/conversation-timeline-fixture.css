@@ -1,0 +1,29 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+.timeline-layout-fixture {
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--cw-canvas);
+}
+
+.timeline-layout-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid var(--cw-border);
+}
+
+.timeline-layout-controls output {
+  margin-left: auto;
+}
+
+.conversation-viewport {
+  min-height: 0;
+}

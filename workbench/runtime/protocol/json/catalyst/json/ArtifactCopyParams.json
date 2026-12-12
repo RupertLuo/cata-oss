@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ArtifactCopyParams",
+  "type": "object",
+  "required": [
+    "artifactId",
+    "clientRequestId",
+    "conflict",
+    "projectId",
+    "relativeDestination"
+  ],
+  "properties": {
+    "artifactId": {
+      "type": "string"
+    },
+    "clientRequestId": {
+      "type": "string"
+    },
+    "conflict": {
+      "$ref": "#/definitions/ArtifactConflictStrategySnapshot"
+    },
+    "projectId": {
+      "type": "string"
+    },
+    "relativeDestination": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "ArtifactConflictStrategySnapshot": {
+      "type": "string",
+      "enum": [
+        "fail",
+        "rename",
+        "overwrite"
+      ]
+    }
+  }
+}

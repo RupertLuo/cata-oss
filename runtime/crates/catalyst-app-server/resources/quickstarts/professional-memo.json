@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "professional-memo",
+  "version": "1.1.0",
+  "label": "专业备忘录及文档撰写",
+  "description": "起草专业备忘录、专项分析和结构化业务文档。",
+  "promptTemplate": "请起草一份结构清晰、事实与判断分离、可直接交付的专业备忘录或业务文档。",
+  "inputFields": [],
+  "atomicSkill": { "skillId": "professional-memo-writing" },
+  "allowedArtifactKinds": ["document"],
+  "outputFormat": "Word"
+}

@@ -1,0 +1,38 @@
+# Boundary: webapp-testing skill example.
+# Demonstrates optional Playwright automation for local HTML; does not own Catalyst UI tests, dependency setup, or runtime behavior.
+import tempfile
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+# Example: Automating interaction with static HTML files using file:// URLs
+
+html_file_path = Path('path/to/your/file.html').resolve()
+file_url = html_file_path.as_uri()
+output_dir = Path(tempfile.gettempdir())
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True)
+    page = browser.new_page(viewport={'width': 1920, 'height': 1080})
+
+    # Navigate to local HTML file
+    page.goto(file_url)
+
+    # Take screenshot
+    page.screenshot(path=str(output_dir / 'static_page.png'), full_page=True)
+
+    # Interact with elements
+    page.click('text=Click Me')
+    page.fill('#name', 'John Doe')
+    page.fill('#email', 'john@example.com')
+
+    # Submit form
+    page.click('button[type="submit"]')
+    page.wait_for_timeout(500)
+
+    # Take final screenshot
+    page.screenshot(path=str(output_dir / 'after_submit.png'), full_page=True)
+
+    browser.close()
+
+print("Static HTML automation completed!")

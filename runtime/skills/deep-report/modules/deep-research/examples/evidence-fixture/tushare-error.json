@@ -1,0 +1,8 @@
+{
+  "fixture_original": true,
+  "attempted_at": "2026-09-06",
+  "endpoint": "example_endpoint",
+  "http_status": 403,
+  "error": "permission denied",
+  "returned_rows": null
+}

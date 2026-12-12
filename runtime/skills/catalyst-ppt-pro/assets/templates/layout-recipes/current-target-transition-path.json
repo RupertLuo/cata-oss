@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe for quantified current-to-target transformation; it does not define management commitments, provide operational advice, implement Catalyst behavior, or contain rendering code.",
+  "recipe_id": "current-target-transition-path",
+  "top_level_family": "before-after-and-transition-path",
+  "status": "validated-forward-test",
+  "decision_job": "Make the gap between current and target states measurable, map each gap to an owned initiative and dated milestone, and expose the dependencies and gates that determine whether the transition is executable.",
+  "trigger": {
+    "all": ["four-or-more-current-target-dimensions", "quantified-baseline-and-target", "three-or-more-dated-milestones"],
+    "prefer_when": ["operating-model-or-capital-structure-transition", "management-needs-a-roadmap-not-a-vision", "dependencies-and-investment-gates-drive-feasibility"],
+    "reject_when": ["target-has-no-common-metric-with-current-state", "initiatives-do-not-cover-material-gaps", "only-two-static-options-are-being-compared"]
+  },
+  "selector": {
+    "selection_priority": 129,
+    "all": [
+      {"path": "recipe_signals.dimension_count", "operator": "gte", "value": 4},
+      {"path": "recipe_signals.quantified_current_target", "operator": "eq", "value": true},
+      {"path": "recipe_signals.milestone_count", "operator": "gte", "value": 3},
+      {"path": "recipe_signals.dependencies_available", "operator": "eq", "value": true}
+    ],
+    "reject": [
+      {"path": "recipe_signals.inconsistent_current_target_units", "operator": "eq", "value": true},
+      {"path": "recipe_signals.static_option_comparison_primary", "operator": "eq", "value": true}
+    ]
+  },
+  "required_inputs": [
+    {"field": "transition_context", "type": "object", "required": true, "purpose": "Lock perimeter, as-of date, target date, currency, unit and success definition."},
+    {"field": "dimensions", "type": "array", "required": true, "purpose": "Declare current value, target value, unit, gap, rationale and owner for each transition dimension."},
+    {"field": "initiatives", "type": "array", "required": true, "purpose": "Map each material gap to one or more initiatives with cost, owner and expected contribution."},
+    {"field": "milestones", "type": "array", "required": true, "purpose": "Declare ordered dates, deliverables and completion tests for the transition path."},
+    {"field": "dependencies", "type": "array", "required": true, "purpose": "Declare initiative, milestone, capacity, approval and data dependencies."},
+    {"field": "decision_gates", "type": "array", "required": true, "purpose": "Define objective continue, pause or re-scope thresholds."},
+    {"field": "decision_implications", "type": "array", "required": true, "purpose": "State value, cost, timing, bottleneck and decision implications."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace baselines, targets, cost, timing, dependencies and thresholds."}
+  ],
+  "evidence_contract": {"hero_evidence": "Aligned current and target state bookends connected by an initiative path whose milestones, dependencies, costs and decision gates explain the quantified delta.", "supporting_zones": ["current-state-baseline", "owned-transition-path", "target-state-metrics", "dependency-cost-and-decision-gate-rail"], "source_display": ["as-of-date", "target-date", "metric-unit", "cost-basis", "dependency-and-gate-source"]},
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-transition-and-value-takeaway", "required": true, "capacity": {"max_chars": 56, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "current-to-target-bookends-and-transition-path", "required": true, "capacity": {"min_dimensions": 4, "max_dimensions": 8, "max_milestones": 6}},
+    {"slot_id": "gap_ledger", "role": "quantified-current-target-gap-cost-and-owner", "required": true, "capacity": {"max_rows": 8}},
+    {"slot_id": "decision", "role": "dependencies-bottleneck-gates-and-immediate-action", "required": true, "capacity": {"max_chars": 260}},
+    {"slot_id": "sources", "role": "date-unit-cost-basis-and-source-note", "required": true, "capacity": {"max_chars": 240}}
+  ],
+  "alignment_contract": {"grid_anchors": ["current-and-target-bookend-top", "dimension-row-baselines", "transition-path-centerline"], "shared_baselines": ["gap-ledger-and-decision-rail-top", "source-line-and-page-number"], "space_use": "Current and target bookends use the full body height while the transition path expands through the central field; quantified gaps and gates occupy the remaining band without a decorative void.", "whitespace_reason": null},
+  "composition": {
+    "canvas_ratio": "16:9",
+    "reading_path": "assertion-title-to-current-state-to-quantified-gaps-to-owned-initiatives-and-milestones-to-target-state-to-decision-gates",
+    "silhouette": "left-current-bookend-and-right-target-bookend-linked-by-rising-milestone-path-over-gap-ledger",
+    "visual_center": "largest-value-gap-and-its-binding-transition-gate",
+    "connection_form": "dimension-aligned-delta-lines-and-owned-milestone-path",
+    "primary_area_share": 0.72,
+    "secondary_area_share": 0.28,
+    "layout_rules": ["align-current-and-target-on-common-dimension-rows", "show-delta-unit-and-direction", "map-every-gap-to-an-initiative", "attach-dependencies-to-specific-milestones", "reserve-red-for-binding-gap-or-pause-condition"]
+  },
+  "density_budget": {"mode": "finance-dense", "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980}, "quantified_facts": {"min": 14, "target": 28}, "min_supporting_zones": 3, "content_occupancy": {"min": 0.8, "max": 0.91}, "typography": {"title_single_line_preferred": true, "dimension_label_min_px_at_1600x900": 14, "milestone_label_min_px_at_1600x900": 14, "footnote_min_px_at_1600x900": 10}},
+  "financial_integrity_gates": [
+    {"gate_id": "common-dimension-unit", "rule": "Each current and target pair uses one common metric, unit, period and perimeter."},
+    {"gate_id": "gap-tieout", "rule": "Every gap equals target value less current value using the declared direction convention."},
+    {"gate_id": "initiative-coverage", "rule": "Every material dimension gap maps to at least one initiative and every initiative maps to a declared gap."},
+    {"gate_id": "contribution-reconciliation", "rule": "Initiative contributions reconcile to the target delta or disclose overlap and residual."},
+    {"gate_id": "milestone-sequence", "rule": "Milestone dates are ordered, owned and linked to testable deliverables."},
+    {"gate_id": "dependency-integrity", "rule": "Every dependency references an existing initiative or earlier milestone and no circular dependency exists."},
+    {"gate_id": "decision-gate-testable", "rule": "Every continue, pause or re-scope gate declares metric, operator, threshold, owner and consequence."},
+    {"gate_id": "source-traceability", "rule": "Baselines, targets, costs, dates, dependencies and gate thresholds cite declared source IDs."}
+  ],
+  "fallbacks": [
+    {"condition": "static-two-option-comparison", "recipe_id": "option-comparison-matrix"},
+    {"condition": "dated-execution-only", "recipe_id": "transaction-timeline-and-decision-gates"},
+    {"condition": "target-or-unit-inconsistent", "recipe_id": "pause-for-target-definition"}
+  ],
+  "diversity_signature": {"silhouette": "current-target-bookends-linked-by-rising-path", "reading_path": "current-to-gap-to-initiative-to-target-to-gate", "hero_evidence": "quantified-transition-path-between-state-bookends", "visual_center": "largest-gap-and-binding-gate", "connection_form": "dimension-aligned-deltas-and-milestone-path"},
+  "qa_checks": ["current-and-target-dimensions-align-row-by-row", "gap-values-and-directions-tie-out", "initiative-and-milestone-labels-do-not-overlap", "dependencies-attach-to-visible-objects", "decision-gates-show-threshold-owner-and-consequence", "body-height-is-used-without-empty-bottom-space"]
+}

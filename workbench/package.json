@@ -1,0 +1,61 @@
+{
+  "name": "catalyst-workbench",
+  "version": "0.1.16",
+  "private": true,
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --dir apps/desktop dev",
+    "desktop:dev:macos": "./scripts/macos-dev.sh",
+    "desktop:dev:macos:check": "./scripts/macos-dev.sh --check",
+    "build": "pnpm --dir apps/desktop build",
+    "check:development-locks": "node scripts/development/development-locks.mjs",
+    "release-locks:update": "node scripts/update-release-locks.mjs",
+    "handbook:check": "node --test scripts/governance/handbook/docs-governance.test.mjs && node scripts/governance/handbook/development-file-map.mjs && node scripts/governance/handbook/handbook-document-graph.mjs",
+    "handbook:generate": "node scripts/governance/handbook/development-file-map.mjs --write && node scripts/governance/handbook/handbook-document-graph.mjs --write",
+    "typecheck": "pnpm --dir apps/desktop typecheck",
+    "test": "pnpm --dir apps/desktop test",
+    "test:related": "pnpm --dir apps/desktop exec vitest related --run --no-passWithNoTests",
+    "test:electron": "pnpm --dir apps/desktop test:electron",
+    "test:desktop:contract": "pnpm --dir apps/desktop test:desktop:contract",
+    "test:customer-upgrade": "node scripts/testing/acceptance/customer-upgrade-acceptance.mjs",
+    "performance:source": "node scripts/testing/performance/runner.mjs",
+    "test:performance:facility": "node --test scripts/testing/performance/*.test.mjs",
+    "test:development-tools": "node --test scripts/*.test.mjs scripts/tests/*.test.mjs scripts/project-tests/*.test.mjs .github/tests/*.test.mjs scripts/development/development-locks.test.mjs scripts/development/dev-vendor.test.mjs scripts/development/verify-dependencies.test.mjs scripts/development/launch/*.test.mjs scripts/development/account-mock/*.test.mjs scripts/testing/acceptance/*.test.mjs scripts/testing/acceptance/model-usage/*.test.mjs scripts/governance/handbook/*.test.mjs scripts/governance/source-policy/*.test.mjs scripts/governance/error-surfaces/*.test.mjs scripts/diagnostics/analyzer/*.test.mjs scripts/packaging/electron/*.test.mjs scripts/packaging/runtime/*.test.mjs scripts/packaging/platform/macos/*.test.mjs scripts/shared/async/*.test.mjs scripts/release/*.test.mjs scripts/release/desktop/*.test.mjs scripts/release/github/*.test.mjs scripts/release/faynosync/*.test.mjs scripts/release/local/*.test.mjs scripts/release/operator/*.test.mjs scripts/release/operator/windows-install-verifier/windows-install-ticket.test.mjs scripts/release/operator/windows-install-verifier/windows-install-verifier-task.test.mjs scripts/release/operator/windows-install-verifier/windows-install-verifier-worker.test.mjs",
+    "test:development-tools:windows": "node --test scripts/release/operator/windows-install-verifier/configure-windows-install-verifier.win32.test.mjs scripts/release/operator/windows-install-verifier/windows-install-verifier-worker.win32.test.mjs scripts/release/operator/windows-runner/configure-windows-signing-runner.win32.test.mjs",
+    "test:project-source": "node scripts/project-tests/cli.mjs",
+    "diagnostics:analyze": "node scripts/diagnostics/analyzer/cli.mjs",
+    "diagnostics:registry:check": "node scripts/diagnostics/registry/diagnostics-registry.mjs",
+    "electron:prepare": "node scripts/prepare-electron-vendor.mjs --run-profile development",
+    "electron": "pnpm --dir apps/desktop run electron",
+    "electron:pack": "npm --prefix apps/desktop run electron:pack",
+    "electron:pack:mac": "npm --prefix apps/desktop run electron:pack:mac",
+    "electron:pack:win": "npm --prefix apps/desktop run electron:pack:win",
+    "office:build:engine": "pnpm --dir office/engine build:all",
+    "office:test:engine": "pnpm --dir office/engine test",
+    "office:typecheck:engine": "pnpm --dir office/engine typecheck"
+  },
+  "dependencies": {
+    "ws": "8.21.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.62.1",
+    "ali-oss": "6.23.0",
+    "concurrently": "^9.2.4",
+    "esbuild": "^0.25.12",
+    "eslint": "10.8.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "17.8.0",
+    "jszip": "^3.10.1",
+    "pixelmatch": "^7.2.0",
+    "playwright-core": "1.62.1",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.9.6",
+    "tar": "7.5.7",
+    "typescript-eslint": "8.65.0",
+    "yaml": "2.8.2"
+  }
+}

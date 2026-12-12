@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "description": "Windows default-microphone natural-speech realtime latency golden",
+  "sampleRate": 16000,
+  "captureBatchMs": 100,
+  "acceptance": {
+    "previousSentenceVisibleWithinMs": 5000,
+    "frontendDisplayTimestamp": "funasr final event receipt time"
+  },
+  "startup": {
+    "processCreatedMs": 5,
+    "cliReadyEventMs": 906,
+    "backendSessionCreatedMs": 932,
+    "firstDurableAudioMs": 1467,
+    "sidecarOperationalMs": 4383,
+    "prematureReadyWindowMs": 3477
+  },
+  "capture": {
+    "totalAudioMs": 119538,
+    "speechStartMs": 42598,
+    "speechEndMs": 111792,
+    "liveSegmentCount": 4
+  },
+  "liveSegments": [
+    {
+      "sequence": 1,
+      "startMs": 42598,
+      "endMs": 61820,
+      "decoderEndMs": 62000,
+      "boundaryAudioDurableAtMs": 63362,
+      "segmentPersistedAtMs": 66225,
+      "finalEventAtMs": 66222,
+      "expectedFrontendDisplayAtMs": 66222,
+      "endToFinalMs": 2963,
+      "boundaryToPersistMs": 2863,
+      "text": "今天我们先同步一下项目的最新进展。昨天已经完成了技术功能的联调、文件上传、音频解析和逐字稿生成，目前都可以正常工作。呃，接下来需要重点检查实时会议场景，因为用户在持续说话的时候，上一句应该及时显示出来，而"
+    },
+    {
+      "sequence": 2,
+      "startMs": 61894,
+      "endMs": 79708,
+      "decoderEndMs": 79900,
+      "boundaryAudioDurableAtMs": 81271,
+      "segmentPersistedAtMs": 83661,
+      "finalEventAtMs": 83665,
+      "expectedFrontendDisplayAtMs": 83665,
+      "endToFinalMs": 2496,
+      "boundaryToPersistMs": 2390,
+      "text": "而不是一直等到录音结束以后才统一处理。从实际体验来看，五秒以内的延迟是可以接受的。比如我们刚刚说完一个完整的句子，然后介绍继续介绍下一个话题，前面的内容应该是在当前窗口中自动出现。"
+    },
+    {
+      "sequence": 3,
+      "startMs": 79782,
+      "endMs": 98076,
+      "decoderEndMs": 98200,
+      "boundaryAudioDurableAtMs": 99565,
+      "segmentPersistedAtMs": 101995,
+      "finalEventAtMs": 101999,
+      "expectedFrontendDisplayAtMs": 101999,
+      "endToFinalMs": 2537,
+      "boundaryToPersistMs": 2430,
+      "text": "今天下午我们还要继续验证线上会议包括麦克风系统声音说话人区分和暂停恢复如果某个环节出现阻塞我们需要根据音频进入队列开始分居模型转录完成及全段渲染的具体时间判断问题到底出现在哪里"
+    },
+    {
+      "sequence": 4,
+      "startMs": 98150,
+      "endMs": 111792,
+      "decoderEndMs": 112192,
+      "boundaryAudioDurableAtMs": 113560,
+      "segmentPersistedAtMs": 115149,
+      "finalEventAtMs": 115170,
+      "expectedFrontendDisplayAtMs": 115170,
+      "endToFinalMs": 2002,
+      "boundaryToPersistMs": 1589,
+      "text": "最后再确认一下目标不同系统可以使用不同的音频输入设备和编译环境但是根据逻辑转录流程时间顺序和前端展示效果应该一致"
+    }
+  ],
+  "observations": {
+    "firstDisplayAfterSpeechStartMs": 23624,
+    "displayIntervalsMs": [17443, 18334, 13171],
+    "maximumEndToFinalMs": 2963,
+    "maximumPersistToFinalEventMs": 21,
+    "realtimePipelineWithinFiveSecondsAfterVadBoundary": true,
+    "sentenceLevelFiveSecondExperienceMet": false,
+    "reason": "Natural reading was grouped into four 13.6-19.2 second VAD segments. Multiple written sentences were merged before ASR started."
+  },
+  "stopAndFinalization": {
+    "stopCommandAtMs": 120805,
+    "captureStoppedAtMs": 121121,
+    "offlineFinalizationCompletedAtMs": 135601,
+    "processExitedAtMs": 135721
+  }
+}

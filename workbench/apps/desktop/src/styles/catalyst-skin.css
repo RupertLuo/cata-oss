@@ -1,0 +1,57 @@
+/* Boundary: global Catalyst theme semantics only; Feature selectors live with their owners. */
+
+:root[data-theme="catalyst"],
+:root[data-theme="catalyst-dark"] {
+  --cw-snap: 90ms cubic-bezier(0.4, 0, 0.2, 1);
+  --cw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Product-mark material stays still at rest; decoration must not keep an idle renderer painting. */
+.metal-word {
+  color: transparent;
+  background-image: linear-gradient(
+    100deg,
+    var(--cw-metal-base) 0%,
+    var(--cw-metal-base) 40%,
+    var(--cw-metal-sheen) 48%,
+    var(--cw-metal-peak) 52%,
+    var(--cw-metal-sheen) 56%,
+    var(--cw-metal-base) 64%,
+    var(--cw-metal-base) 100%
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  font-weight: 600;
+  background-position: 50% 0;
+}
+
+button:is(:hover, :focus-visible) .metal-word {
+  animation: metal-word-sheen 1.2s linear 1;
+}
+
+:root[data-theme="catalyst-dark"] .metal-word {
+  --cw-metal-base: #9aa1ab;
+  --cw-metal-sheen: #e6eaf0;
+  --cw-metal-peak: #ffffff;
+}
+
+:root[data-theme="catalyst"] .metal-word {
+  --cw-metal-base: #6b7280;
+  --cw-metal-sheen: #aeb6c2;
+  --cw-metal-peak: #f2f4f8;
+}
+
+@keyframes metal-word-sheen {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metal-word,
+  button:is(:hover, :focus-visible) .metal-word {
+    color: var(--cw-rail-text);
+    background-image: none;
+    animation: none;
+  }
+}

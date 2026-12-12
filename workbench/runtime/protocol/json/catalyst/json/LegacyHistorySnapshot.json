@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LegacyHistorySnapshot",
+  "type": "object",
+  "required": [
+    "contextReselectionRequired",
+    "messages",
+    "sourceSessionId",
+    "title"
+  ],
+  "properties": {
+    "contextReselectionRequired": {
+      "type": "boolean"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/LegacyMessageSnapshot"
+      }
+    },
+    "nativeThreadId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sourceSessionId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "LegacyMessageSnapshot": {
+      "type": "object",
+      "required": [
+        "role",
+        "text"
+      ],
+      "properties": {
+        "role": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

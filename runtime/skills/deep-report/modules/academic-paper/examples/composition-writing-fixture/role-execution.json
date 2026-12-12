@@ -1,0 +1,26 @@
+{
+  "schema": "paper-writing-role-execution/1",
+  "roles": [
+    {"role": "Draft Writer", "duty": "author", "context": "agent:root/paper_writer_1", "output": "mixed-manuscript-v1.md"},
+    {"role": "Integrating Author", "duty": "integrator", "context": "agent:root/paper_integrator_1", "output": "mixed-manuscript-v2.md"},
+    {"role": "Abstract", "duty": "author", "context": "agent:root/paper_abstract_repair_1", "output": "mixed-manuscript-v2.md#综合摘要"},
+    {"role": "Citation Compliance", "duty": "author", "context": "agent:root/paper_citation_repair_1", "output": "mixed-citation-assessment.md"},
+    {"role": "Revision Coach", "duty": "author", "context": "agent:root/paper_revision_coach_1", "output": "mixed-revision-plan.md"},
+    {"role": "Internal Assessment v1", "duty": "assessor", "context": "agent:root/paper_assessor_v1", "output": "mixed-assessment-v1.md"},
+    {"role": "Internal Assessment v2", "duty": "assessor", "context": "agent:root/paper_assessor_v2", "output": "mixed-assessment-v2.md"},
+    {"role": "Visualization", "duty": "visualizer", "context": "agent:root/paper_visualizer_v3", "output": "figures/figure-index.json"},
+    {"role": "Visual Integration v3", "duty": "integrator", "context": "agent:root/paper_integrator_v3", "output": "mixed-manuscript-v3.md"},
+    {"role": "Citation Compliance v3", "duty": "author", "context": "agent:root/paper_citation_v3", "output": "mixed-citation-assessment-v3.md"},
+    {"role": "Internal Assessment v3", "duty": "assessor", "context": "agent:root/visual_scope_scan", "output": "mixed-assessment-v3.md"}
+  ],
+  "assessment_inputs": [
+    "accepted-plan",
+    "writing-plan",
+    "full-manuscript",
+    "research-report-and-original-evidence",
+    "calculations",
+    "citation-assessment",
+    "revision-history",
+    "actual-figures-and-index"
+  ]
+}

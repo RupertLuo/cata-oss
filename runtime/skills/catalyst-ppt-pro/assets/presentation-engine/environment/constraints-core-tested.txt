@@ -1,0 +1,11 @@
+# Boundary: standalone Skill dependency qualification evidence. It bounds the
+# core export stack used by the 2026-07-23 remediation regression; optional
+# feature dependencies remain declared in requirements.txt and are diagnosed
+# per command/environment rather than silently assumed.
+#
+# The lower bounds are the tested baselines. The exclusive major-version upper
+# bounds admit backward-compatible releases without silently accepting a future
+# breaking major. These ranges require Python >= 3.10. See requirements.txt.
+python-pptx>=1.0.2,<2
+XlsxWriter>=3.2.9,<4
+Pillow>=12.2.0,<13

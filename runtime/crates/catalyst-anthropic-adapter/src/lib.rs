@@ -1,0 +1,22 @@
+pub mod image;
+pub mod non_stream;
+pub mod policy;
+pub mod reasoning_envelope;
+pub mod request;
+pub mod response;
+pub mod responses_types;
+pub mod stream;
+pub mod tool_names;
+pub mod transport;
+pub mod types;
+pub mod validator;
+
+pub const MAX_IMAGE_BYTES: usize = 5 * 1024 * 1024;
+pub const MAX_IMAGES_PER_REQUEST: usize = 20;
+pub const MAX_ANTHROPIC_REQUEST_BYTES: usize = 64 * 1024 * 1024;
+pub const MAX_NON_STREAM_BODY_BYTES: usize = 16 * 1024 * 1024;
+pub const MAX_SSE_FRAME_BYTES: usize = 1024 * 1024;
+pub const MAX_CONTENT_BLOCK_BYTES: usize = 16 * 1024 * 1024;
+pub const MAX_REASONING_ENVELOPE_BYTES: usize = 1024 * 1024;
+pub const MAX_PROVIDER_ERROR_BODY_BYTES: usize = 64 * 1024;
+pub const MAX_TRACE_ID_BYTES: usize = 128;

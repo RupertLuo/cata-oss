@@ -1,0 +1,8 @@
+# Boundary: User-facing Skill metadata; owns display and invocation hints, not diagram workflow, QCC access, or runtime dependencies.
+interface:
+  display_name: "股权、基金及交易架构图"
+  short_description: "通过原生 imagegen 生成可审计的股权、基金或交易架构 PNG"
+  default_prompt: "使用 $complex-structure-diagram；如当前环境提供 QCC，则先用最小充分查询核验工商事实，再锁定事实与连线账本，并通过当前环境的通用图像生成能力生成和复核股权、基金或交易架构图 PNG。"
+
+policy:
+  allow_implicit_invocation: true

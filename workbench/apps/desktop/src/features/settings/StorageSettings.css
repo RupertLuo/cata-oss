@@ -1,0 +1,257 @@
+/* Boundary: Storage cleanup section styles — scan, module list, usage bar, clean actions. */
+
+.storage-section > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.storage-section > header h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Scan prompt (idle state) */
+.storage-scan-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Summary bar after scan */
+.storage-summary {
+  display: grid;
+  gap: 10px;
+}
+
+.storage-summary-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.storage-summary-header strong {
+  font-size: 14px;
+}
+
+/* Usage bar — two-tone: cleanable vs user data */
+.storage-usage-summary {
+  display: grid;
+  gap: 6px;
+}
+
+.storage-usage-bar {
+  display: flex;
+  height: 10px;
+  overflow: hidden;
+  background: var(--cw-surface-muted);
+  border-radius: 999px;
+}
+
+.storage-usage-bar > span {
+  min-width: 2px;
+  transition: width var(--duration-fast) var(--ease-smooth-out);
+}
+
+.storage-usage-bar > .storage-bar-cleanable {
+  background: var(--cw-accent);
+}
+
+.storage-usage-bar > .storage-bar-userdata {
+  background: var(--cw-surface-strong, var(--cw-border-strong));
+}
+
+/* Legend */
+.storage-usage-legend {
+  display: flex;
+  gap: 16px;
+}
+
+.storage-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--cw-text-muted);
+  font-size: 11px;
+}
+
+.storage-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.storage-legend-dot.is-cleanable {
+  background: var(--cw-accent);
+}
+
+.storage-legend-dot.is-userdata {
+  background: var(--cw-surface-strong, var(--cw-border-strong));
+}
+
+/* Group headers */
+.storage-group-label {
+  padding: 8px 16px 4px !important;
+  color: var(--cw-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  border-top: none !important;
+}
+
+/* Module row — vertical stack: header line + optional description */
+.storage-module-row {
+  display: grid;
+  gap: 0;
+}
+
+.storage-module-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.storage-module-header label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.storage-module-header label > input[type="checkbox"] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--cw-accent);
+}
+
+.storage-module-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.storage-module-size {
+  flex: none;
+  min-width: 72px;
+  color: var(--cw-text-muted);
+  font-family: var(--cw-font-mono);
+  font-size: 12px;
+  text-align: right;
+}
+
+.storage-module-badge {
+  flex: none;
+  padding: 1px 6px;
+  font-size: 11px;
+  border-radius: 999px;
+}
+
+.storage-module-badge.is-caution {
+  color: var(--cw-warning);
+  background: color-mix(in srgb, var(--cw-warning) 12%, var(--cw-surface));
+}
+
+/* Expand/collapse toggle for description */
+.storage-module-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+  border-radius: var(--cw-radius-sm);
+}
+
+.storage-module-toggle:hover {
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+}
+
+/* Inline description (expanded) */
+.storage-module-description {
+  margin: 4px 0 0 26px;
+  padding: 0;
+  color: var(--cw-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Readonly module row (no checkbox) */
+.storage-readonly-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.storage-readonly-row > span:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.storage-readonly-row > .storage-module-size {
+  flex: none;
+}
+
+.storage-readonly-row > button {
+  flex: none;
+}
+
+/* Action footer */
+.storage-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.storage-actions > span {
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+
+/* Scanning skeleton */
+.storage-scanning-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cw-text-muted);
+  font-size: 13px;
+}
+
+/* Clean result feedback */
+.storage-result {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.storage-result.is-success {
+  color: var(--cw-success);
+}
+
+.storage-result.is-error {
+  color: var(--cw-danger);
+}

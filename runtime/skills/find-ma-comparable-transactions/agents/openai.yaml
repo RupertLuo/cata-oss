@@ -1,0 +1,7 @@
+# Boundary: User-facing Skill metadata; owns display and invocation hints, not business workflow or runtime dependencies.
+interface:
+  display_name: "可比交易案例查询"
+  short_description: "检索控股收购先例，分析交易结构、估值倍数、可比性与来源"
+  default_prompt: "使用 $find-ma-comparable-transactions 为指定标的寻找 5 至 10 个披露充分的控股收购案例；统一交易结构、金额和估值口径，说明可比性、来源与使用限制。"
+policy:
+  allow_implicit_invocation: true

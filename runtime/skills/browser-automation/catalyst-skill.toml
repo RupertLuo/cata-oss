@@ -1,0 +1,12 @@
+schema_version = 2
+skill_id = "browser-automation"
+version = "1.0.2"
+required_capability = "skill.browser-automation"
+
+[runtime]
+files = [
+  "scripts/browser.mjs",
+  "scripts/paid-search-permit-client.mjs",
+  "scripts/search.mjs",
+  "scripts/usage-reporter.mjs",
+]

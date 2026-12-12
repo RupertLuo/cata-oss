@@ -1,0 +1,104 @@
+/* Boundary: Conversation workspace component-owned presentation. */
+
+@import "./NewTaskWelcome.css";
+@import "./ConversationTimeline.css";
+@import "./ConversationItem.css";
+@import "./HistoryRerunDialog.css";
+@import "./InteractionCard.css";
+@import "../composer/Composer.css";
+@import "./GeneratedImagePreview.css";
+@import "./ImageAnnotationDialog.css";
+@import "./ConversationNavigator.css";
+@import "./UserMessageAttachments.css";
+@import "./AttachmentPreviewDialog.css";
+@import "./FollowUpQueue.css";
+@import "../workspace/PlacementPicker.css";
+
+.conversation-workspace {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.conversation-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.conversation-viewport {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  overflow-anchor: none;
+}
+
+.composer-dock {
+  flex-shrink: 0;
+  width: min(calc(100% - 48px), var(--cw-conversation-width));
+  padding: 0 0 12px;
+  margin: 0 auto;
+  background: var(--cw-canvas);
+}
+
+.conversation-workspace.is-empty .conversation-stage {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.conversation-workspace.is-empty .composer-dock {
+  width: min(calc(100% - 56px), 1040px);
+  padding: 0 0 clamp(28px, 5vh, 56px);
+  margin: 0 auto;
+}
+
+.conversation-workspace.is-empty .composer-input-scroll {
+  padding: 16px 14px 8px;
+}
+
+/* 空会话的落地输入框起步更高。写 --composer-input-min 而不是直接设 textarea 的
+   min-height：把手拖出的高度是写在 .composer 上的 inline style，只有同样走这个
+   变量，用户拖出的高度才能覆盖这里的默认值。 */
+.conversation-workspace.is-empty .composer {
+  --composer-input-min: 68px;
+}
+
+.conversation-workspace.is-active .conversation-stage {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .conversation-workspace.is-empty .composer-dock { width: min(calc(100% - 40px), 760px); }
+}
+
+@media (max-height: 720px) {
+  .conversation-workspace.is-empty .composer-dock { padding-bottom: 16px; }
+}
+
+.scroll-to-latest {
+  position: absolute;
+  right: var(--cw-space-4);
+  bottom: var(--cw-space-3);
+  display: grid;
+  width: 34px;
+  height: 34px;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: 999px;
+  box-shadow: var(--cw-shadow-float);
+  place-items: center;
+}
+
+.conversation-workspace {
+  container-name: conversation-workspace;
+  container-type: inline-size;
+}

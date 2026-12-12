@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe for risk comparison and approval conditions; it does not make investment, legal, audit or Catalyst product decisions and contains no rendering implementation.",
+  "recipe_id": "risk-heatmap-and-decision-conditions",
+  "top_level_family": "risk-heatmap-and-decision-conditions",
+  "status": "validated-forward-test",
+  "decision_job": "Compare material risks on a common probability-impact scale, quantify exposure and mitigation ownership, and translate the residual profile into objective approval, pause or escalation conditions.",
+  "trigger": {
+    "all": ["six-or-more-comparable-risks", "probability-and-impact-scores", "two-or-more-objective-decision-conditions"],
+    "prefer_when": ["portfolio-level-prioritization-is-needed", "approval-depends-on-residual-risk", "owners-and-mitigation-deadlines-exist"],
+    "reject_when": ["risk-levels-lack-evidence", "every-risk-is-rated-high", "issue-by-issue-closure-ledger-is-primary"]
+  },
+  "selector": {
+    "selection_priority": 134,
+    "all": [
+      {"path": "recipe_signals.risk_count", "operator": "gte", "value": 6},
+      {"path": "recipe_signals.probability_impact_scored", "operator": "eq", "value": true},
+      {"path": "recipe_signals.owner_mitigation_mapping", "operator": "eq", "value": true},
+      {"path": "recipe_signals.decision_condition_count", "operator": "gte", "value": 2}
+    ],
+    "reject": [
+      {"path": "recipe_signals.all_risks_same_level", "operator": "eq", "value": true},
+      {"path": "recipe_signals.issue_ledger_primary", "operator": "eq", "value": true}
+    ]
+  },
+  "required_inputs": [
+    {"field": "risk_context", "type": "object", "required": true, "purpose": "Lock assessment date, perimeter, scoring scale, currency and exposure period."},
+    {"field": "risks", "type": "array", "required": true, "purpose": "Declare probability, impact, controllability, exposure, evidence, owner and mitigation for every risk."},
+    {"field": "heatmap_scale", "type": "object", "required": true, "purpose": "Define probability and impact scales and severity bands."},
+    {"field": "decision_conditions", "type": "array", "required": true, "purpose": "Define testable approval, pause and escalation thresholds."},
+    {"field": "mitigations", "type": "array", "required": true, "purpose": "Map actions, owners, deadlines and expected residual severity."},
+    {"field": "decision_implications", "type": "array", "required": true, "purpose": "State concentration, residual exposure and the decision required now."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace scores, exposure estimates, mitigation evidence and conditions."}
+  ],
+  "evidence_contract": {
+    "hero_evidence": "A common 5×5 probability-impact heatmap with numbered risk markers tied to a residual-risk ledger and objective approval-condition rail.",
+    "supporting_zones": ["probability-impact-heatmap", "exposure-and-controllability-ledger", "mitigation-owner-deadline-lane", "approval-pause-condition-rail"],
+    "source_display": ["assessment-date", "scale-definition", "exposure-period", "severity-thresholds", "residual-risk-basis"]
+  },
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-risk-and-decision-takeaway", "required": true, "capacity": {"max_chars": 54, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "probability-impact-heatmap", "required": true, "capacity": {"min_risks": 6, "max_risks": 12}},
+    {"slot_id": "risk_ledger", "role": "exposure-owner-mitigation-and-residual-ledger", "required": true, "capacity": {"max_rows": 12}},
+    {"slot_id": "decision", "role": "approval-pause-escalation-conditions", "required": true, "capacity": {"max_chars": 260}},
+    {"slot_id": "sources", "role": "scale-date-period-and-source-note", "required": true, "capacity": {"max_chars": 240}}
+  ],
+  "alignment_contract": {"grid_anchors": ["heatmap-and-ledger-top", "risk-marker-and-ledger-id", "condition-rail-left-edge"], "shared_baselines": ["severity-legend-and-ledger-header", "mitigation-and-condition-bottom"], "space_use": "The heatmap and residual-risk ledger occupy the full analytical body while approval conditions fill the lower or right rail without decorative whitespace.", "whitespace_reason": null},
+  "composition": {
+    "canvas_ratio": "16:9",
+    "reading_path": "assertion-title-to-severity-map-to-exposure-ledger-to-mitigation-to-approval-conditions",
+    "silhouette": "large-square-heatmap-beside-ranked-risk-ledger-over-full-width-condition-strip",
+    "visual_center": "highest-residual-risk-cluster-and-binding-condition",
+    "connection_form": "numbered-risk-markers-linked-to-ranked-ledger-and-threshold-gates",
+    "primary_area_share": 0.68,
+    "secondary_area_share": 0.32,
+    "layout_rules": ["use-one-common-5x5-scale", "separate-inherent-and-residual-risk", "map-every-marker-to-one-ledger-row", "reserve-red-for-high-residual-risk-or-pause", "fill-body-before-reducing-font"]
+  },
+  "density_budget": {"mode": "finance-dense", "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980}, "quantified_facts": {"min": 14, "target": 28}, "min_supporting_zones": 3, "content_occupancy": {"min": 0.8, "max": 0.91}, "typography": {"title_single_line_preferred": true, "risk_label_min_px_at_1600x900": 14, "ledger_body_min_px_at_1600x900": 14, "footnote_min_px_at_1600x900": 10}},
+  "financial_integrity_gates": [
+    {"gate_id": "score-range", "rule": "Every probability and impact score is an integer on the declared scale and maps to exactly one heatmap cell."},
+    {"gate_id": "severity-tieout", "rule": "Inherent and residual severity are recalculated from the declared scoring rule and threshold bands."},
+    {"gate_id": "risk-evidence", "rule": "Every risk has evidence for its probability and impact scores rather than a label-only rating."},
+    {"gate_id": "owner-mitigation-coverage", "rule": "Every material risk has an accountable owner, mitigation action, deadline and expected residual score."},
+    {"gate_id": "exposure-period-unit", "rule": "Quantified exposures use the declared period, currency and unit; unknown exposure is not displayed as zero."},
+    {"gate_id": "decision-condition-testable", "rule": "Every approval, pause or escalation condition declares metric, operator, threshold, owner and consequence."},
+    {"gate_id": "source-traceability", "rule": "Scores, exposures, mitigations and thresholds cite declared source IDs."}
+  ],
+  "fallbacks": [
+    {"condition": "issue-closure-primary", "recipe_id": "issue-impact-resolution-ledger"},
+    {"condition": "audit-evidence-perimeter-primary", "recipe_id": "audit-scope-evidence-closure"},
+    {"condition": "scores-lack-evidence", "recipe_id": "pause-for-risk-scoring"}
+  ],
+  "diversity_signature": {"silhouette": "square-heatmap-beside-ranked-ledger", "reading_path": "severity-map-to-residual-exposure-to-decision-gate", "hero_evidence": "probability-impact-heatmap-with-numbered-risks", "visual_center": "high-residual-risk-cluster", "connection_form": "number-marker-to-ledger-and-condition-links"},
+  "qa_checks": ["risk-markers-do-not-overlap", "axes-scale-and-severity-legend-are-visible", "every-marker-matches-one-ledger-row", "risk-ledger-text-is-centered-and-readable", "decision-conditions-show-metric-threshold-owner-and-consequence", "body-height-is-used-without-an-empty-bottom-band"]
+}

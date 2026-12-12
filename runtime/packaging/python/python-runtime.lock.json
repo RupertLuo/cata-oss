@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "distribution": "astral-sh/python-build-standalone",
+  "pythonVersion": "3.12.13",
+  "releaseTag": "20260807",
+  "pypiIndexUrl": "https://pypi.tuna.tsinghua.edu.cn/simple/",
+  "platforms": {
+    "windows-x64": {
+      "asset": {
+        "name": "cpython-3.12.13+20260807-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "url": "https://mirrors.aliyun.com/github/releases/astral-sh/python-build-standalone/20260807/cpython-3.12.13%2B20260807-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "length": 21962247,
+        "sha256": "18bcc65b17921806b72cdc88bcf000bf67a2c99a8fc381fe1629f2b9ba56858d"
+      },
+      "executable": "python.exe",
+      "requirements": "skills/documents/runtime-requirements-windows-x64.lock.txt",
+      "requirementsSha256": "c99f6d38efe1a30147da3db54f456e4854fb4525500e66d3b3f1e1d1f3066a93"
+    },
+    "darwin-arm64": {
+      "asset": {
+        "name": "cpython-3.12.13+20260807-aarch64-apple-darwin-install_only_stripped.tar.gz",
+        "url": "https://mirrors.aliyun.com/github/releases/astral-sh/python-build-standalone/20260807/cpython-3.12.13%2B20260807-aarch64-apple-darwin-install_only_stripped.tar.gz",
+        "length": 25008370,
+        "sha256": "25baa97c65b3f0aa90e21131b4f9e80aef8899e8144006db8a9d2c1ab9e807e3"
+      },
+      "executable": "bin/python3",
+      "requirements": "skills/documents/runtime-requirements-darwin-arm64.lock.txt",
+      "requirementsSha256": "005443ae4192526ee9a099c9772ba922a81ae7963098b6b924c4699a3bd13459"
+    },
+    "darwin-x64": {
+      "asset": {
+        "name": "cpython-3.12.13+20260807-x86_64-apple-darwin-install_only_stripped.tar.gz",
+        "url": "https://mirrors.aliyun.com/github/releases/astral-sh/python-build-standalone/20260807/cpython-3.12.13%2B20260807-x86_64-apple-darwin-install_only_stripped.tar.gz",
+        "length": 24688662,
+        "sha256": "127053f1736f721e391ddb46f07585d05756e15bb8d757d3bbc0519738998ba1"
+      },
+      "executable": "bin/python3",
+      "requirements": "skills/documents/runtime-requirements-darwin-x64.lock.txt",
+      "requirementsSha256": "a849c63aad6a8d1acc791bd59f880ca68ccb1c6c9b2a71773b5c71e3fbdfad38"
+    }
+  }
+}

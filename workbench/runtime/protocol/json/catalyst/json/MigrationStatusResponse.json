@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MigrationStatusResponse",
+  "type": "object",
+  "required": [
+    "items",
+    "sourceAvailable",
+    "state"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/MigrationItemSnapshot"
+      }
+    },
+    "sourceAvailable": {
+      "type": "boolean"
+    },
+    "state": {
+      "$ref": "#/definitions/MigrationRunStateSnapshot"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "MigrationItemSnapshot": {
+      "type": "object",
+      "required": [
+        "action",
+        "entityKind",
+        "importKey"
+      ],
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "entityKind": {
+          "type": "string"
+        },
+        "importKey": {
+          "type": "string"
+        },
+        "reasonCode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "targetId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "MigrationRunStateSnapshot": {
+      "type": "string",
+      "enum": [
+        "notStarted",
+        "analyzing",
+        "importing",
+        "verifying",
+        "completed",
+        "completedWithSkips",
+        "failedRecoverable",
+        "failedTerminal"
+      ]
+    }
+  }
+}

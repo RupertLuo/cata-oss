@@ -1,0 +1,761 @@
+/* Boundary: Workbench Renderer settings presentation only. */
+
+/* 设置页 —— Codex 分组卡片:每个 section = 带边框卡片(标题栏 + 行,行间分隔线,控件右对齐)。
+   对应设计稿 design-explorations/catalyst-ui/page-settings.html 的 .set-group / .set-row。 */
+
+.settings-page {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: 28px clamp(24px, 5vw, 72px) 56px;
+  overflow: auto;
+  background: var(--cw-canvas);
+}
+
+.settings-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cw-space-3);
+  padding: var(--cw-space-5) clamp(24px, 5vw, 72px) var(--cw-space-4);
+  border-bottom: 1px solid var(--cw-border);
+}
+
+.settings-header h1,
+.settings-header p {
+  margin: 0;
+}
+
+.settings-header h1 {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.settings-header p,
+.settings-muted {
+  color: var(--cw-text-muted);
+}
+
+.settings-header > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-sections {
+  width: min(100%, 760px);
+  padding: var(--cw-space-5) clamp(24px, 5vw, 72px) 96px;
+  margin: 0 auto;
+  overflow: auto;
+}
+
+/* section = 分组卡片(不裁剪,否则下拉浮层/内容被切掉;圆角靠标题栏上圆角 + 卡片圆角) */
+.settings-section {
+  margin-bottom: 22px;
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-lg);
+}
+
+.settings-section > header {
+  padding: 11px 16px;
+  background: var(--cw-surface-subtle);
+  border-bottom: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-lg) var(--cw-radius-lg) 0 0;
+}
+
+.settings-section > header h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.settings-section > header p {
+  margin: 3px 0 0;
+  color: var(--cw-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* fields = 行容器,行间分隔线 */
+.settings-fields {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-fields > * {
+  padding: 13px 16px;
+}
+
+.settings-fields > * + * {
+  border-top: 1px solid var(--cw-border);
+}
+
+/* 带标签的行:文字在左(flex:1),控件在右 */
+.settings-fields > label:not(.settings-check-row, .settings-danger-confirm) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.settings-fields > label:not(.settings-check-row, .settings-danger-confirm) > span:first-child {
+  flex: 1 1 auto;
+  min-width: 84px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+/* 提示音行:标签+下拉占满左侧,试听按钮贴右 */
+.settings-sound-row {
+  display: flex;
+  align-items: center;
+  gap: var(--cw-space-2);
+}
+
+.settings-sound-row > label {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  gap: 16px;
+}
+
+.settings-sound-row > label > span:first-child {
+  flex: 1 1 auto;
+  min-width: 84px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.settings-sound-preview {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+/* 下拉控件固定宽度(覆盖基础 width:100%),不再把 label 挤成竖排 */
+.settings-fields .catalyst-select {
+  flex: none;
+  width: 260px;
+  max-width: 56%;
+  min-width: 0;
+}
+
+.settings-fields .catalyst-select-trigger {
+  min-height: 34px;
+  background: var(--cw-canvas);
+}
+
+/* 主题选择:2 张带调色板预览的卡,占整行 */
+.theme-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cw-space-2);
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.theme-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  padding: 9px;
+  cursor: pointer;
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-sm);
+}
+
+.theme-card:hover {
+  background: var(--cw-hover, color-mix(in srgb, var(--cw-accent) 4%, var(--cw-surface)));
+  border-color: var(--cw-border-strong);
+}
+
+.theme-card[data-selected="true"] {
+  border-color: var(--cw-accent);
+  box-shadow: inset 0 0 0 1px var(--cw-accent);
+}
+
+.theme-card input,
+.theme-card-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.theme-card:has(input:focus-visible),
+.theme-card:has(.theme-card-radio:focus-visible) {
+  outline: 3px solid var(--cw-focus-ring);
+  outline-offset: 2px;
+}
+
+.theme-card-palette {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 24px;
+  overflow: hidden;
+  border: 1px solid var(--cw-border);
+  border-radius: 6px;
+}
+
+.theme-card strong {
+  font-size: 13px;
+}
+
+.theme-card small {
+  min-height: 30px;
+  overflow: hidden;
+  color: var(--cw-text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* 勾选行(显示推理过程等):勾选框在左,文字在右 */
+.settings-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+/* transitions.dev toggle —— 把原生勾选框样式成开关,拇指用 bounce 缓动位移 */
+.settings-check-row input[type="checkbox"] {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  cursor: pointer;
+  background: var(--cw-surface-muted);
+  border-radius: 999px;
+  appearance: none;
+  transition: background-color var(--duration-fast) var(--ease-smooth-out);
+}
+
+.settings-check-row input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--cw-canvas);
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 22%);
+  translate: 0 0;
+  transition: translate var(--toggle-dur) var(--toggle-ease);
+}
+
+.settings-check-row input[type="checkbox"]:checked {
+  background: var(--cw-accent);
+}
+
+.settings-check-row input[type="checkbox"]:checked::before {
+  translate: 14px 0;
+}
+
+.settings-check-row input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--cw-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-check-row input[type="checkbox"]::before {
+    transition: none;
+  }
+}
+
+.settings-danger-confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cw-warning);
+  font-size: 13px;
+}
+
+/* Runtime 与诊断 */
+.settings-runtime-row,
+.settings-runtime-summary {
+  display: grid;
+  justify-items: start;
+  gap: var(--cw-space-2);
+}
+
+.settings-diagnostic-exports {
+  display: grid;
+  padding: 0 !important;
+}
+
+.settings-diagnostic-export-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--cw-space-3);
+  padding: 13px 16px;
+}
+
+.settings-diagnostic-export-row + .settings-diagnostic-export-row {
+  border-top: 1px solid var(--cw-border);
+}
+
+.settings-diagnostic-export-row > span {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.settings-diagnostic-export-row strong {
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.settings-diagnostic-export-row small {
+  color: var(--cw-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.settings-diagnostic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cw-space-2);
+}
+
+.settings-diagnostic-actions > button {
+  justify-content: center;
+}
+
+.settings-diagnostic-actions > small {
+  flex-basis: 100%;
+}
+
+.settings-diagnostic-exports > [role="status"] {
+  padding: 10px 16px;
+  border-top: 1px solid var(--cw-border);
+  font-size: 12px;
+}
+
+.settings-diagnostic-exports > p,
+.settings-diagnostic-exports > .error-notice-group {
+  margin: 0;
+  padding: 10px 16px;
+}
+
+.settings-migration-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cw-space-2);
+}
+
+.settings-primary-button:disabled {
+  opacity: 1;
+}
+
+.settings-runtime-summary span,
+.settings-runtime-summary li {
+  color: var(--cw-text-muted);
+  font-family: var(--cw-font-mono);
+  font-size: 12px;
+}
+
+.settings-runtime-summary ul {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.settings-runtime-summary li[data-status="fail"] {
+  color: var(--cw-danger);
+}
+
+.settings-indeterminate-progress {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  background: var(--cw-surface-subtle);
+  border-radius: 999px;
+}
+
+.settings-indeterminate-progress > span {
+  position: absolute;
+  inset-block: 0;
+  width: 38%;
+  background: var(--cw-accent);
+  border-radius: inherit;
+  animation: settings-data-root-progress 1.2s ease-in-out infinite;
+}
+
+.settings-data-root-complete > strong {
+  color: var(--cw-success);
+}
+
+@keyframes settings-data-root-progress {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(275%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-indeterminate-progress > span {
+    width: 100%;
+    animation: none;
+  }
+}
+
+.settings-error {
+  padding: var(--cw-space-3) clamp(24px, 5vw, 72px);
+  color: var(--cw-danger);
+  background: color-mix(in srgb, var(--cw-danger) 7%, var(--cw-canvas));
+  border-bottom: 1px solid color-mix(in srgb, var(--cw-danger) 20%, var(--cw-border));
+}
+
+.settings-loading {
+  padding: var(--cw-space-5);
+  color: var(--cw-text-muted);
+}
+
+.settings-footer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--cw-space-3) clamp(24px, 5vw, 72px);
+  background: color-mix(in srgb, var(--cw-canvas) 92%, transparent);
+  border-top: 1px solid var(--cw-border);
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 620px) {
+  .theme-picker {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* Provider credentials route */
+.settings-page-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+  max-width: 1040px;
+  margin: 0 auto 28px;
+}
+
+.settings-page-header h1,
+.settings-page-header p,
+.provider-section h2,
+.provider-card h3,
+.provider-card p {
+  margin: 0;
+}
+
+.settings-page-header h1 {
+  font-size: 22px;
+}
+
+.settings-page-header p,
+.provider-card small,
+.provider-readonly,
+.provider-models {
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+
+.settings-page-header > button:last-child,
+.provider-actions button,
+.settings-dialog-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  cursor: pointer;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: var(--cw-radius-sm);
+}
+
+.provider-section {
+  max-width: 1040px;
+  margin: 0 auto 30px;
+}
+
+.provider-section h2 {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.provider-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.provider-card {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  background: var(--cw-surface-subtle);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-md);
+}
+
+.provider-card > header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.provider-card h3 {
+  font-size: 14px;
+}
+
+.credential-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  color: var(--cw-text-muted);
+  font-size: 11px;
+}
+
+.credential-status.is-verified,
+.credential-status.is-managed,
+.credential-status.is-environmentOverride {
+  color: var(--cw-success);
+}
+
+.credential-status.is-unverified {
+  color: var(--cw-warning);
+}
+
+.provider-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings-safe-error {
+  max-width: 1040px;
+  padding: 10px 12px;
+  margin: 0 auto 18px;
+  color: var(--cw-danger);
+  background: color-mix(in srgb, var(--cw-danger) 7%, var(--cw-canvas));
+  border: 1px solid color-mix(in srgb, var(--cw-danger) 20%, var(--cw-border));
+  border-radius: var(--cw-radius-sm);
+}
+
+.settings-dialog-backdrop {
+  position: fixed;
+  z-index: var(--catalyst-z-dialog);
+  inset: 0;
+  display: grid;
+  padding: 24px;
+  background: rgb(0 0 0 / 28%);
+  place-items: center;
+}
+
+.settings-dialog {
+  width: min(100%, 540px);
+  padding: 22px;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: var(--cw-radius-lg);
+  box-shadow: var(--cw-shadow-float);
+}
+
+.provider-endpoint-meta {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--cw-surface-subtle);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-sm);
+}
+
+.provider-endpoint-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.provider-endpoint-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cw-text-muted);
+  background: var(--cw-surface-muted);
+  border-radius: 999px;
+}
+
+.provider-endpoint-badge.is-custom {
+  color: var(--cw-accent);
+  background: color-mix(in srgb, var(--cw-accent) 12%, var(--cw-surface));
+}
+
+.provider-endpoint-url {
+  font-size: 12px;
+  color: var(--cw-text);
+  word-break: break-all;
+}
+
+.provider-protocol-hint {
+  line-height: 1.5;
+}
+
+.credential-mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  background: var(--cw-surface-subtle);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-sm);
+}
+
+.credential-mode-option {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--cw-radius-sm) - 2px);
+}
+
+.credential-mode-option.is-active {
+  color: var(--cw-text);
+  background: var(--cw-canvas);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+.credential-protocol-note {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--cw-text-muted);
+  background: var(--cw-surface-subtle);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-sm);
+}
+
+.credential-protocol-note strong {
+  color: var(--cw-text);
+  font-size: 12px;
+}
+
+.credential-protocol-note ul {
+  display: grid;
+  gap: 4px;
+  padding-left: 16px;
+  margin: 0;
+}
+
+.credential-protocol-note code {
+  padding: 1px 4px;
+  font-size: 11px;
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+.credential-field-error {
+  color: var(--cw-danger);
+  font-size: 11.5px;
+}
+
+.settings-dialog form,
+.settings-dialog label {
+  display: grid;
+  gap: 12px;
+}
+
+.settings-dialog h2,
+.settings-dialog p {
+  margin: 0;
+}
+
+.settings-dialog input {
+  height: 38px;
+  padding: 0 10px;
+  color: var(--cw-text);
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: var(--cw-radius-sm);
+  outline: 0;
+}
+
+.settings-dialog input:focus {
+  border-color: var(--cw-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cw-accent) 14%, transparent);
+}
+
+.settings-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.settings-update-preferences {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+:root[data-theme^="catalyst"] .provider-card {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-lg);
+}
+
+:root[data-theme^="catalyst"] .credential-status {
+  background: var(--cw-surface-muted);
+  border-radius: 999px;
+}
+
+:root[data-theme^="catalyst"] .credential-status.is-verified {
+  color: var(--cw-success);
+  background: color-mix(in srgb, var(--cw-success) 12%, var(--cw-surface));
+}
+
+:root[data-theme^="catalyst"] .credential-status.is-unverified {
+  color: var(--cw-warning);
+  background: color-mix(in srgb, var(--cw-warning) 12%, var(--cw-surface));
+}
+
+:root[data-theme^="catalyst"] .provider-readonly {
+  background: var(--cw-surface-subtle);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-sm);
+}

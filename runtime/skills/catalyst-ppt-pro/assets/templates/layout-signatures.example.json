@@ -1,0 +1,24 @@
+{
+  "schema": "catalyst.layout-signatures.v1",
+  "boundary": "Standalone Skill planning template; contains no customer content or Catalyst product state.",
+  "pages": [
+    {
+      "page": "P03",
+      "family": "thesis-spine-evidence-staircase",
+      "silhouette": "left-spine-with-stepped-evidence",
+      "reading_path": "top-left-to-bottom-right",
+      "hero_evidence": "evidence-staircase",
+      "visual_center": "center-left",
+      "connection_form": "ascending-steps"
+    },
+    {
+      "page": "P04",
+      "family": "full-width-analysis-matrix",
+      "silhouette": "single-wide-matrix",
+      "reading_path": "row-scan-then-column-compare",
+      "hero_evidence": "comparison-matrix",
+      "visual_center": "center",
+      "connection_form": "shared-coordinate-grid"
+    }
+  ]
+}

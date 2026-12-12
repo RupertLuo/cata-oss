@@ -1,0 +1,25 @@
+{
+  "credits": 1,
+  "searchParameters": {
+    "q": "public example",
+    "scope": "webpage",
+    "size": 1,
+    "searchFile": false,
+    "includeSummary": true,
+    "conciseSnippet": true,
+    "format": "json"
+  },
+  "webpages": [
+    {
+      "title": "Example Domain",
+      "link": "https://example.com/",
+      "score": "1.0",
+      "snippet": "A deterministic public example.",
+      "position": 1,
+      "date": "2026-01-01",
+      "futureField": "ignored"
+    }
+  ],
+  "total": 1,
+  "futureEnvelopeField": true
+}

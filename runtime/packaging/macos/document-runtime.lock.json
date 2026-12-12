@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "platform": "macos",
+  "node": {
+    "version": "24.14.0",
+    "arm64": {
+      "url": "https://nodejs.org/dist/v24.14.0/node-v24.14.0-darwin-arm64.tar.gz",
+      "sha256": "a1a54f46a750d2523d628d924aab61758a51c9dad3e0238beb14141be9615dd3",
+      "archive_root": "node-v24.14.0-darwin-arm64"
+    },
+    "x64": {
+      "url": "https://nodejs.org/dist/v24.14.0/node-v24.14.0-darwin-x64.tar.gz",
+      "sha256": "f2879eb810e25993a0578e5d878930266fd2eafcffe9f2839b3d8db354d4879e",
+      "archive_root": "node-v24.14.0-darwin-x64"
+    }
+  },
+  "pandoc": {
+    "version": "3.10",
+    "arm64": {
+      "url": "https://github.com/jgm/pandoc/releases/download/3.10/pandoc-3.10-arm64-macOS.zip",
+      "sha256": "d9cad01d96ae774a0dc8c8c45bb1ad3e4c5ff2cc2e24f45958f5f9b7974aee34",
+      "archive_root": "pandoc-3.10-arm64"
+    },
+    "x64": {
+      "url": "https://github.com/jgm/pandoc/releases/download/3.10/pandoc-3.10-x86_64-macOS.zip",
+      "sha256": "6334f4d9af7c9e37e761dfad56fa5507685f6d29724ebf31c4be6d5c654a3161",
+      "archive_root": "pandoc-3.10-x86_64"
+    },
+    "license_url": "https://raw.githubusercontent.com/jgm/pandoc/3.10/COPYING.md",
+    "license_sha256": "9d56cac92294e206af026a5502bee0fed77200b08b51ec28aa63c9efda4dcfdd",
+    "copyright_url": "https://raw.githubusercontent.com/jgm/pandoc/3.10/COPYRIGHT",
+    "copyright_sha256": "842e33ef01625e93f85bebb8bac83aa570186b7aa77a09971257cc29f8f60740"
+  }
+}

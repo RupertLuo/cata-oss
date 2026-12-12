@@ -1,0 +1,28 @@
+{
+  "kind": "ordinary Issue 75 cross-skill revision history",
+  "paper_batch": 1,
+  "paper_round": 2,
+  "external_round": 1,
+  "external_round_started_from": "actual-cross-skill-initial.md",
+  "manuscript_before": "../../academic-paper/examples/composition-writing-fixture/mixed-manuscript-v3-before-issue75.md",
+  "manuscript_after": "../../academic-paper/examples/composition-writing-fixture/mixed-manuscript-v3.md",
+  "invalidated_by": "external-coherence-01 and external-r2-01",
+  "findings": [
+    {
+      "id": "external-coherence-01",
+      "before": "Figures, when produced in the next visual stage",
+      "after": "Figures 1–12 retain their source tables, units and scenario labels",
+      "opinion": "cross-skill-opinions/initial-coherence.md",
+      "recheck": "actual_coherence",
+      "status": "closed"
+    },
+    {
+      "id": "external-r2-01",
+      "before": "1,707.10 USD/account",
+      "after": "1,707.14 USD/account",
+      "opinion": "cross-skill-opinions/initial-r2.md",
+      "recheck": "actual_r2",
+      "status": "closed"
+    }
+  ]
+}

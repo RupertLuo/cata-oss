@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TurnPresentationSnapshot",
+  "type": "object",
+  "required": [
+    "profile",
+    "selectedSkills",
+    "turnId",
+    "visibleSkills"
+  ],
+  "properties": {
+    "profile": {
+      "$ref": "#/definitions/TurnPresentationProfileSnapshot"
+    },
+    "selectedSkills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/TurnPresentationSelectedSkillSnapshot"
+      }
+    },
+    "turnId": {
+      "type": "string"
+    },
+    "visibleSkills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/TurnPresentationVisibleSkillSnapshot"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "TurnPresentationProfileSnapshot": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "default"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "TurnPresentationSelectedSkillSnapshot": {
+      "type": "object",
+      "required": [
+        "displayName",
+        "id",
+        "source",
+        "version"
+      ],
+      "properties": {
+        "displayName": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/definitions/TurnPresentationSkillSourceSnapshot"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TurnPresentationSkillSourceSnapshot": {
+      "type": "string",
+      "enum": [
+        "explicit",
+        "quickStart",
+        "legacy"
+      ]
+    },
+    "TurnPresentationVisibleSkillSnapshot": {
+      "type": "object",
+      "required": [
+        "displayName",
+        "id",
+        "version"
+      ],
+      "properties": {
+        "displayName": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

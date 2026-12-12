@@ -1,0 +1,18 @@
+# Boundary: Catalyst private-Skill packaging metadata for dd-meeting-prep; the synchronized Skill body remains authoritative.
+schema_version = 2
+skill_id = "dd-meeting-prep"
+version = "1.1.0"
+required_capability = "skill.dd-meeting-prep"
+dependencies = []
+
+[runtime]
+files = [
+  "agents/openai.yaml",
+  "assets/documents-profile.json",
+  "assets/docx-profile.yaml",
+  "examples/format-fixture.md",
+  "references/professional-safeguards-and-scope.md",
+  "references/question-card-design.md",
+  "references/source-status-and-failure.md",
+  "references/word_delivery_format.md",
+]

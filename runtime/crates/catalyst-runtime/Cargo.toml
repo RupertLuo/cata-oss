@@ -1,0 +1,85 @@
+[package]
+name = "catalyst-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+default = []
+test-support = ["dep:tempfile"]
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp"] }
+bytes = "1"
+catalyst-auth-client = { path = "../catalyst-auth-client" }
+catalyst-auth-protocol = { path = "../catalyst-auth-protocol" }
+catalyst-anthropic-adapter = { path = "../catalyst-anthropic-adapter" }
+catalyst-app-server-protocol = { path = "../catalyst-app-server-protocol" }
+catalyst-credentials = { path = "../catalyst-credentials", features = ["test-support"] }
+catalyst-document-runtime = { path = "../catalyst-document-runtime" }
+catalyst-private-skills = { path = "../catalyst-private-skills" }
+catalyst-provider-core = { path = "../catalyst-provider-core" }
+catalyst-providers = { path = "../catalyst-providers" }
+catalyst-tool-browser = { path = "../catalyst-tool-browser" }
+catalyst-tool-image-gen = { path = "../catalyst-tool-image-gen" }
+catalyst-tool-market-data = { path = "../catalyst-tool-market-data" }
+catalyst-tool-search = { path = "../catalyst-tool-search" }
+chrono = { version = "0.4", features = ["serde"] }
+chacha20poly1305 = "0.10"
+dirs = "6"
+ed25519-dalek = "2"
+codex-api = { path = "../../../codex/codex-rs/codex-api" }
+codex-client = { path = "../../../codex/codex-rs/codex-client" }
+codex-core = { path = "../../../codex/codex-rs/core" }
+codex-exec-server = { path = "../../../codex/codex-rs/exec-server" }
+codex-extension-api = { path = "../../../codex/codex-rs/ext/extension-api" }
+codex-keyring-store = { path = "../../../codex/codex-rs/keyring-store" }
+codex-login = { path = "../../../codex/codex-rs/login" }
+codex-model-provider-info = { path = "../../../codex/codex-rs/model-provider-info" }
+codex-protocol = { path = "../../../codex/codex-rs/protocol" }
+codex-skills-extension = { path = "../../../codex/codex-rs/ext/skills" }
+codex-thread-store = { path = "../../../codex/codex-rs/thread-store" }
+codex-utils-sensitive-string = { path = "../../../codex/codex-rs/utils/sensitive-string" }
+codex-tools = { path = "../../../codex/codex-rs/tools" }
+codex-utils-absolute-path = { path = "../../../codex/codex-rs/utils/absolute-path" }
+codex-utils-image = { path = "../../../codex/codex-rs/utils/image" }
+codex-utils-path-uri = { path = "../../../codex/codex-rs/utils/path-uri" }
+futures = "0.3"
+getrandom = "0.3"
+http = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+schemars = "0.8.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+secrecy = "0.10"
+semver = "1"
+sha2 = "0.10"
+tempfile = { version = "3", optional = true }
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "sync"] }
+toml = "0.9"
+tracing = "0.1"
+url = "2"
+zeroize = "1.8"
+
+[target.'cfg(windows)'.dependencies]
+# codex-utils-pty returns a winapi HANDLE as std's RawHandle. Codex's standalone
+# lockfile enables winapi/std transitively through serial2 0.2.33; Catalyst's
+# serial2 0.2.37 resolution does not, so make that required feature explicit.
+winapi = { version = "0.3.9", features = ["std"] }
+
+[dev-dependencies]
+codex-otel = { path = "../../../codex/codex-rs/otel" }
+codex-rollout-trace = { path = "../../../codex/codex-rs/rollout-trace" }
+codex-utils-output-truncation = { path = "../../../codex/codex-rs/utils/output-truncation" }
+ed25519-dalek = "2"
+hex = "0.4"
+pretty_assertions = "1"
+semver = "1"
+serde_yaml = "0.9"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "net", "rt"] }
+wiremock = "0.6"

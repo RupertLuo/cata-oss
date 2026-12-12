@@ -1,0 +1,42 @@
+//! Shared wire types for Catalyst online authorization.
+
+mod error;
+mod product_telemetry;
+mod types;
+mod update;
+mod usage;
+
+pub use error::AuthErrorCode;
+pub use error::ErrorResponse;
+pub use product_telemetry::*;
+pub use types::AccessState;
+pub use types::AccountRole;
+pub use types::AuthAuthority;
+pub use types::CapabilitiesResponse;
+pub use types::DeviceStatus;
+pub use types::DeviceSummary;
+pub use types::DevicesResponse;
+pub use types::LoginRequest;
+pub use types::LoginResponse;
+pub use types::ManagedCredentialEntry;
+pub use types::ManagedCredentialsRequest;
+pub use types::ManagedCredentialsResponse;
+pub use types::PasswordResetCompleteRequest;
+pub use types::PasswordResetStartRequest;
+pub use types::QuotaBalance;
+pub use types::QuotaResponse;
+pub use types::RedeemRequest;
+pub use types::RedeemResponse;
+pub use types::RegisterRequest;
+pub use types::RegistrationStartRequest;
+pub use types::RegistrationVerifyRequest;
+pub use types::SkillDataKeyResponse;
+pub use types::SkillKeyDelivery;
+pub use types::SkillKeyRequest;
+pub use types::SkillKeyResponse;
+pub use types::SuccessResponse;
+pub use types::UserSummary;
+pub use types::VerifyRequest;
+pub use types::VerifyResponse;
+pub use update::*;
+pub use usage::*;

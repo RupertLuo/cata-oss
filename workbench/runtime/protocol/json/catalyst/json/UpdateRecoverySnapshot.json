@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UpdateRecoverySnapshot",
+  "type": "object",
+  "required": [
+    "occurredAt",
+    "outcome",
+    "releaseId",
+    "version"
+  ],
+  "properties": {
+    "occurredAt": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "outcome": {
+      "$ref": "#/definitions/UpdateRecoveryOutcome"
+    },
+    "releaseId": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "UpdateRecoveryOutcome": {
+      "type": "string",
+      "enum": [
+        "committed",
+        "rolledBack"
+      ]
+    }
+  }
+}

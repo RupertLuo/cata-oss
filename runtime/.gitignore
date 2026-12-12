@@ -1,0 +1,40 @@
+# Rust and local build output
+/target/
+/.cargo/config.toml
+/.worktrees/
+
+# Application and script build output
+**/node_modules/
+/apps/catalyst-desktop/dist/
+/apps/catalyst-desktop/release/
+/skills/render-docx/node_modules/
+/graphify-out/
+/kellen-local/
+
+# Test, coverage, and diagnostic output
+**/coverage/
+**/playwright-report/
+**/test-results/
+*.log
+
+# Local development state and planning material
+/.planning/
+/.superpowers/
+/.codex/
+
+# IDE and operating-system files
+/.idea/
+.DS_Store
+
+# Local AI configuration and overrides
+/AGENTS.override.md
+/opencode.jsonc
+/.claude/settings.local.json
+/.claude/worktrees/
+
+# Credentials and language-tool caches
+credential.txt
+__pycache__/
+*.pyc
+*.pyo
+*.pyd

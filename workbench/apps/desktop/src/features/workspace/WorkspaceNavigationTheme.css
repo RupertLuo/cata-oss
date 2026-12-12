@@ -1,0 +1,28 @@
+/* Boundary: Catalyst-theme treatment for WorkspaceNavigation. */
+
+:root[data-theme^="catalyst"] .thread-row,
+:root[data-theme^="catalyst"] .conversation-group-row,
+:root[data-theme^="catalyst"] .project-row {
+  border-radius: var(--cw-radius-sm);
+}
+
+:root[data-theme^="catalyst"] .thread-move,
+:root[data-theme^="catalyst"] .group-action-button {
+  opacity: 0;
+  transition: opacity var(--cw-snap), background-color var(--cw-snap);
+}
+
+:root[data-theme^="catalyst"] .thread-row:hover .thread-move,
+:root[data-theme^="catalyst"] .conversation-group-row:hover .group-action-button,
+:root[data-theme^="catalyst"] .project-tree-group:hover .group-action-button,
+:root[data-theme^="catalyst"] .project-tree-label:hover .group-action-button,
+:root[data-theme^="catalyst"] .thread-move:focus-visible,
+:root[data-theme^="catalyst"] .group-action-button:focus-visible,
+:root[data-theme^="catalyst"] .group-action-button[aria-expanded="true"] {
+  opacity: 1;
+}
+
+:root[data-theme^="catalyst"] .conversation-group-rail::before,
+:root[data-theme^="catalyst"] .conversation-group-item > .conversation-group-rail {
+  border-radius: 2px;
+}

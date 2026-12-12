@@ -1,0 +1,9 @@
+.product-titlebar {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+.product-titlebar :is(button, input, select, textarea) {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}

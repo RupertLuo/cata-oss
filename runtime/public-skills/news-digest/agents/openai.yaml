@@ -1,0 +1,6 @@
+interface:
+  display_name: "新闻日报"
+  short_description: "在普通对话中汇总今日订阅新闻和企业动态，按事件去重并标注来源"
+  default_prompt: "使用 $news-digest 汇总我今天订阅的新闻和关注企业动态。"
+policy:
+  allow_implicit_invocation: true

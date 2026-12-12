@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CapabilityExposureSnapshot",
+  "oneOf": [
+    {
+      "type": "string",
+      "enum": [
+        "internal"
+      ]
+    },
+    {
+      "description": "Offered to the user in the picker.",
+      "type": "string",
+      "enum": [
+        "user"
+      ]
+    },
+    {
+      "description": "Carried so the product surface that owns it can resolve and prewarm it by id, but offered to nobody: clients must leave it out of any list a user chooses from.",
+      "type": "string",
+      "enum": [
+        "reserved"
+      ]
+    }
+  ]
+}

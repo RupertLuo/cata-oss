@@ -1,0 +1,47 @@
+{
+  "schema": "catalyst.financial-model-map.v1",
+  "model_id": "project-atlas-transaction-bridge",
+  "as_of_date": "2026-07-20",
+  "currency": "CNY",
+  "unit": "RMB million",
+  "model_source": {
+    "location": "sources/project-atlas-model.xlsx",
+    "refreshed_at": "2026-07-20T18:00:00+08:00",
+    "source_ids": ["S-ATLAS-TERM", "S-ATLAS-MODEL", "S-ATLAS-CAPTABLE"]
+  },
+  "sign_convention": {
+    "debt": "positive_deduction",
+    "cash": "positive_addition",
+    "non_controlling_interest": "positive_deduction",
+    "investments": "positive_addition"
+  },
+  "rounding": {"mode": "half_up"},
+  "inputs": [
+    {"input_id": "source-debt", "label": "Acquisition debt", "value": 900, "fact_id": "F001", "fact_value_path": "/value", "source_ids": ["S-ATLAS-TERM"], "currency": "CNY", "unit": "RMB million", "period": "Closing"},
+    {"input_id": "source-sponsor", "label": "Sponsor equity", "value": 1100, "fact_id": "F002", "fact_value_path": "/value", "source_ids": ["S-ATLAS-TERM", "S-ATLAS-CAPTABLE"], "currency": "CNY", "unit": "RMB million", "period": "Closing"},
+    {"input_id": "source-rollover", "label": "Management rollover", "value": 400, "fact_id": "F003", "fact_value_path": "/value", "source_ids": ["S-ATLAS-CAPTABLE"], "currency": "CNY", "unit": "RMB million", "period": "Closing"},
+    {"input_id": "use-purchase", "label": "Purchase consideration", "value": 1900, "fact_id": "F004", "fact_value_path": "/value", "source_ids": ["S-ATLAS-TERM"], "currency": "CNY", "unit": "RMB million", "period": "Closing"},
+    {"input_id": "use-refinancing", "label": "Debt refinancing", "value": 320, "fact_id": "F005", "fact_value_path": "/value", "source_ids": ["S-ATLAS-MODEL"], "currency": "CNY", "unit": "RMB million", "period": "Closing"},
+    {"input_id": "use-fees", "label": "Fees and taxes", "value": 80, "fact_id": "F006", "fact_value_path": "/value", "source_ids": ["S-ATLAS-MODEL"], "currency": "CNY", "unit": "RMB million", "period": "Closing"},
+    {"input_id": "use-cash", "label": "Cash retained", "value": 100, "fact_id": "F007", "fact_value_path": "/value", "source_ids": ["S-ATLAS-MODEL"], "currency": "CNY", "unit": "RMB million", "period": "Closing"},
+    {"input_id": "enterprise-value", "label": "Enterprise value", "value": 4200, "fact_id": "F008", "fact_value_path": "/value", "source_ids": ["S-ATLAS-MODEL"], "currency": "CNY", "unit": "RMB million", "period": "2026E"},
+    {"input_id": "balance-sheet-cash", "label": "Cash", "value": 180, "fact_id": "F009", "fact_value_path": "/value", "source_ids": ["S-ATLAS-MODEL"], "currency": "CNY", "unit": "RMB million", "period": "2026E"},
+    {"input_id": "non-controlling-interest", "label": "Non-controlling interest", "value": 40, "fact_id": "F010", "fact_value_path": "/value", "source_ids": ["S-ATLAS-MODEL"], "currency": "CNY", "unit": "RMB million", "period": "2026E"},
+    {"input_id": "investments", "label": "Investments", "value": 60, "fact_id": "F011", "fact_value_path": "/value", "source_ids": ["S-ATLAS-MODEL"], "currency": "CNY", "unit": "RMB million", "period": "2026E"},
+    {"input_id": "equity-value", "label": "Equity value", "value": 3500, "fact_id": "F012", "fact_value_path": "/value", "source_ids": ["S-ATLAS-MODEL"], "currency": "CNY", "unit": "RMB million", "period": "2026E"},
+    {"input_id": "diluted-shares", "label": "Diluted shares", "value": 700, "fact_id": "F013", "fact_value_path": "/value", "source_ids": ["S-ATLAS-CAPTABLE"], "currency": "N/A", "unit": "million shares", "period": "2026E"},
+    {"input_id": "revenue-start", "label": "Revenue start", "value": 620, "fact_id": "F014", "fact_value_path": "/value", "source_ids": ["S-ATLAS-MODEL"], "currency": "CNY", "unit": "RMB million", "period": "2025A"},
+    {"input_id": "revenue-end", "label": "Revenue end", "value": 1720, "fact_id": "F015", "fact_value_path": "/value", "source_ids": ["S-ATLAS-MODEL"], "currency": "CNY", "unit": "RMB million", "period": "2029E"},
+    {"input_id": "total-funding", "label": "Total funding", "value": 2400, "fact_id": "F016", "fact_value_path": "/value", "source_ids": ["S-ATLAS-TERM", "S-ATLAS-MODEL"], "currency": "CNY", "unit": "RMB million", "period": "Closing"}
+  ],
+  "checks": [
+    {"check_id": "sources-total", "operation": "sum", "formula": "900 + 1,100 + 400", "input_ids": ["source-debt", "source-sponsor", "source-rollover"], "expected": 2400.0, "actual": 2400.0, "actual_input_id": "total-funding", "display_decimals": 1, "tolerance": {"absolute": 0.05, "relative": 0}, "critical": true, "status": "passed"},
+    {"check_id": "uses-total", "operation": "sum", "formula": "1,900 + 320 + 80 + 100", "input_ids": ["use-purchase", "use-refinancing", "use-fees", "use-cash"], "expected": 2400.0, "actual": 2400.0, "actual_input_id": "total-funding", "display_decimals": 1, "tolerance": {"absolute": 0.05, "relative": 0}, "critical": true, "status": "passed"},
+    {"check_id": "funding-gap", "operation": "balance", "formula": "Sources total - Uses total", "groups": {"sources": ["source-debt", "source-sponsor", "source-rollover"], "uses": ["use-purchase", "use-refinancing", "use-fees", "use-cash"]}, "expected": 0.0, "actual": 0.0, "display_decimals": 1, "tolerance": {"absolute": 0.05, "relative": 0}, "critical": true, "status": "passed"},
+    {"check_id": "net-debt", "operation": "difference", "formula": "Debt - Cash", "input_ids": ["source-debt", "balance-sheet-cash"], "expected": 720.0, "actual": 720.0, "display_decimals": 1, "tolerance": {"absolute": 0.05, "relative": 0}, "critical": true, "status": "passed"},
+    {"check_id": "equity-value-bridge", "operation": "ev_to_equity", "formula": "EV - Debt + Cash - NCI + Investments", "roles": {"enterprise_value": "enterprise-value", "debt": "source-debt", "cash": "balance-sheet-cash", "non_controlling_interest": "non-controlling-interest", "investments": "investments"}, "expected": 3500.0, "actual": 3500.0, "actual_input_id": "equity-value", "display_decimals": 1, "tolerance": {"absolute": 0.05, "relative": 0}, "critical": true, "status": "passed"},
+    {"check_id": "equity-value-per-share", "operation": "per_share", "formula": "Equity value / Diluted shares", "roles": {"equity_value": "equity-value", "diluted_shares": "diluted-shares"}, "expected": 5.00, "actual": 5.00, "display_decimals": 2, "tolerance": {"absolute": 0.005, "relative": 0}, "critical": true, "status": "passed"},
+    {"check_id": "debt-share-of-funding", "operation": "ratio", "formula": "Acquisition debt / Total funding", "input_ids": ["source-debt", "total-funding"], "expected": 0.375, "actual": 0.375, "display_decimals": 3, "tolerance": {"absolute": 0.0005, "relative": 0}, "critical": false, "status": "passed"},
+    {"check_id": "revenue-cagr", "operation": "cagr", "formula": "(2029E revenue / 2025A revenue)^(1/4) - 1", "input_ids": ["revenue-start", "revenue-end"], "parameters": {"periods": 4}, "expected": 0.2906, "actual": 0.2906, "display_decimals": 4, "tolerance": {"absolute": 0.00005, "relative": 0}, "critical": true, "status": "passed"}
+  ]
+}

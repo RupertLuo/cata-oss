@@ -1,0 +1,6 @@
+interface:
+  display_name: "尽调报告撰写"
+  short_description: "基于项目资料生成正式中文尽职调查报告"
+  default_prompt: "使用 $due-diligence-report 基于当前项目资料先完成章节清单、资料映射、缺口清单和财务口径校验，再生成标准尽职调查报告。"
+policy:
+  allow_implicit_invocation: true

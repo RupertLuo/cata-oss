@@ -1,0 +1,38 @@
+[data-catalyst-drawer-backdrop] {
+  opacity: calc(1 - var(--drawer-swipe-progress, 0));
+  transition: opacity 180ms ease-out;
+}
+
+[data-catalyst-drawer-popup] {
+  opacity: 1;
+  transform: translateX(var(--drawer-swipe-movement-x, 0));
+  transition:
+    opacity 160ms ease-out,
+    transform 160ms ease-out;
+}
+
+[data-catalyst-drawer-popup][data-starting-style][data-swipe-direction="right"] {
+  opacity: 0.92;
+  transform: translateX(20px);
+}
+
+[data-catalyst-drawer-popup][data-ending-style][data-swipe-direction="right"] {
+  opacity: 0.92;
+  transform: translateX(100%);
+}
+
+[data-catalyst-drawer-backdrop][data-ending-style] {
+  opacity: 0;
+}
+
+[data-catalyst-drawer-popup][data-swiping],
+[data-catalyst-drawer-backdrop][data-swiping] {
+  transition-duration: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-catalyst-drawer-popup],
+  [data-catalyst-drawer-backdrop] {
+    transition-duration: 0ms;
+  }
+}

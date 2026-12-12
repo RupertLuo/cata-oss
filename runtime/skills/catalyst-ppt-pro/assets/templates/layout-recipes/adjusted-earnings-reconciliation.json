@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe; defines finance inputs and quality gates for adjusted earnings reconciliations, not customer financials, accounting advice, Catalyst product code, or rendering implementation.",
+  "recipe_id": "adjusted-earnings-reconciliation",
+  "top_level_family": "financial-trend-and-driver-bridge",
+  "status": "validated-forward-test",
+  "decision_job": "Reconcile a reported profit measure to EBITDA and an adjusted earnings measure using explicit signs, subtotals, periods, classifications, and cash conversion so non-GAAP quality can be assessed.",
+  "trigger": {
+    "all": ["reported-profit-and-ebitda-subtotal-available", "four-or-more-reconciliation-items", "adjusted-total-and-cash-conversion-available"],
+    "prefer_when": ["ipo-or-roadshow-financial-summary", "non-gaap-quality-review", "one-off-adjustment-analysis"],
+    "reject_when": ["periods-or-currencies-incompatible", "adjustment-signs-unverified", "adjusted-total-cannot-be-reconciled"]
+  },
+  "selector": {
+    "selection_priority": 110,
+    "all": [
+      {"path": "recipe_signals.reconciliation_item_count", "operator": "gte", "value": 4},
+      {"path": "recipe_signals.reported_profit_available", "operator": "eq", "value": true},
+      {"path": "recipe_signals.ebitda_subtotal_available", "operator": "eq", "value": true},
+      {"path": "recipe_signals.adjusted_total_available", "operator": "eq", "value": true},
+      {"path": "recipe_signals.period_consistent", "operator": "eq", "value": true}
+    ],
+    "reject": [
+      {"path": "recipe_signals.adjustment_signs_unverified", "operator": "eq", "value": true}
+    ]
+  },
+  "required_inputs": [
+    {"field": "periods", "type": "array", "required": true, "purpose": "Declare period financials, reported profit, EBITDA, adjusted total, and cash flow."},
+    {"field": "bridge_items", "type": "array", "required": true, "purpose": "Declare ordered values, signs, subtotals, and classifications for the reconciliation bridge."},
+    {"field": "adjustment_classification", "type": "array", "required": true, "purpose": "Classify adjustments by recurrence, cash nature, accounting treatment, and evidence."},
+    {"field": "cash_conversion", "type": "object", "required": true, "purpose": "Declare numerator, denominator, period, value, and working-capital interpretation."},
+    {"field": "decision_implications", "type": "array", "required": true, "purpose": "State adjustment dependence and cash-quality conclusions."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace reported values, bridge items, classifications, and cash flow."}
+  ],
+  "evidence_contract": {
+    "hero_evidence": "A left-to-right earnings bridge from reported profit through EBITDA subtotal to adjusted earnings, with explicit positive and negative items.",
+    "supporting_zones": ["adjustment-quality-and-cash-rail", "multi-period-financial-table", "cash-conversion-trend", "decision-and-diligence-implication"],
+    "source_display": ["period-and-currency", "reported-versus-adjusted-definition", "adjustment-source", "cash-flow-source"]
+  },
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-takeaway-title", "required": true, "capacity": {"max_chars": 52, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "reported-profit-to-adjusted-earnings-bridge", "required": true, "capacity": {"min_items": 4, "max_items": 10}},
+    {"slot_id": "quality_rail", "role": "adjustment-share-classification-and-cash-conversion", "required": true, "capacity": {"max_metrics": 4}},
+    {"slot_id": "period_table", "role": "reported-and-adjusted-period-comparison", "required": true, "capacity": {"max_periods": 4, "max_rows": 9}},
+    {"slot_id": "decision", "role": "non-gaap-quality-and-cash-diligence-summary", "required": true, "capacity": {"max_chars": 210}},
+    {"slot_id": "sources", "role": "source-period-currency-definition-and-methodology", "required": true, "capacity": {"max_chars": 200}}
+  ],
+  "composition": {
+    "canvas_ratio": "16:9",
+    "reading_path": "single-line-title-to-left-to-right-earnings-bridge-to-right-quality-rail-to-bottom-period-table-and-cash-conversion",
+    "silhouette": "wide-waterfall-bridge-over-period-table-with-right-quality-and-cash-rail",
+    "visual_center": "ebitda-subtotal-and-adjusted-total-pillars",
+    "connection_form": "cumulative-value-bridge-with-subtotals-and-cash-quality-check",
+    "primary_area_share": 0.72,
+    "secondary_area_share": 0.28,
+    "bridge_rules": ["show-explicit-sign-for-every-adjustment", "differentiate-subtotals-from-adjustment-bars", "center-comparison-table-text-horizontally-and-vertically", "use-at-least-15px-table-body-at-1600x900", "keep-the-title-on-one-line-when-readable"]
+  },
+  "density_budget": {
+    "mode": "finance-dense",
+    "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980},
+    "quantified_facts": {"min": 14, "target": 26},
+    "min_supporting_zones": 3,
+    "content_occupancy": {"min": 0.78, "max": 0.9},
+    "typography": {"title_single_line_preferred": true, "table_body_min_px_at_1600x900": 15, "table_header_min_px_at_1600x900": 16}
+  },
+  "financial_integrity_gates": [
+    {"gate_id": "bridge-tieout", "rule": "The sum of the starting value and signed bridge items equals every displayed subtotal and final adjusted total within display tolerance."},
+    {"gate_id": "sign-and-classification", "rule": "Every adjustment has an explicit sign, recurrence classification, cash or non-cash status, and source."},
+    {"gate_id": "period-currency-consistency", "rule": "Reported values, bridge items, cash flow, and period table use one period, currency, and unit or disclose conversion."},
+    {"gate_id": "non-gaap-definition", "rule": "Adjusted EBITDA and adjusted profit definitions are not conflated and each displayed subtotal is labelled."},
+    {"gate_id": "cash-conversion-tieout", "rule": "Cash conversion equals the declared cash-flow numerator divided by the declared earnings denominator."},
+    {"gate_id": "source-traceability", "rule": "Reported values, adjustments, classifications, and cash flow cite source IDs."}
+  ],
+  "fallbacks": [
+    {"condition": "no-adjusted-total", "recipe_id": "financial-trend-and-driver-bridge"},
+    {"condition": "only-ev-to-equity-items", "recipe_id": "return-corridor-and-value-bridge"},
+    {"condition": "period-or-signs-unverified", "recipe_id": "pause-for-reconciliation-closure"}
+  ],
+  "diversity_signature": {
+    "silhouette": "wide-earnings-bridge-over-period-table-with-right-quality-rail",
+    "reading_path": "left-to-right-reconciliation-then-down-to-period-and-cash-check",
+    "hero_evidence": "reported-profit-to-adjusted-ebitda-bridge",
+    "visual_center": "ebitda-and-adjusted-ebitda-total-pillars",
+    "connection_form": "signed-cumulative-bridge-and-cash-conversion-check"
+  },
+  "qa_checks": [
+    "title-is-one-line-or-has-an-explicit-two-line-exception",
+    "bridge-bars-signs-subtotals-and-final-total-tie-out",
+    "period-table-text-is-horizontally-and-vertically-centered",
+    "period-table-body-font-is-at-least-15px-and-header-at-least-16px-at-1600x900",
+    "adjustment-share-and-cash-conversion-recalculate-to-displayed-values",
+    "source-period-unit-currency-and-non-gaap-definition-are-visible"
+  ]
+}

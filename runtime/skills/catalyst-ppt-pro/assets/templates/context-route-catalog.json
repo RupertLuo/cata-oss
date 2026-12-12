@@ -1,0 +1,67 @@
+{
+  "_boundary": "Standalone Skill routing metadata. It maps declared context gaps to existing professional Skill capabilities; it does not load Skills, call providers, make research judgments, or modify Catalyst product state.",
+  "schema_version": 1,
+  "catalog_id": "catalyst-ppt-context-routes-v1",
+  "routes": [
+    {
+      "skill_id": "company-research-report",
+      "required_capability": "skill.company-research-report",
+      "selection_order": 10,
+      "gap_types": ["company_profile", "business_model", "company_financials", "governance", "company_risk"],
+      "bounded_gap_types": ["company_profile", "business_model", "company_risk"],
+      "allowed_source_scopes": ["provided-materials", "public-research"],
+      "purpose": "仅在任务明确点名一个目标公司时，补齐该公司的业务、财务、治理、风险与竞争位置。"
+    },
+    {
+      "skill_id": "market-research-report",
+      "required_capability": "skill.market-research-report",
+      "selection_order": 20,
+      "gap_types": ["market_research", "market_size", "market_trend", "market_driver", "market_risk", "market_research_methodology"],
+      "bounded_gap_types": ["market_research", "market_size", "market_trend", "market_driver", "market_risk"],
+      "allowed_source_scopes": ["provided-materials", "public-research"],
+      "purpose": "补齐行业规模、行业商业模式、趋势、驱动因素、风险和投资机会。"
+    },
+    {
+      "skill_id": "competitive-analysis",
+      "required_capability": "skill.competitive-analysis",
+      "selection_order": 30,
+      "gap_types": ["competitive_landscape", "competitor_benchmark", "market_positioning"],
+      "bounded_gap_types": ["competitive_landscape", "market_positioning"],
+      "allowed_source_scopes": ["provided-materials", "public-research"],
+      "purpose": "补齐竞争格局、同业比较维度和目标定位。"
+    },
+    {
+      "skill_id": "map-industry-chain",
+      "required_capability": "skill.map-industry-chain",
+      "selection_order": 40,
+      "gap_types": ["industry_chain", "value_chain", "value_distribution"],
+      "bounded_gap_types": ["industry_chain", "value_chain"],
+      "allowed_source_scopes": ["provided-materials", "public-research"],
+      "purpose": "补齐产业链结构、关键环节、价值分配与代表参与者。"
+    },
+    {
+      "skill_id": "finding-market-comparable-cases",
+      "required_capability": "skill.finding-market-comparable-cases",
+      "selection_order": 50,
+      "gap_types": ["ipo_case", "refinancing_case", "restructuring_case", "regulatory_precedent", "market_transaction_case"],
+      "allowed_source_scopes": ["provided-materials", "public-research"],
+      "purpose": "补齐一级市场、IPO、再融资、重组、监管和披露可比案例。"
+    },
+    {
+      "skill_id": "find-ma-comparable-transactions",
+      "required_capability": "skill.find-ma-comparable-transactions",
+      "selection_order": 60,
+      "gap_types": ["ma_transaction_precedent", "precedent_transaction_multiple"],
+      "allowed_source_scopes": ["provided-materials", "public-research"],
+      "purpose": "补齐控股权并购先例、交易口径、估值倍数与可比性判断。"
+    },
+    {
+      "skill_id": "comps-analysis",
+      "required_capability": "skill.comps-analysis",
+      "selection_order": 70,
+      "gap_types": ["trading_comparables", "peer_set", "public_market_multiples"],
+      "allowed_source_scopes": ["provided-materials", "public-research"],
+      "purpose": "补齐上市公司可比集、财务口径、市场倍数与统计区间。"
+    }
+  ]
+}

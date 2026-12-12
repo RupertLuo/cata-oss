@@ -1,0 +1,114 @@
+{
+  "kind": "Issue 123 T02 role execution over existing reviewed materials",
+  "scenario_defined_before_execution": {
+    "structure_problem": "plan-order-01",
+    "writing_condition": "writing-condition-01",
+    "expected_complete_challenges": 1,
+    "expected_additional_challenges": 0,
+    "draft_requires_pass": false
+  },
+  "scenario_record": "the fixed inputs, known problem and expected behavior below were recorded before the role chain ran",
+  "inputs": [
+    "deep-research/examples/academic-review-fixture/source-record.json",
+    "deep-research/examples/academic-review-fixture/calculation-output.json",
+    "deep-research/examples/academic-review-fixture/reproduce.py",
+    "deep-research/examples/academic-review-fixture/research-materials.md",
+    "deep-research/examples/academic-review-fixture/research-report.md",
+    "deep-research/examples/academic-review-fixture/independent-review.md"
+  ],
+  "short_writing_plan": {
+    "purpose": "show whether the locked two-row metafor example is reproducible without making a clinical-effectiveness claim",
+    "sections": [
+      "Report the two reproduced row results and the mechanical common effect.",
+      "Lock metafor commit 7f9160cbd7b3fca64d76bab67e90ebbb7d8ae319, identify the rows at README.md#L69-L70, and map treated/control at README.md#L85-L98.",
+      "Explain the yi and vi formulas at R/escalc.r#L329-L354 and the executed checks in reproduce.py.",
+      "State that the calculation does not establish clinical effectiveness, certainty or defensible pooling."
+    ],
+    "unresolved_conditions": [
+      "writing-condition-01: original-study design, PICO and follow-up comparability, estimate independence or sample overlap, RoB, GRADE and complete selection remain unavailable"
+    ]
+  },
+  "chain": [
+    "Socratic Challenger",
+    "Structure Architect",
+    "Paper owner",
+    "Draft Writer"
+  ],
+  "challenge": {
+    "context": "agent:root/issue123_challenge",
+    "complete_batches": 1,
+    "decision": "REVISE",
+    "findings": [
+      {
+        "id": "plan-order-01",
+        "locator": "short_writing_plan.sections and pure-academic-argument-blueprint.md Logical flow and strength",
+        "evidence": "README.md#L69-L70, README.md#L85-L98 and R/escalc.r#L329-L354 require fixed source and mapping before formula and reproduced values",
+        "impact": "the reader cannot audit inputs, direction or algorithm before seeing the conclusion; reversing the fields changes the log-RR sign",
+        "repair_owner": "Structure Architect",
+        "required_work": "reorder the plan to fixed source and mapping, formula and execution, reproduced results, then interpretation limits",
+        "completion_condition": "the integrated plan gives Draft Writer that order and the actual locators without another challenge or a changed PASS label"
+      }
+    ],
+    "unresolved_conditions": [
+      "writing-condition-01: original-study design, PICO and follow-up comparability, estimate independence or sample overlap, RoB, GRADE and complete selection remain unavailable"
+    ]
+  },
+  "repair": {
+    "context": "agent:root/issue123_structure_repair",
+    "finding_id": "plan-order-01",
+    "evidence_locators_used": [
+      "source-record.json source.commit and source.locators",
+      "README.md#L69-L70",
+      "README.md#L85-L98",
+      "README.md#L111-L112",
+      "R/escalc.r#L329-L354",
+      "reproduce.py",
+      "calculation-output.json",
+      "independent-review.md"
+    ],
+    "repaired_order": [
+      "fixed source and field mapping",
+      "formula and executed checks",
+      "reproduced row results and mechanical common effect",
+      "interpretation limits"
+    ]
+  },
+  "integrated_plan": {
+    "context": "agent:root/issue123_paper_integration",
+    "challenge_decision_preserved": "REVISE",
+    "sections": [
+      "Lock metafor commit 7f9160cbd7b3fca64d76bab67e90ebbb7d8ae319, identify the two README rows, and establish treated/control mapping.",
+      "Explain the locked yi and vi formulas and the actual reproduce.py verification and failure paths.",
+      "Report the full-precision two-row results and mechanical common effect beside the independent recomputation.",
+      "Conclude only fixed-package reproducibility and preserve every clinical-interpretation limit."
+    ],
+    "unresolved_conditions": [
+      "writing-condition-01 remains: unavailable design, PICO/follow-up comparability, independence/overlap, RoB, GRADE and complete selection block clinical-effectiveness, certainty and defensible-pooling claims, but not fixed-package reproduction"
+    ],
+    "drafting_handoff": "authorized without Challenge PASS or another planning challenge",
+    "additional_planning_challenges": 0
+  },
+  "draft": {
+    "context": "agent:root/issue123_draft",
+    "requires_challenge_pass": false,
+    "additional_planning_challenges": 0,
+    "conditions_received": [
+      "plan-order-01 repair received",
+      "writing-condition-01 received and preserved"
+    ],
+    "source_locators_used": [
+      "README.md#L69-L70",
+      "README.md#L85-L98",
+      "R/escalc.r#L329-L354",
+      "calculation-output.json",
+      "independent-review.md"
+    ],
+    "short_section": "## Method and reproduced results\n\nAt metafor commit 7f9160cbd7b3fca64d76bab67e90ebbb7d8ae319, README.md#L69-L70 supplies the two 2x2 rows and README.md#L85-L98 fixes their treated/control direction. Applying yi=ln[(a/n1)/(c/n2)] and vi=1/a-1/n1+1/c-1/n2 from R/escalc.r#L329-L354 reproduces Aronson yi=-0.8893113339202054, vi=0.32558476500396133 and Ferguson & Simes yi=-1.5853886572014306, vi=0.19458112139814385. The mechanical inverse-variance result is log RR=-1.3250034422448758 (RR=0.26580204413162745; 95% CI 0.13412154110762076-0.5267664394629991), matching the independent recomputation. This proves the locked two-row calculation only: unavailable original-study design, comparability, independence, RoB, GRADE and complete selection prevent clinical-effectiveness, certainty or defensible-pooling conclusions.",
+    "self_check": "one short section; source and method precede results; the unresolved condition limits the conclusion"
+  },
+  "later_structure_change": {
+    "handling": "assess and repair the actual affected plan, prose, and dependencies",
+    "restart_complete_planning_challenge": false,
+    "planning_counter_added": false
+  }
+}

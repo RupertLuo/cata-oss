@@ -1,0 +1,160 @@
+{
+  "schema": "research-plan/1.0",
+  "control_fixture": true,
+  "request_interpretation": [
+    {"item": "focal entity", "value": "Alpha", "source": "user_stated"},
+    {"item": "observation period", "value": "2025", "source": "user_stated"},
+    {"item": "share basis", "value": "compatible revenue numerator and denominator", "source": "plan_supplied"}
+  ],
+  "interpretation_questions": [
+    {
+      "question": "Should Alpha's share be measured on compatible revenue rather than transaction value?",
+      "provisional_value": "compatible revenue numerator and denominator",
+      "alternatives_effect": "A transaction-value share needs a different denominator source and changes the share result."
+    }
+  ],
+  "objective": "Estimate Alpha's 2025 share and bound the existing survey inference.",
+  "research_questions": [
+    {
+      "question_id": "rq-market",
+      "question": "What share does Alpha represent, and what can the survey support?",
+      "core": true
+    }
+  ],
+  "scope": {
+    "inclusions": ["defined product revenue", "existing adoption-intent survey"],
+    "exclusions": ["adjacent products", "new human data collection"],
+    "geography": "control-fixture market",
+    "customer": "defined product buyers",
+    "payer": "defined product buyers",
+    "focal_entity": "Alpha",
+    "observation_period": "2025",
+    "as_of": "2026-09-06",
+    "units": "CNY million and respondent counts"
+  },
+  "decision_use": {
+    "audience": ["researcher"],
+    "purpose": "decide whether share and demand claims are supportable"
+  },
+  "authorization": {
+    "sources": "bundled control originals",
+    "constraints": "no paid access and no new human data"
+  },
+  "effort": {
+    "level": "monograph-scale",
+    "bounds": "controlled plan and evidence-acquisition slice"
+  },
+  "human_data_policy": {
+    "new_collection": "prohibited",
+    "existing_material": "published survey with provenance and limits"
+  },
+  "evidence_standards": {
+    "original_reading": true,
+    "independent_corroboration": "key data and conclusions",
+    "citations": "full identity and exact locator",
+    "freshness": "claim-purpose relative"
+  },
+  "source_strategy": {
+    "families": ["issuer filing", "association data", "industry news", "existing survey", "Tushare"],
+    "acquisition": "read retained originals, reconcile versions, and record access failure"
+  },
+  "stopping_rules": {
+    "core_gaps": "block",
+    "non_core_gaps": "bound explicitly",
+    "completion": "originals read, share recomputed, RoB applicability and gaps recorded"
+  },
+  "assumptions": {
+    "general": ["fixture originals are read from their retained files"],
+    "market": {
+      "applicability": "applicable",
+      "growth": {
+        "value": "not used",
+        "basis": "the accepted question contains no growth or forecast claim"
+      },
+      "share": {
+        "value": "compatible revenue numerator and denominator",
+        "basis": "issuer and association originals use CNY million for 2025"
+      },
+      "price": {
+        "value": "not used",
+        "basis": "the accepted question contains no price claim"
+      },
+      "cost": {
+        "value": "not used",
+        "basis": "the accepted question contains no cost claim"
+      },
+      "timing": {
+        "value": "2025 actuals with current revisions",
+        "basis": "R2 supersedes R1 for the same observation period"
+      },
+      "competition": {
+        "value": "no static-response forecast is made",
+        "basis": "the accepted question computes observed share only"
+      }
+    }
+  },
+  "requirements": [
+    {"requirement_id": "req-share", "description": "Verify and calculate share", "core": true},
+    {"requirement_id": "req-survey", "description": "Appraise survey inference", "core": true}
+  ],
+  "methods": [
+    {
+      "method_id": "source-verification",
+      "applicability": "applicable",
+      "rationale": "original content and versions determine usable inputs",
+      "question_ids": ["rq-market"]
+    },
+    {
+      "method_id": "share-and-rob",
+      "applicability": "applicable",
+      "rationale": "recomputes share and appraises the existing survey before use",
+      "question_ids": ["rq-market"]
+    }
+  ],
+  "workstreams": [
+    {
+      "workstream_id": "ws-evidence",
+      "owner": "deep-research",
+      "completion_condition": "originals read, share recomputed, RoB and gaps recorded",
+      "question_ids": ["rq-market"],
+      "requirement_ids": ["req-share", "req-survey"],
+      "dependencies": []
+    }
+  ],
+  "challenge": {
+    "status": "PASS",
+    "summary": "Denominator compatibility, stated versus actual demand, and rival reaction were challenged and repaired."
+  },
+  "planning_trace": {
+    "question_candidates": [
+      "What is Alpha's reported share?",
+      "What is Alpha's compatible 2025 share, and what can existing survey evidence support?"
+    ],
+    "finer": {
+      "feasible": "retained numerator, denominator and survey originals exist",
+      "interesting": "the answer changes whether a demand claim is supportable",
+      "novel": "joins corrected market data with evidence-appraisal limits",
+      "ethical": "uses existing evidence only",
+      "relevant": "directly tests the intended share and demand claims"
+    },
+    "socratic_challenge": [
+      "Define share as compatible revenue, not transaction value.",
+      "Separate stated adoption intent from observed purchase behavior.",
+      "Treat customer and payer as the same only for this fixture boundary."
+    ],
+    "market_analysis_advice_before_confirmation": [
+      "Fix product, geography, buyer/payer and competitor-response boundary.",
+      "Require issuer, association and existing-survey source families."
+    ],
+    "market_modeling_advice_before_confirmation": [
+      "Require compatible CNY-million numerator and denominator.",
+      "Keep 2025 actuals separate from any later forecast."
+    ],
+    "architect_blueprint": "One source-verification and calculation workstream owns both core requirements.",
+    "devils_advocate": {
+      "finding": "R1 and R2 denominators were not distinguished and survey intent risked becoming a purchase claim.",
+      "repair": "Use current R2, retain R1 as superseded, require survey RoB, and block actual-demand inference.",
+      "recheck": "PASS"
+    }
+  }
+}

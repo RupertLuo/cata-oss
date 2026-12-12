@@ -1,0 +1,15 @@
+schema_version = 2
+skill_id = "financial-model"
+version = "1.1.1"
+required_capability = "skill.financial-model"
+dependencies = ["xlsx"]
+
+[runtime]
+files = [
+  "references/dcf.md",
+  "references/lbo.md",
+  "references/model-contract.md",
+  "references/review-and-delivery.md",
+  "references/three-statement.md",
+  "scripts/validate_model.py",
+]

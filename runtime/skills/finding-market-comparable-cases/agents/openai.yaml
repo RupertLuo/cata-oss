@@ -1,0 +1,7 @@
+# Boundary: Skill-owned user-facing metadata for finding-market-comparable-cases; not runtime implementation.
+interface:
+  display_name: "一级市场可比案例检索"
+  short_description: "检索和分析一级市场、投行、监管、审核和估值可比案例，默认交付HTML案例研究"
+  default_prompt: "使用 $finding-market-comparable-cases，围绕我给出的专业问题，通过巨潮资讯、交易所审核动态、公告、监管文件或我提供的材料查找可比案例。请先确认检索通道和范围，再输出案例证据表、来源台账、可比性分层、检索边界和对当前项目的启示，并默认生成经验证的自包含HTML案例研究。"
+policy:
+  allow_implicit_invocation: true

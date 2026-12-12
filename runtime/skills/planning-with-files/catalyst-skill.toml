@@ -1,0 +1,14 @@
+schema_version = 2
+skill_id = "planning-with-files"
+version = "1.0.0"
+required_capability = "skill.planning-with-files"
+dependencies = []
+
+[runtime]
+files = [
+  "LICENSE",
+  "scripts/pwf.mjs",
+  "templates/findings.md",
+  "templates/progress.md",
+  "templates/task_plan.md",
+]

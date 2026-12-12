@@ -1,0 +1,275 @@
+{
+  "_boundary": "Skill-owned compiled Documents presentation profile; generated from docx-profile.yaml and contains no runtime or business prose.",
+  "schema_version": 1,
+  "id": "professional-memo-writing",
+  "document": {
+    "page": {
+      "size": "A4",
+      "orientation": "portrait",
+      "margins": {
+        "top": "25.4mm",
+        "right": "25.4mm",
+        "bottom": "25.4mm",
+        "left": "25.4mm"
+      }
+    }
+  },
+  "tokens": {
+    "fonts": {
+      "body_cjk": "KaiTi",
+      "heading_cjk": "KaiTi",
+      "latin": "Times New Roman"
+    },
+    "colors": {
+      "text": "#000000",
+      "border": "#666666",
+      "table_header": "#1F4E79",
+      "table_alternate": "#F2F2F2",
+      "table_source": "#666666"
+    }
+  },
+  "styles": {
+    "Normal": {
+      "type": "paragraph",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}"
+      }
+    },
+    "MemoBody": {
+      "type": "paragraph",
+      "display_name": "Professional Memo Body",
+      "based_on": "Normal",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "12pt",
+        "color": "{colors.text}"
+      },
+      "paragraph": {
+        "alignment": "justify",
+        "first_line_indent": "24pt",
+        "line_spacing": "1.5x",
+        "space_before": "6pt",
+        "space_after": "6pt",
+        "widow_control": true
+      }
+    },
+    "MemoTitle": {
+      "type": "paragraph",
+      "display_name": "Professional Memo Title",
+      "based_on": "Title",
+      "next": "MemoBody",
+      "run": {
+        "cjk_font": "{fonts.heading_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "18pt",
+        "bold": true,
+        "color": "{colors.text}"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "space_after": "6pt",
+        "keep_with_next": true
+      }
+    },
+    "MemoSubtitle": {
+      "type": "paragraph",
+      "display_name": "Professional Memo Subtitle",
+      "based_on": "Title",
+      "next": "MemoBody",
+      "run": {
+        "cjk_font": "{fonts.heading_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "14pt",
+        "bold": true,
+        "color": "{colors.text}"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "space_after": "12pt",
+        "keep_with_next": true
+      }
+    },
+    "MemoHeading1": {
+      "type": "paragraph",
+      "display_name": "Professional Memo Heading 1",
+      "based_on": "Heading1",
+      "next": "MemoBody",
+      "outline_level": 0,
+      "run": {
+        "cjk_font": "{fonts.heading_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "14pt",
+        "bold": true,
+        "color": "{colors.text}"
+      },
+      "paragraph": {
+        "space_before": "12pt",
+        "space_after": "6pt",
+        "keep_with_next": true
+      }
+    },
+    "MemoHeading2": {
+      "type": "paragraph",
+      "display_name": "Professional Memo Heading 2",
+      "based_on": "Heading2",
+      "next": "MemoBody",
+      "outline_level": 1,
+      "run": {
+        "cjk_font": "{fonts.heading_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "13pt",
+        "bold": true,
+        "color": "{colors.text}"
+      },
+      "paragraph": {
+        "space_before": "9pt",
+        "space_after": "6pt",
+        "keep_with_next": true
+      }
+    },
+    "MemoTableCaption": {
+      "type": "paragraph",
+      "display_name": "Professional Memo Table Caption",
+      "based_on": "MemoBody",
+      "next": "MemoBody",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "9.5pt",
+        "bold": true
+      },
+      "paragraph": {
+        "alignment": "center",
+        "first_line_indent": "0pt",
+        "space_before": "4.75pt",
+        "space_after": "4.75pt",
+        "keep_with_next": true
+      }
+    },
+    "MemoTableSource": {
+      "type": "paragraph",
+      "display_name": "Professional Memo Table Source",
+      "based_on": "Normal",
+      "next": "MemoBody",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "8.5pt",
+        "color": "{colors.table_source}"
+      },
+      "paragraph": {
+        "alignment": "left",
+        "first_line_indent": "0em",
+        "space_before": "2pt",
+        "space_after": "6pt"
+      }
+    },
+    "MemoTable": {
+      "type": "table",
+      "display_name": "Professional Memo Table",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "10.5pt"
+      }
+    },
+    "MemoTableHeader": {
+      "type": "paragraph",
+      "display_name": "Professional Memo Table Header",
+      "based_on": "Normal",
+      "next": "MemoTableHeader",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "10.5pt",
+        "bold": true,
+        "color": "#FFFFFF"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "first_line_indent": "0pt",
+        "line_spacing": "1x",
+        "space_before": "0pt",
+        "space_after": "0pt"
+      }
+    },
+    "MemoTableBody": {
+      "type": "paragraph",
+      "display_name": "Professional Memo Table Body",
+      "based_on": "Normal",
+      "next": "MemoTableBody",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "10.5pt"
+      },
+      "paragraph": {
+        "first_line_indent": "0pt",
+        "line_spacing": "1x",
+        "space_before": "0pt",
+        "space_after": "0pt"
+      }
+    }
+  },
+  "tables": {
+    "memo-header": {
+      "style": "MemoTable",
+      "first_table_only": true,
+      "layout": "fixed",
+      "width": "158.75mm",
+      "max_columns": 2,
+      "column_widths": [
+        "36mm",
+        "122.75mm"
+      ],
+      "column_alignments": [
+        "left",
+        "left"
+      ],
+      "repeat_header": false,
+      "row_height": {
+        "minimum": "0.7cm",
+        "rule": "at_least"
+      },
+      "text_alignment": "left",
+      "vertical_alignment": "center",
+      "cell_padding": "6pt",
+      "border": "single;4;666666",
+      "header_as_body": true,
+      "header_bold": false,
+      "label_column_bold": true,
+      "body_fill": "#FFFFFF"
+    },
+    "memo": {
+      "style": "MemoTable",
+      "layout": "fixed",
+      "width": "158.75mm",
+      "max_columns": 6,
+      "column_widths": "content",
+      "repeat_header": true,
+      "allow_row_break_across_pages": false,
+      "row_height": {
+        "minimum": "0.7cm",
+        "rule": "at_least"
+      },
+      "numeric_alignment": "right",
+      "text_alignment": "left",
+      "vertical_alignment": "center",
+      "cell_padding": {
+        "top": "4pt",
+        "right": "5pt",
+        "bottom": "4pt",
+        "left": "5pt"
+      },
+      "border": "single;4;B4C6D7",
+      "header_fill": "{colors.table_header}",
+      "header_color": "#FFFFFF",
+      "header_bold": true,
+      "body_fill": "#FFFFFF",
+      "alternate_fill": "{colors.table_alternate}"
+    }
+  },
+  "_source_sha256": "d094a706a8607fea0114049baf0072ae74e3a39a413ce0e4e58c1b66ce697024"
+}

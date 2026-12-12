@@ -1,0 +1,24 @@
+[package]
+name = "catalyst-credentials"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+default = []
+# Expose test helpers (ManagedCredentialCache::replace/clear) to downstream crates.
+test-support = []
+
+[dependencies]
+catalyst-provider-core = { path = "../catalyst-provider-core" }
+chrono = { version = "0.4", features = ["serde"] }
+codex-keyring-store = { path = "../../../codex/codex-rs/keyring-store" }
+codex-utils-sensitive-string = { path = "../../../codex/codex-rs/utils/sensitive-string" }
+secrecy = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync"] }
+tracing = "0.1"
+url = "2"
+zeroize = "1.8"

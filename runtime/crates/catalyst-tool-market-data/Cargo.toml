@@ -1,0 +1,25 @@
+[package]
+name = "catalyst-tool-market-data"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+catalyst-credentials = { path = "../catalyst-credentials" }
+codex-core = { path = "../../../codex/codex-rs/core" }
+codex-exec-server = { path = "../../../codex/codex-rs/exec-server" }
+codex-extension-api = { path = "../../../codex/codex-rs/ext/extension-api" }
+codex-tools = { path = "../../../codex/codex-rs/tools" }
+codex-utils-absolute-path = { path = "../../../codex/codex-rs/utils/absolute-path" }
+codex-utils-path-uri = { path = "../../../codex/codex-rs/utils/path-uri" }
+secrecy = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = "0.1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+url = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }

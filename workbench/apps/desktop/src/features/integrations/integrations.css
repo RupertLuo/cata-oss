@@ -1,0 +1,422 @@
+.integrations-page {
+  min-height: 0;
+  height: 100%;
+  padding: 34px clamp(24px, 5vw, 72px) 56px;
+  overflow-y: auto;
+  color: var(--cw-text);
+  background: var(--cw-canvas);
+}
+
+.integrations-header,
+.integration-card-heading,
+.integration-panel-actions,
+.integration-card-actions,
+.integration-dialog-actions,
+.integration-inline-fields {
+  display: flex;
+  align-items: center;
+}
+
+.integrations-header {
+  justify-content: space-between;
+  max-width: 1080px;
+  margin: 0 auto 20px;
+}
+
+.integrations-header h1,
+.integration-card h2,
+.integration-dialog h2 {
+  margin: 0;
+  color: var(--cw-text);
+}
+
+.integrations-header > div > p:last-child,
+.integration-card p,
+.integration-dialog p,
+.integration-context-note,
+.integration-empty {
+  color: var(--cw-text-muted);
+}
+
+.integrations-eyebrow {
+  margin: 0 0 5px;
+  color: var(--cw-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.integrations-header h1 {
+  font-size: 28px;
+}
+
+.integrations-header p {
+  margin: 6px 0 0;
+}
+
+.integration-refreshing {
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+
+.integration-tabs {
+  display: flex;
+  max-width: 1080px;
+  gap: 4px;
+  padding-bottom: 10px;
+  margin: 0 auto 16px;
+  border-bottom: 1px solid var(--cw-border);
+}
+
+.integration-tabs button {
+  height: 34px;
+  padding: 0 14px;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.integration-tabs button:hover,
+.integration-tabs button.is-active {
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+}
+
+.integration-tabs button.is-active {
+  border-color: var(--cw-border);
+}
+
+.integration-tabs button:focus-visible,
+.integration-card button:focus-visible,
+.integration-card input:focus-visible,
+.integration-dialog button:focus-visible,
+.integration-dialog input:focus-visible,
+.integration-dialog textarea:focus-visible {
+  outline: 2px solid var(--cw-accent);
+  outline-offset: 2px;
+}
+
+.integration-tab-panel,
+.integration-context-note,
+.integration-error-banner {
+  max-width: 1080px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.integration-context-note,
+.integration-error-banner {
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.integration-context-note {
+  background: var(--cw-surface-subtle);
+  border: 1px solid var(--cw-border);
+}
+
+.integration-error-banner,
+.integration-form-error,
+.integration-mutation-error {
+  color: var(--cw-danger);
+}
+
+.integration-error-banner {
+  background: color-mix(in srgb, var(--cw-danger) 8%, var(--cw-canvas));
+  border: 1px solid color-mix(in srgb, var(--cw-danger) 24%, var(--cw-border));
+}
+
+.integration-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+.integration-card {
+  min-width: 0;
+  padding: 18px;
+  background: var(--cw-surface-subtle);
+  border: 1px solid var(--cw-border);
+  border-radius: 12px;
+  box-shadow: var(--cw-shadow-float);
+}
+
+.integration-card-heading {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.integration-card-heading > div {
+  min-width: 0;
+}
+
+.integration-card h2 {
+  font-size: 16px;
+}
+
+.integration-card h3 {
+  margin: 15px 0 6px;
+  font-size: 12px;
+}
+
+.integration-card p,
+.integration-card li,
+.integration-card dd,
+.integration-card dt,
+.integration-card label {
+  font-size: 12px;
+}
+
+.integration-card p {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.integration-card ul {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.integration-badge {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  color: var(--cw-text-muted);
+  background: var(--cw-surface-muted);
+  border: 1px solid var(--cw-border);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.trust-builtIn,
+.trust-reviewed {
+  color: var(--cw-success);
+}
+
+.trust-thirdParty {
+  color: var(--cw-warning);
+}
+
+.integration-facts {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+}
+
+.integration-facts > div {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 8px;
+}
+
+.integration-facts dt {
+  color: var(--cw-text-muted);
+}
+
+.integration-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.integration-defaults,
+.integration-dialog fieldset {
+  padding: 10px;
+  margin: 14px 0;
+  border: 1px solid var(--cw-border);
+  border-radius: 8px;
+}
+
+.integration-defaults legend,
+.integration-dialog legend {
+  padding: 0 5px;
+  color: var(--cw-text-muted);
+  font-size: 11px;
+}
+
+.integration-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 4px 12px 4px 0;
+}
+
+.integration-card-actions,
+.integration-panel-actions,
+.integration-dialog-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.integration-card-actions {
+  margin-top: 16px;
+}
+
+.integration-panel-actions {
+  margin-bottom: 14px;
+}
+
+.integration-card-actions button,
+.integration-panel-actions button,
+.integration-dialog-actions button {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 7px;
+}
+
+.integration-card-actions .danger {
+  color: var(--cw-danger);
+}
+
+.integration-mutation-error,
+.integration-form-error {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.integration-empty {
+  padding: 36px 18px;
+  text-align: center;
+  background: var(--cw-surface-subtle);
+  border: 1px dashed var(--cw-border-strong);
+  border-radius: 10px;
+}
+
+.integration-dialog-backdrop {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  display: grid;
+  padding: 24px;
+  overflow-y: auto;
+  background: color-mix(in srgb, black 34%, transparent);
+  place-items: center;
+}
+
+.integration-dialog {
+  width: min(100%, 560px);
+  max-height: calc(100vh - 48px);
+  padding: 22px;
+  overflow-y: auto;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: 13px;
+  box-shadow: var(--cw-shadow-float);
+}
+
+.integration-confirmation {
+  width: min(100%, 430px);
+}
+
+.integration-dialog h2 {
+  margin-bottom: 8px;
+  font-size: 19px;
+}
+
+.integration-dialog form > label {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+
+.integration-dialog form > label > .catalyst-select {
+  min-width: 0;
+}
+
+.integration-dialog input:not([type="checkbox"]):not([type="radio"]),
+.integration-dialog textarea {
+  width: 100%;
+  padding: 8px 9px;
+  color: var(--cw-text);
+  background: var(--cw-surface-subtle);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: 7px;
+}
+
+.integration-dialog textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.integration-inline-fields {
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.integration-security-note {
+  padding: 9px;
+  background: var(--cw-surface-muted);
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.integration-dialog-actions {
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+@media (max-width: 720px) {
+  .integrations-page {
+    padding: 22px 16px 40px;
+  }
+
+  .integrations-header {
+    align-items: flex-start;
+  }
+
+  .integration-tabs {
+    overflow-x: auto;
+  }
+}
+
+:root[data-theme^="catalyst"] .integration-card {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-lg);
+}
+
+:root[data-theme^="catalyst"] .integration-badge {
+  background: var(--cw-surface-muted);
+  border-radius: 999px;
+}
+
+:root[data-theme^="catalyst"] .integration-badge.trust-builtIn {
+  color: var(--cw-success);
+  background: color-mix(in srgb, var(--cw-success) 12%, var(--cw-surface));
+}
+
+:root[data-theme^="catalyst"] .integration-badge.trust-thirdParty {
+  color: var(--cw-warning);
+  background: color-mix(in srgb, var(--cw-warning) 12%, var(--cw-surface));
+}
+
+:root[data-theme^="catalyst"] .integration-facts {
+  overflow: hidden;
+  background: var(--cw-border);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-md);
+}
+
+:root[data-theme^="catalyst"] .integration-tabs button.is-active {
+  position: relative;
+}
+
+:root[data-theme^="catalyst"] .integration-tabs button.is-active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--cw-accent);
+  border-radius: 2px;
+  content: "";
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe; defines finance inputs and quality gates for capability stacks with operating proof, not customer capabilities, investment conclusions, Catalyst product code, or rendering implementation.",
+  "recipe_id": "capability-stack-and-proof-band",
+  "top_level_family": "thesis-spine-and-evidence-staircase",
+  "status": "validated-forward-test",
+  "decision_job": "Show how ordered capabilities convert inputs into products, service, and measurable operating outcomes, so the audience can distinguish a supported moat from a flat list of unverified claims.",
+  "trigger": {
+    "all": ["three-or-more-ordered-capability-layers", "causal-progression-between-layers", "three-or-more-quantified-proof-metrics"],
+    "prefer_when": ["research-and-development-platform", "data-algorithm-product-service-stack", "operating-moat-validation"],
+    "reject_when": ["capabilities-are-flat-and-independent", "no-quantified-operating-output", "layers-have-no-causal-link"]
+  },
+  "selector": {
+    "selection_priority": 110,
+    "all": [
+      {"path": "recipe_signals.capability_layer_count", "operator": "gte", "value": 3},
+      {"path": "recipe_signals.causal_progression", "operator": "eq", "value": true},
+      {"path": "recipe_signals.proof_metric_count", "operator": "gte", "value": 3},
+      {"path": "recipe_signals.quantified_operating_outputs", "operator": "eq", "value": true}
+    ],
+    "reject": [
+      {"path": "recipe_signals.flat_capability_list", "operator": "eq", "value": true}
+    ]
+  },
+  "required_inputs": [
+    {"field": "layers", "type": "array", "required": true, "purpose": "Declare ordered capability layers, inputs, outputs, and evidence."},
+    {"field": "proof_metrics", "type": "array", "required": true, "purpose": "Declare headline proof metrics with periods, units, and sources."},
+    {"field": "flywheel_inputs", "type": "array", "required": true, "purpose": "Declare scale, feedback, and boundary-case inputs that refresh the stack."},
+    {"field": "operating_outputs", "type": "array", "required": true, "purpose": "Declare cost, speed, quality, conversion, or retention outcomes."},
+    {"field": "risks_to_verify", "type": "array", "required": true, "purpose": "Expose limits, concentration, regulation, and evidence gaps."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace layers, proof metrics, inputs, outputs, and risks."}
+  ],
+  "evidence_contract": {
+    "hero_evidence": "An ordered capability stack whose layers each carry quantified evidence and connect to measurable operating outputs.",
+    "supporting_zones": ["headline-proof-band", "flywheel-input-rail", "operating-and-economic-output-rail", "moat-conclusion-and-risks-to-verify"],
+    "source_display": ["metric-period-and-unit", "layer-evidence-source", "output-derivation", "as-of-date"]
+  },
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-takeaway-title", "required": true, "capacity": {"max_chars": 48, "single_line_preferred": true}},
+    {"slot_id": "proof_band", "role": "three-to-five-headline-proof-metrics", "required": true, "capacity": {"min_metrics": 3, "max_metrics": 5}},
+    {"slot_id": "hero", "role": "ordered-capability-stack", "required": true, "capacity": {"min_layers": 3, "max_layers": 5}},
+    {"slot_id": "input_rail", "role": "flywheel-inputs-and-refresh-rates", "required": true, "capacity": {"max_metrics": 4}},
+    {"slot_id": "output_rail", "role": "operating-and-economic-proof", "required": true, "capacity": {"max_metrics": 4}},
+    {"slot_id": "decision", "role": "moat-conclusion-and-risks-to-verify", "required": true, "capacity": {"max_chars": 240}},
+    {"slot_id": "sources", "role": "source-period-unit-and-methodology", "required": true, "capacity": {"max_chars": 180}}
+  ],
+  "composition": {
+    "canvas_ratio": "16:9",
+    "reading_path": "single-line-title-to-proof-band-to-bottom-up-capability-stack-to-input-and-output-rails-to-moat-conclusion-and-risks",
+    "silhouette": "top-proof-band-over-centered-layer-stack-between-two-vertical-evidence-rails",
+    "visual_center": "middle-capability-layers-and-their-quantified-output-links",
+    "connection_form": "ordered-layer-stack-plus-feedback-loop-and-output-validation",
+    "primary_area_share": 0.7,
+    "secondary_area_share": 0.3,
+    "stack_rules": ["order-layers-by-causal-dependency", "attach-at-least-one-evidence-item-to-each-layer", "use-output-rail-to-prove-commercial-conversion", "keep-the-title-on-one-line-when-readable"]
+  },
+  "density_budget": {
+    "mode": "finance-dense",
+    "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980},
+    "quantified_facts": {"min": 10, "target": 20},
+    "min_supporting_zones": 3,
+    "content_occupancy": {"min": 0.78, "max": 0.88},
+    "typography": {"title_single_line_preferred": true, "body_min_px_at_1600x900": 14, "metric_value_min_px_at_1600x900": 24}
+  },
+  "financial_integrity_gates": [
+    {"gate_id": "ordered-layer-ids", "rule": "Layer IDs are unique and the declared order is stable."},
+    {"gate_id": "causal-layer-link", "rule": "Every layer after the first identifies at least one upstream input or dependency."},
+    {"gate_id": "layer-proof", "rule": "Every layer cites at least one evidence or proof-metric ID."},
+    {"gate_id": "output-derivation", "rule": "Every operating output includes value, unit, period, baseline or comparator, and source or derivation."},
+    {"gate_id": "moat-not-claim-only", "rule": "The moat conclusion depends on observed outputs rather than scale claims alone."},
+    {"gate_id": "source-traceability", "rule": "Layers, proof metrics, inputs, outputs, and risks cite source IDs or remain qualified."}
+  ],
+  "fallbacks": [
+    {"condition": "flat-capability-list", "recipe_id": "full-width-analytic-matrix"},
+    {"condition": "outcomes-not-quantified", "recipe_id": "thesis-spine-and-evidence-staircase"},
+    {"condition": "causal-order-unverified", "recipe_id": "pause-for-capability-dependency-closure"}
+  ],
+  "diversity_signature": {
+    "silhouette": "proof-band-over-centered-layer-stack-between-two-rails",
+    "reading_path": "proof-band-to-bottom-up-stack-to-side-validation-and-risks",
+    "hero_evidence": "ordered-capability-stack-with-quantified-proof",
+    "visual_center": "middle-stack-and-output-conversion",
+    "connection_form": "layer-dependency-and-feedback-loop"
+  },
+  "qa_checks": [
+    "title-is-one-line-or-has-an-explicit-two-line-exception",
+    "each-layer-is-readable-and-has-quantified-evidence",
+    "input-and-output-rails-have-adequate-text-contrast",
+    "no-proof-metric-is-repeated-without-new-meaning",
+    "operating-output-math-and-periods-tie-out",
+    "source-period-unit-and-methodology-are-visible"
+  ]
+}

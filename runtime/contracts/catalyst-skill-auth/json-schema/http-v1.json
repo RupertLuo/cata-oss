@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://easybacktest.cn/contracts/catalyst-skill-auth/http-v1.json",
+  "title": "Catalyst Skill Auth HTTP v1",
+  "description": "JSON message schemas and route metadata for the Catalyst Skill Auth v1 API.",
+  "x-routes": [
+    { "method": "POST", "path": "/v1/auth/login", "request": "loginRequest", "response": "loginResponse" },
+    { "method": "POST", "path": "/v1/auth/register", "request": "registerRequest", "response": "loginResponse" },
+    { "method": "POST", "path": "/v1/auth/redeem", "request": "redeemRequest", "response": "capabilitiesResponse" },
+    { "method": "POST", "path": "/v1/auth/verify", "request": "verifyRequest", "response": "verifyResponse" },
+    { "method": "POST", "path": "/v1/auth/logout", "response": "successResponse" },
+    { "method": "GET", "path": "/v1/devices", "response": "devicesResponse" },
+    { "method": "DELETE", "path": "/v1/devices/:device_id", "response": "successResponse" },
+    { "method": "GET", "path": "/v1/capabilities", "response": "capabilitiesResponse" },
+    { "method": "POST", "path": "/v1/private-skills/key", "request": "skillKeyRequest", "response": "skillKeyResponse" }
+  ],
+  "$defs": {
+    "loginRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["email", "password", "device_public_key", "device_label"],
+      "properties": {
+        "email": { "type": "string" },
+        "password": { "type": "string" },
+        "device_public_key": { "type": "string" },
+        "device_label": { "type": "string" }
+      }
+    },
+    "registerRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attempt_id", "invite_code", "email", "password", "name", "device_public_key", "device_label"],
+      "properties": {
+        "attempt_id": { "type": "string" },
+        "invite_code": { "type": "string" },
+        "email": { "type": "string" },
+        "password": { "type": "string" },
+        "name": { "type": "string" },
+        "device_public_key": { "type": "string" },
+        "device_label": { "type": "string" }
+      }
+    },
+    "redeemRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["invite_code"],
+      "properties": { "invite_code": { "type": "string" } }
+    },
+    "verifyRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["device_id"],
+      "properties": { "device_id": { "type": "string" } }
+    },
+    "skillKeyRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["device_id", "skill_id", "version", "ciphertext_sha256"],
+      "properties": {
+        "device_id": { "type": "string" },
+        "skill_id": { "type": "string" },
+        "version": { "type": "string" },
+        "ciphertext_sha256": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" }
+      }
+    },
+    "successResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok"],
+      "properties": { "ok": { "const": true } }
+    },
+    "loginResponse": { "type": "object", "required": ["ok", "session_token", "user", "device_id", "access", "capabilities"] },
+    "verifyResponse": { "type": "object", "required": ["ok", "user", "device_id", "access", "capabilities"] },
+    "devicesResponse": { "type": "object", "required": ["ok", "devices"] },
+    "capabilitiesResponse": { "type": "object", "required": ["ok", "capabilities"] },
+    "skillKeyResponse": { "type": "object", "required": ["ok", "suite", "key_id", "device_id", "skill_id", "version", "ciphertext_sha256", "required_capability", "encapsulated_key", "ciphertext"] },
+    "errorResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "code", "message"],
+      "properties": {
+        "ok": { "const": false },
+        "code": { "type": "string" },
+        "message": { "type": "string" }
+      }
+    }
+  }
+}

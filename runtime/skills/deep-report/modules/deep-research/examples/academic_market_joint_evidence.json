@@ -1,0 +1,68 @@
+{
+  "control_fixture": true,
+  "user_confirmation": null,
+  "purpose": "Deterministic evidence-consumption example; not real research or authorization.",
+  "sources": [
+    {
+      "source_id": "filing-v2",
+      "publication_date": "2026-03-01",
+      "observation_period": "2025",
+      "version": "v2 corrected",
+      "status": "current",
+      "original_locator": "evidence-fixture/filing.json#note-4-table-2",
+      "lineage": "issuer-filing",
+      "content_file": "evidence-fixture/filing.json"
+    },
+    {
+      "source_id": "news-copy",
+      "publication_date": "2026-03-02",
+      "observation_period": "2025",
+      "version": "web article",
+      "status": "current",
+      "original_locator": "evidence-fixture/news-copy.md#paragraph-3",
+      "lineage": "filing-v2",
+      "content_file": "evidence-fixture/news-copy.md"
+    },
+    {
+      "source_id": "market-v1",
+      "publication_date": "2026-01-15",
+      "observation_period": "2025",
+      "version": "2026-R1",
+      "status": "superseded",
+      "original_locator": "evidence-fixture/market-series.csv#2026-R1",
+      "lineage": "association-series",
+      "content_file": "evidence-fixture/market-series.csv"
+    },
+    {
+      "source_id": "market-v2",
+      "publication_date": "2026-02-15",
+      "observation_period": "2025",
+      "version": "2026-R2",
+      "status": "current",
+      "original_locator": "evidence-fixture/market-series.csv#2026-R2",
+      "lineage": "association-series",
+      "content_file": "evidence-fixture/market-series.csv"
+    },
+    {
+      "source_id": "survey-original",
+      "publication_date": "2026-02-20",
+      "observation_period": "2025-10/2025-12",
+      "version": "published",
+      "status": "current",
+      "original_locator": "evidence-fixture/survey.json#methods-and-table-3",
+      "lineage": "survey-study",
+      "content_file": "evidence-fixture/survey.json"
+    },
+    {
+      "source_id": "tushare-attempt",
+      "publication_date": "2026-09-06",
+      "observation_period": "2025",
+      "version": "endpoint response",
+      "status": "no_access",
+      "original_locator": "evidence-fixture/tushare-error.json#http-403",
+      "lineage": "tushare-endpoint",
+      "content_file": "evidence-fixture/tushare-error.json"
+    }
+  ]
+}
+

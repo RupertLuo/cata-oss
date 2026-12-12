@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "releaseId": "skills-v2026.07.11.1",
+  "releaseSequence": 1,
+  "bundleFormatVersion": 2,
+  "minimumAppServerVersion": "0.1.0",
+  "maximumAppServerVersion": "0.1.0",
+  "minimumPrivateProtocolVersion": 37,
+  "maximumPrivateProtocolVersion": 37,
+  "bundle": { "url": "http://127.0.0.1/bundle", "length": 10, "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" },
+  "manifest": { "url": "http://127.0.0.1/manifest", "length": 10, "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }
+}

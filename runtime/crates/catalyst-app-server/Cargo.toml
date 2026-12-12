@@ -1,0 +1,60 @@
+[package]
+name = "catalyst-app-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+base64 = "0.22"
+anyhow = "1"
+catalyst-app-server-protocol = { path = "../catalyst-app-server-protocol" }
+catalyst-auth-client = { path = "../catalyst-auth-client" }
+catalyst-auth-protocol = { path = "../catalyst-auth-protocol" }
+catalyst-runtime = { path = "../catalyst-runtime" }
+catalyst-desktop-core = { path = "../catalyst-desktop-core" }
+catalyst-document-runtime = { path = "../catalyst-document-runtime" }
+catalyst-private-skills = { path = "../catalyst-private-skills" }
+chrono = "0.4"
+getrandom = "0.3"
+clap = { version = "4", features = ["derive"] }
+codex-app-server = { path = "../../../codex/codex-rs/app-server" }
+codex-app-server-protocol = { path = "../../../codex/codex-rs/app-server-protocol" }
+codex-arg0 = { path = "../../../codex/codex-rs/arg0" }
+codex-exec-server = { path = "../../../codex/codex-rs/exec-server" }
+codex-core = { path = "../../../codex/codex-rs/core" }
+codex-extension-api = { path = "../../../codex/codex-rs/ext/extension-api" }
+codex-home = { path = "../../../codex/codex-rs/codex-home" }
+codex-protocol = { path = "../../../codex/codex-rs/protocol" }
+codex-utils-cli = { path = "../../../codex/codex-rs/utils/cli" }
+codex-tools = { path = "../../../codex/codex-rs/tools" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde_json = "1"
+percent-encoding = "2"
+pulldown-cmark = { version = "0.10", default-features = false }
+serde = { version = "1", features = ["derive"] }
+secrecy = "0.10"
+toml = "0.9"
+rusqlite = "0.39"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "rt", "sync"] }
+tracing = "0.1"
+thiserror = "2"
+codex-utils-sensitive-string = { path = "../../../codex/codex-rs/utils/sensitive-string" }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["fs"] }
+
+[build-dependencies]
+toml = "0.9"
+
+[dev-dependencies]
+codex-utils-path-uri = { path = "../../../codex/codex-rs/utils/path-uri" }
+codex-client = { path = "../../../codex/codex-rs/codex-client" }
+http = "1"
+syn = { version = "2", features = ["full", "visit"] }
+catalyst-runtime = { path = "../catalyst-runtime", features = ["test-support"] }
+codex-app-server-client = { path = "../../../codex/codex-rs/app-server-client" }
+codex-skills-extension = { path = "../../../codex/codex-rs/ext/skills" }
+tempfile = "3"
+toml = "0.9"

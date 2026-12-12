@@ -1,0 +1,30 @@
+# Boundary: Catalyst private-Skill packaging metadata for investment-agreement-review; the synchronized Skill body remains authoritative.
+schema_version = 2
+skill_id = "investment-agreement-review"
+version = "1.4.1"
+required_capability = "skill.investment-agreement-review"
+dependencies = []
+
+[runtime]
+files = [
+  "agents/openai.yaml",
+  "assets/documents-profile.json",
+  "assets/docx-profile.yaml",
+  "examples/format-fixture.md",
+  "references/china-law-checklist.md",
+  "references/content-trust-gate.md",
+  "references/delivery-actions.md",
+  "references/delivery-correspondence.md",
+  "references/finding-contract.md",
+  "references/review-checklist.md",
+  "references/word_delivery_format.md",
+  "scripts/agreement_ooxml.py",
+  "scripts/apply-approved-findings.mjs",
+  "scripts/delivery-gate.mjs",
+  "scripts/export-customer-summary.mjs",
+  "scripts/inspect-source.mjs",
+  "scripts/ooxml-inspection-core.mjs",
+  "scripts/safe-fs.mjs",
+  "scripts/validate-delivery-correspondence.mjs",
+  "scripts/validate-finding-ledger.mjs",
+]

@@ -1,0 +1,92 @@
+/* Shared picker appearance; each control owns its popup geometry and option layout. */
+
+.catalyst-select,
+.catalyst-ui-combobox {
+  width: 100%;
+  min-width: 0;
+}
+
+.catalyst-ui-select-trigger,
+.catalyst-ui-combobox-trigger {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 9px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--cw-text);
+  background: var(--cw-surface-subtle);
+  border: 1px solid var(--cw-border);
+  border-radius: 7px;
+}
+
+.catalyst-ui-select-trigger > span,
+.catalyst-ui-combobox-trigger > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.catalyst-ui-select-trigger > svg,
+.catalyst-ui-combobox-trigger > svg {
+  flex: 0 0 auto;
+  color: var(--cw-text-muted);
+  transition: transform var(--acc-chevron) var(--acc-ease);
+}
+
+.catalyst-ui-select-trigger:focus-visible,
+.catalyst-ui-combobox-trigger:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--cw-accent) 28%, transparent);
+  outline-offset: 1px;
+}
+
+.catalyst-ui-select-trigger:disabled,
+.catalyst-ui-combobox-trigger:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+
+.catalyst-ui-select-trigger[data-popup-open] > svg,
+.catalyst-ui-combobox-trigger[data-popup-open] > svg {
+  transform: rotate(180deg);
+}
+
+.catalyst-ui-select-listbox,
+.catalyst-ui-combobox-list {
+  display: grid;
+  max-height: min(280px, var(--available-height));
+  overflow-y: auto;
+  outline: 0;
+}
+
+.catalyst-ui-select-option:hover,
+.catalyst-ui-select-option[data-highlighted],
+.catalyst-ui-select-option[aria-selected="true"],
+.catalyst-ui-combobox-option:hover,
+.catalyst-ui-combobox-option[data-highlighted],
+.catalyst-ui-combobox-option[data-selected] {
+  background: var(--cw-surface-muted);
+}
+
+.catalyst-ui-select-option[aria-selected="true"],
+.catalyst-ui-combobox-option[data-selected] {
+  color: var(--cw-accent);
+  font-weight: 600;
+}
+
+.catalyst-ui-select-option[data-disabled],
+.catalyst-ui-combobox-option[data-disabled] {
+  cursor: default;
+  opacity: 0.42;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalyst-ui-select-trigger > svg,
+  .catalyst-ui-combobox-trigger > svg {
+    transition: none;
+  }
+}

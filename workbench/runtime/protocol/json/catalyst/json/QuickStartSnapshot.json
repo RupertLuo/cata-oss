@@ -1,0 +1,181 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "QuickStartSnapshot",
+  "type": "object",
+  "required": [
+    "allowedArtifactKinds",
+    "available",
+    "description",
+    "id",
+    "inputFields",
+    "label",
+    "outputFormat",
+    "promptTemplate",
+    "version"
+  ],
+  "properties": {
+    "allowedArtifactKinds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "available": {
+      "type": "boolean"
+    },
+    "defaultSkill": {
+      "default": null,
+      "anyOf": [
+        {
+          "$ref": "#/definitions/SkillReferenceSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "inputFields": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/QuickStartInputFieldSnapshot"
+      }
+    },
+    "label": {
+      "type": "string"
+    },
+    "outputFormat": {
+      "type": "string"
+    },
+    "promptTemplate": {
+      "type": "string"
+    },
+    "unavailableCode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "QuickStartInputFieldSnapshot": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "options",
+        "required"
+      ],
+      "properties": {
+        "defaultValue": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "helpText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/QuickStartInputKindSnapshot"
+        },
+        "label": {
+          "type": "string"
+        },
+        "maximum": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int32"
+        },
+        "minimum": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int32"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/QuickStartInputOptionSnapshot"
+          }
+        },
+        "placeholder": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "QuickStartInputKindSnapshot": {
+      "type": "string",
+      "enum": [
+        "text",
+        "longText",
+        "select",
+        "yearRange"
+      ]
+    },
+    "QuickStartInputOptionSnapshot": {
+      "type": "object",
+      "required": [
+        "label",
+        "value"
+      ],
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SkillReferenceSnapshot": {
+      "type": "object",
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

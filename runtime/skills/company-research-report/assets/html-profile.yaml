@@ -1,0 +1,99 @@
+# Boundary: Skill-owned declarative HTML format profile; not renderer implementation or company-research content.
+schema_version: 1
+id: company-research-report
+generation_mode: browser-native-html
+standalone_document_required: true
+template:
+  path: templates/report.html
+  required: true
+  role: visual-and-structural-scaffold
+  factual_content_from_template: forbidden
+  unresolved_template_markers_in_final: forbidden
+visual_direction:
+  name: investment-banking-research
+  traits:
+    - white-paper-background
+    - deep-navy-structure
+    - restrained-gold-accents
+    - serif-editorial-typography
+    - dense-structured-layout
+    - restrained-professional-print-ready
+typography:
+  font_embedding_required: false
+  external_font_loading: forbidden
+  font_stack: '"Times New Roman", "KaiTi", "Kaiti SC", "STKaiti", serif'
+  latin_and_digits_primary: Times New Roman
+  simplified_chinese_primary: KaiTi
+  chinese_fallbacks:
+    - Kaiti SC
+    - STKaiti
+required_pages_or_sections:
+  - report-cover
+  - research-scope
+  - executive-summary
+  - company-identity
+  - business-model
+  - operating-drivers-and-unit-economics
+  - industry-and-competition
+  - financial-quality
+  - forecast-and-scenarios
+  - governance-and-capital-structure
+  - valuation-and-comparables
+  - catalysts-and-risks
+  - diligence-actions
+  - sources-and-limitations
+conditional_sections:
+  private-company:
+    - management-claims-verification
+    - public-information-coverage
+    - customer-order-and-delivery-evidence
+    - financing-cap-table-and-runway
+    - listed-comparable-anchors
+  update-report:
+    - thesis-delta-ledger
+  explicit-market-strategy-request:
+    - optional-market-strategy-appendix
+navigation:
+  table_of_contents: required
+  stable_section_anchors: required
+layout_density:
+  meaningful_content_coverage_min: 0.9
+  empty_containers_count_as_content: false
+  large_unexplained_blank_regions: forbidden
+  aesthetic_whitespace: limited_and_intentional
+  remediation_order:
+    - add_decision_useful_sourced_content
+    - increase_typography_or_visual_scale
+    - rebalance_spacing_and_component_dimensions
+content_integrity:
+  text_clipping: forbidden
+  semantic_visual_clipping: forbidden
+  source_visual_edge_truncation: forbidden
+  overflow_hidden_may_mask_content: false
+  decorative_crop_allowed_only_without_semantic_loss: true
+  visual_inspection: every_page_or_key_state
+assets:
+  absolute_file_urls_forbidden: true
+  allowed:
+    - data-uri
+    - inline-svg
+    - relative-packaged-file
+  external_runtime_cdn_for_core_content: forbidden
+print:
+  css_required: true
+  repeat_table_headers: true
+  avoid_heading_orphans: true
+  preserve_chart_legibility: true
+  pdf_from_same_html: required
+validation:
+  client_ready: required
+  browser_console_errors: 0
+  broken_resources: 0
+  overflow: forbidden
+  internal_links: required
+  source_links: required
+  screenshot_every_page_or_state: true
+  print_preview_required: true
+  pdf_page_visual_qa: required_when_generated
+  layout_density_gate: required
+  content_integrity_gate: required

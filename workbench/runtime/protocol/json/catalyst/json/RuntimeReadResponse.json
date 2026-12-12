@@ -1,0 +1,163 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RuntimeReadResponse",
+  "type": "object",
+  "required": [
+    "capabilities",
+    "privateProtocolVersion",
+    "product",
+    "version"
+  ],
+  "properties": {
+    "capabilities": {
+      "$ref": "#/definitions/RuntimeCapabilities"
+    },
+    "privateProtocolVersion": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0.0
+    },
+    "product": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "definitions": {
+    "DocumentRuntimeReadinessSnapshot": {
+      "type": "string",
+      "enum": [
+        "ready",
+        "missing",
+        "invalid",
+        "unsupported"
+      ]
+    },
+    "PrivateSkillReadinessSnapshot": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "releaseId",
+            "releaseSequence",
+            "status"
+          ],
+          "properties": {
+            "releaseId": {
+              "type": "string"
+            },
+            "releaseSequence": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "ready"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "missing"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "invalid"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "incompatible"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "rollbackRejected"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "authorizationUnavailable"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "RuntimeCapabilities": {
+      "type": "object",
+      "required": [
+        "credentialManagement",
+        "documentRuntime",
+        "privateSkills",
+        "providerRegistry",
+        "tavilyWebRun"
+      ],
+      "properties": {
+        "credentialManagement": {
+          "type": "boolean"
+        },
+        "documentRuntime": {
+          "$ref": "#/definitions/DocumentRuntimeReadinessSnapshot"
+        },
+        "privateSkills": {
+          "$ref": "#/definitions/PrivateSkillReadinessSnapshot"
+        },
+        "providerRegistry": {
+          "type": "boolean"
+        },
+        "tavilyWebRun": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

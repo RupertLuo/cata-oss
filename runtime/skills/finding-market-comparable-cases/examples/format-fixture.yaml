@@ -1,0 +1,49 @@
+# Boundary: Deterministic format-only fixture for the finding-market-comparable-cases Product Skill; not business conclusions or production data.
+schema_version: 1
+skill_id: finding-market-comparable-cases
+purpose: Validate the default standalone HTML structure, source presentation, responsive layout and QA scope.
+input:
+  subject: Example Regulatory Event Cases
+  as_of: '2026-07-13'
+  synthetic_fixture: true
+expected:
+  default_format: html
+  required_sections:
+    - report-header
+    - executive-summary
+    - research-scope
+    - case-overview
+    - case-details
+    - project-implications
+    - source-ledger
+    - completeness-boundary
+  checks:
+    - standalone_html
+    - deterministic_template_build
+    - html_escaped
+    - source_registry_sidecar_present
+    - source_references_resolve
+    - source_urls_present
+    - retrieval_dates_present_per_source
+    - completeness_boundary_present
+    - browser_rendered
+    - browser_console_errors_are_zero
+    - broken_resources_are_zero
+    - chinese_client_uses_chinese_primary_labels_with_necessary_english_terms
+    - formal_mode_has_at_least_10_verified_cases
+    - formal_mode_targets_12_verified_cases
+    - at_least_3_distinct_regulatory_paths
+    - each_case_has_at_least_1_official_primary_source
+    - required_case_fields_are_complete
+    - scoring_distinguishes_strong_moderate_context_and_excluded_cases
+  visual:
+    - title_hierarchy
+    - readable_case_overview
+    - wide_tables_scroll_horizontally
+    - case_details_use_full_width
+    - no_clipping
+    - body_and_data_regions_use_white_background
+    - light_fills_are_reserved_for_semantic_hierarchy
+    - labels_have_no_clipping_or_overlap
+    - narrow_viewport_preserves_readability
+    - print_styles_preserve_semantic_content

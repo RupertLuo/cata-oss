@@ -1,0 +1,82 @@
+{
+  "project": "skills/ppt-master/references/ai-image-comparison/rendering",
+  "generated_at": "2026-05-15",
+  "comparison_set": "rendering",
+  "baseline": {
+    "palette": "cool-corporate",
+    "subject": "a confident professional standing beside an upward growth chart, looking forward",
+    "composition": "single-subject hero (image-generator.md §4.1 Primitive A)"
+  },
+  "color_scheme": {
+    "primary": "#1E3A5F",
+    "secondary": "#F8F9FA",
+    "accent": "#D4AF37"
+  },
+  "deck_style_anchor": "Single subject hero composition, cool-corporate palette: secondary off-white #F8F9FA dominates background (60-70%), primary deep navy #1E3A5F carries main subject, accent gold #D4AF37 in small emphasis points only.",
+  "items": [
+    {
+      "filename": "minimalist-swiss.png",
+      "purpose": "Rendering comparison — minimalist-swiss",
+      "aspect_ratio": "16:9",
+      "prompt": "Strict Swiss-grid minimalist composition with rigorous modular grid alignment, reduced geometric primitives (clean rectangles, perfect circles, single-weight lines), no decoration, no gradients, no shadows, generous aggressive whitespace. Subject: a stylized confident professional silhouette standing beside an upward growth chart reduced to a single straight diagonal line — both elements snapped to the grid. Single dominant composition occupying 60-70% of the canvas (hero composition), with deliberate negative space carrying as much weight as filled areas. Color behavior is restrained-corporate: secondary off-white #F8F9FA occupies 70% of the canvas as vast calm field; primary deep navy #1E3A5F carries the silhouette and chart line as flat solid block; accent gold #D4AF37 appears only as one thin horizontal rule or single small dot at a rule-of-thirds intersection, under 3%. No fourth color. 18-20% inner padding. No embedded text or labels.",
+      "alt_text": "Minimalist-swiss hero rendering: gridded silhouette and chart line in deep navy on vast off-white field with single gold accent",
+      "status": "Generated"
+    },
+    {
+      "filename": "editorial.png",
+      "purpose": "Rendering comparison — editorial",
+      "aspect_ratio": "16:9",
+      "prompt": "Magazine-style editorial infographic, refined typography hierarchy, balanced gutters, paper-grain texture at 8% opacity, deliberate negative space, considered composition with magazine-spread feel. Subject: a confident professional rendered as an editorial illustration standing beside an upward growth chart styled as a magazine data visualization. Single dominant subject occupying 60-70% of the canvas (hero composition). Color behavior is restrained editorial: secondary off-white #F8F9FA carries the magazine-paper field with subtle paper-grain (about 65%); primary deep navy #1E3A5F anchors the dominant figure and main chart block (about 28%); accent gold #D4AF37 appears as one thin horizontal rule and one small highlight marker totaling under 7%. No fourth color. 12-20% inner safe-zone padding. No embedded text or labels visible in the image.",
+      "alt_text": "Editorial magazine hero rendering: professional and growth chart with magazine-spread feel, navy on cream-white with gold rule",
+      "status": "Generated"
+    },
+    {
+      "filename": "corporate-photo.png",
+      "purpose": "Rendering comparison — corporate-photo",
+      "aspect_ratio": "16:9",
+      "prompt": "Editorial corporate photography, real human subject in modern office environment, natural soft window lighting, magazine-quality, slight depth of field, photo-realistic. Subject: a confident professional standing beside an upward growth chart projected on a screen or printed on a wall, looking forward. Single dominant subject occupying 60-70% of the canvas (hero composition). Color grading is restrained-corporate: muted off-white #F8F9FA tones in the environment dominate as calm breathing space (about 65%); deep navy #1E3A5F appears as the dominant clothing or screen tone of the subject area; warm gold #D4AF37 grade appears only as a small environmental accent — perhaps a metal detail or warm light glow — under 5% of the area. No saturated extra colors. 12-20% inner safe-zone padding around the subject. No embedded text in the image.",
+      "alt_text": "Corporate photography hero rendering: real professional in modern office beside growth chart, navy and off-white grade with gold accent",
+      "status": "Generated"
+    },
+    {
+      "filename": "digital-dashboard.png",
+      "purpose": "Rendering comparison — digital-dashboard",
+      "aspect_ratio": "16:9",
+      "prompt": "Polished UI dashboard aesthetic, screen-like surface with cards and chart elements, subtle drop shadows under cards, clean data-viz typography feel, modern SaaS look. Subject: a dashboard view dominated by an upward growth chart card with a confident professional avatar overlaid on the side. Single dominant composition occupying 60-70% of the canvas (hero composition). Color behavior is restrained-corporate dashboard: secondary off-white #F8F9FA dominates as the UI surface (about 70%); primary deep navy #1E3A5F carries the main chart bars and dominant card header; accent gold #D4AF37 reserved for one highlighted KPI marker totaling under 5%. Soft 8% drop shadows under cards. No fourth color. 12-20% inner safe-zone padding. No embedded text labels, no HEX codes visible.",
+      "alt_text": "Digital dashboard hero rendering: growth chart UI card with professional avatar in deep navy on off-white with gold KPI",
+      "status": "Generated"
+    },
+    {
+      "filename": "blueprint.png",
+      "purpose": "Rendering comparison — blueprint",
+      "aspect_ratio": "16:9",
+      "prompt": "Technical schematic blueprint style, fine grid background, monospace cues, drafting lines, blueprint annotation aesthetic with measurement marks and structural callout lines. Subject: a stylized blueprint of a confident professional figure standing beside a schematic upward growth chart, both rendered as engineering drawings with clean line weights. Single dominant composition occupying 60-70% of the canvas (hero composition). Color behavior is restrained-corporate blueprint: secondary off-white #F8F9FA carries the paper field with subtle grid (about 65%); primary deep navy #1E3A5F carries all schematic linework and the dominant figure outlines (about 28%); accent gold #D4AF37 appears only as one or two highlighted callout markers totaling under 5%. No fourth color. 12-20% inner safe-zone padding. No embedded text or measurement numbers as legible labels.",
+      "alt_text": "Blueprint schematic hero rendering: technical drawing of professional and growth chart in deep navy on off-white with gold callouts",
+      "status": "Generated"
+    },
+    {
+      "filename": "vector-illustration.png",
+      "purpose": "Rendering comparison — vector-illustration",
+      "aspect_ratio": "16:9",
+      "prompt": "Clean flat vector illustration with bold geometric shapes, sharp edges, no gradients, no shadows, solid flat fills throughout. Subject: a confident professional standing beside an upward growth chart, looking forward. Single dominant subject occupying 60-70% of the canvas (hero composition). Color behavior is restrained-corporate: secondary off-white #F8F9FA occupies 60-70% of the canvas as calm breathing space; primary deep navy #1E3A5F carries the main subject in confident solid blocks; accent gold #D4AF37 appears only in one or two small emphasis points totaling under 5% of the area. No fourth color. 12-20% inner safe-zone padding around the subject. No embedded text labels, no HEX codes or color names visible in the image.",
+      "alt_text": "Vector illustration hero rendering: confident professional beside growth chart, deep navy on off-white with gold accent",
+      "status": "Generated"
+    },
+    {
+      "filename": "3d-isometric.png",
+      "purpose": "Rendering comparison — 3d-isometric",
+      "aspect_ratio": "16:9",
+      "prompt": "Isometric 3D rendering with axonometric perspective, subtle ambient shadows at 8% opacity, soft volumetric forms, slight gradient shading on lit faces. Subject: a confident professional standing beside an upward growth chart, looking forward — both subject and chart rendered as isometric 3D forms. Single dominant scene occupying 60-70% of the canvas (hero composition). Color behavior is restrained-corporate: secondary off-white #F8F9FA occupies 60-70% of the canvas as calm breathing space; primary deep navy #1E3A5F carries the main isometric forms; accent gold #D4AF37 appears only in one or two small emphasis points totaling under 5% of the area. No fourth color. 12-20% inner safe-zone padding. No embedded text labels, no HEX codes visible.",
+      "alt_text": "3D isometric hero rendering: isometric professional and growth chart in deep navy on off-white with gold accent",
+      "status": "Generated"
+    },
+    {
+      "filename": "warm-scene.png",
+      "purpose": "Rendering comparison — warm-scene",
+      "aspect_ratio": "16:9",
+      "prompt": "Golden-hour cinematic warmth, soft directional sunlight from low angle, warm color grading throughout, atmospheric haze, lifestyle photography feel. Subject: a confident professional standing beside an upward growth chart bathed in warm golden-hour light, looking forward toward the light source. Single dominant subject occupying 60-70% of the canvas (hero composition). Color grading is restrained-corporate warmed: soft off-white #F8F9FA highlights carry the warmly lit field and atmospheric haze (about 60%); deep navy #1E3A5F appears in the shadowed clothing and shadowed side of the chart (about 30%); warm gold #D4AF37 grade carries the golden-hour light itself and rim lighting on the subject totaling about 10%. No saturated extra colors. 12-20% inner safe-zone padding. No embedded text in the image.",
+      "alt_text": "Warm-scene hero rendering: cinematic golden-hour photo of professional and growth chart with navy shadows and gold light",
+      "status": "Generated"
+    }
+  ]
+}

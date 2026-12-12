@@ -1,0 +1,52 @@
+# Boundary: shared visual and structural defaults for financial workbooks; domain Skills own assumptions and valuation judgment.
+schema_version: 1
+id: catalyst-financial-model
+format: xlsx
+
+workbook:
+  calculation_mode: automatic
+  full_recalculation_on_open: true
+  external_workbook_links: forbidden_by_default
+  required_roles:
+    - assumptions
+    - calculations
+    - outputs
+    - checks
+
+periods:
+  chronological_left_to_right: true
+  historical_suffix: A
+  forecast_suffix: E
+  boundary_must_be_visible: true
+
+style:
+  font: Arial
+  cjk_font: Microsoft YaHei
+  title_fill: "#17365D"
+  title_font: "#FFFFFF"
+  section_fill: "#D9EAF7"
+  hardcode_font: "#0000FF"
+  formula_font: "#000000"
+  cross_sheet_formula_font: "#008000"
+  external_link_font: "#FF0000"
+  review_fill: "#FFF2CC"
+  output_fill: "#BDD7EE"
+  pass_fill: "#E2F0D9"
+  fail_fill: "#F4CCCC"
+
+number_formats:
+  currency: "#,##0;(#,##0);-"
+  currency_one_decimal: "#,##0.0;(#,##0.0);-"
+  percentage: "0.0%;(0.0%);-"
+  multiple: "0.0x"
+  integer: "#,##0;(#,##0);-"
+  decimal: "0.0;(0.0);-"
+  date: "yyyy-mm-dd"
+
+validation:
+  formula_cells_remain_formulas: true
+  constants_inside_formulas_forbidden: true
+  key_outputs_link_to_model_cells: true
+  checks_sheet_has_no_known_failures: true
+  every_client_visible_sheet_requires_review: true
+

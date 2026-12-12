@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "sherpaOnnx": {
+    "version": "1.13.4",
+    "revision": "8e7ca3cdfae616420b951ce063dc53dbcf2cc572",
+    "repository": "https://github.com/k2-fsa/sherpa-onnx.git",
+    "onnxRuntimeVersion": "1.27.0",
+    "macosArm64CoreWheel": {
+      "fileName": "sherpa_onnx_core-1.13.4-py3-none-macosx_11_0_arm64.whl",
+      "url": "https://files.pythonhosted.org/packages/a2/26/d0d6bebea4ef8b7de6eed1a335235d1acce9197425c08eecb57ef107904d/sherpa_onnx_core-1.13.4-py3-none-macosx_11_0_arm64.whl",
+      "sha256": "7820183581b711a68e30281a4fb36c0af8ef5615bfc789234fb259439824a014"
+    },
+    "windowsX64CoreWheel": {
+      "fileName": "sherpa_onnx_core-1.13.4-py3-none-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/95/b0/c3d59ac76f3db873e41bd0cb4fc30b352a278da3289217985aaae3650211/sherpa_onnx_core-1.13.4-py3-none-win_amd64.whl",
+      "sha256": "0a6949cf0fd83adb9fbcfdf5c27b8907a57f7b48626db703c7f6037be9b61764"
+    }
+  },
+  "assets": [
+    {
+      "fileName": "sherpa-onnx-funasr-nano-int8-2025-12-30.tar.bz2",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-funasr-nano-int8-2025-12-30.tar.bz2",
+      "sha256": "eb43d7ccc2e86b243f6a03b7df361033dda66db9523d1a92bf6aca2b50c9476b"
+    },
+    {
+      "fileName": "silero_vad.onnx",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+      "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6"
+    }
+  ],
+  "sidecar": {
+    "executable": "funasr-nano-sidecar",
+    "linkage": "separate-process",
+    "protocolSchemaVersion": 1
+  }
+}

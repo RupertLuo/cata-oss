@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "data": {
+    "list": [
+      {
+        "fakeid": "MzA3ODMxNTIxMA==",
+        "nickname": "太空与网络",
+        "alias": "satnetdy",
+        "round_head_img": "https://mmbiz.qlogo.cn/example/0",
+        "source_state": "preset",
+        "service_type": 1
+      }
+    ],
+    "total": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AccountRegisterParams",
+  "type": "object",
+  "required": [
+    "email",
+    "inviteCode",
+    "name",
+    "password"
+  ],
+  "properties": {
+    "email": {
+      "type": "string"
+    },
+    "inviteCode": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "password": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,114 @@
+/* Boundary: Workbench Renderer research-repository layout and titlebar presentation only. */
+
+.research-repository-page {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  background: var(--cw-surface-subtle);
+}
+
+.research-repository-page .research-repository-tabpanel {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.research-repository-page .research-repository-titlebar {
+  display: flex;
+  min-height: 52px;
+  flex: 0 0 52px;
+  align-items: center;
+  gap: 36px;
+  padding: 0 clamp(20px, 4vw, 56px);
+  background: var(--cw-canvas);
+  border-bottom: 1px solid var(--cw-border);
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+.research-repository-page .research-repository-titlebar button {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.research-repository-page .research-repository-titlebar h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+
+.research-repository-page .research-repository-home {
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+.research-repository-page .research-repository-home:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--cw-accent);
+  outline-offset: 3px;
+}
+
+.research-repository-page .research-repository-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--cw-surface-muted);
+  border-radius: 999px;
+}
+
+.research-repository-page .research-repository-tabs button {
+  position: relative;
+  z-index: 1;
+  min-height: 28px;
+  padding: 0 14px;
+  color: var(--cw-text-muted);
+  background: transparent;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color var(--tabs-dur) var(--tabs-ease);
+}
+
+.research-repository-page .research-repository-tabs button:hover,
+.research-repository-page .research-repository-tabs button[aria-selected="true"] {
+  color: var(--cw-text);
+}
+
+.research-repository-page .research-repository-tab-pill {
+  position: absolute;
+  z-index: 0;
+  inset: 3px;
+  background: var(--cw-canvas);
+  border-radius: 999px;
+  box-shadow: var(--cw-shadow-float);
+  pointer-events: none;
+}
+
+.research-repository-page .research-repository-tabs button:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--cw-accent);
+  outline-offset: 3px;
+}
+
+:root[data-desktop-platform="darwin"] .is-rail-collapsed .research-repository-page .research-repository-titlebar {
+  padding-left: 84px;
+}
+
+:root[data-desktop-platform="win32"] .is-rail-collapsed .research-repository-page .research-repository-titlebar {
+  padding-left: 8px;
+}
+
+:root[data-theme^="catalyst"] .research-repository-page .research-repository-titlebar {
+  border-bottom: 1px solid var(--cw-border);
+}

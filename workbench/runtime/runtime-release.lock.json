@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 3,
+  "signingKeyId": "runtime-release-root-2026-01",
+  "signingPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7pY8hSVTkBJmHx7dyR5Yt6Z9dlgIoZKVm8AHPlA9H5s=\n-----END PUBLIC KEY-----\n",
+  "platforms": {
+    "windows-x64": {
+      "releaseTag": "runtime-v0.1.0-dev.48",
+      "runtimeVersion": "0.1.0-dev.48",
+      "catalystPackageVersion": "0.1.0",
+      "codexRevision": "e30f508d8b353ab5a5760e47ad42570597ce2507",
+      "privateSkillBundleFormat": 5,
+      "privateProtocolVersion": 41,
+      "protocolSchemaDigest": "eba405fa5cdb69e254f09187d33275f57670bc69b10ff6d3b9b92cd1e3608a7a",
+      "sourceCommit": "1fa8183f1742c4dd8be3a907d30527909aabfcb7",
+      "archive": {
+        "url": "https://api.github.com/repos/RupertLuo/catalyst-codex-private/releases/assets/509844746",
+        "length": 488966863,
+        "sha256": "9b094c4773b2de3f88886ecc658a153762102b4ec94498aa713af789c9811706"
+      },
+      "manifest": {
+        "url": "https://api.github.com/repos/RupertLuo/catalyst-codex-private/releases/assets/509841458",
+        "length": 5155534,
+        "sha256": "e729f7da5f458ce450ae2b6062740cbd1844b736f6af0a4199cb2b8f01096698"
+      },
+      "signature": {
+        "url": "https://api.github.com/repos/RupertLuo/catalyst-codex-private/releases/assets/509842432",
+        "length": 151,
+        "sha256": "d97486bfa4cfc0c2109ba56c6c874ee64d505526eb80eaeb945ed571be805649"
+      }
+    },
+    "darwin-arm64": {
+      "releaseTag": "runtime-v0.1.0-dev.48",
+      "runtimeVersion": "0.1.0-dev.48",
+      "catalystPackageVersion": "0.1.0",
+      "codexRevision": "e30f508d8b353ab5a5760e47ad42570597ce2507",
+      "privateSkillBundleFormat": 5,
+      "privateProtocolVersion": 41,
+      "protocolSchemaDigest": "eba405fa5cdb69e254f09187d33275f57670bc69b10ff6d3b9b92cd1e3608a7a",
+      "sourceCommit": "1fa8183f1742c4dd8be3a907d30527909aabfcb7",
+      "archive": {
+        "url": "https://api.github.com/repos/RupertLuo/catalyst-codex-private/releases/assets/509848410",
+        "length": 373636214,
+        "sha256": "7e199063cbdc030f8b712f7853e98cc4d2b481bfa02cbe75a163686a9b5a118f"
+      },
+      "manifest": {
+        "url": "https://api.github.com/repos/RupertLuo/catalyst-codex-private/releases/assets/509841648",
+        "length": 5283669,
+        "sha256": "668875a3a912bb203c27a9533531796b67ce469fb6c93254f9db0a3011063a53"
+      },
+      "signature": {
+        "url": "https://api.github.com/repos/RupertLuo/catalyst-codex-private/releases/assets/509843531",
+        "length": 151,
+        "sha256": "8c684c2d004f4a8fb89d41fd56095f8426566d6c59e2e46d7e77eb24ae1d6531"
+      }
+    }
+  }
+}

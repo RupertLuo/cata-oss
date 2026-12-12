@@ -1,0 +1,9 @@
+{
+  "serviceInstanceId": "service-contract-fixture",
+  "sequence": 1,
+  "revision": 17,
+  "kind": "runtime.stateChanged",
+  "payload": {
+    "state": "ready"
+  }
+}

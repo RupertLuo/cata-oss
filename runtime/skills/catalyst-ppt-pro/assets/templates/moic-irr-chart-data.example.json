@@ -1,0 +1,89 @@
+{
+  "schema": "catalyst.chart-data-manifest.v1",
+  "charts": [
+    {
+      "chart_id": "gross-moic-by-exit",
+      "chart_type": "bar",
+      "period": "investment-life scenarios",
+      "basis": "gross-equity-return",
+      "category_ids": [
+        "exit-low",
+        "exit-base",
+        "exit-high"
+      ],
+      "category_labels": [
+        "Exit USD 700m",
+        "Exit USD 850m",
+        "Exit USD 1,000m"
+      ],
+      "series": [
+        {
+          "series_id": "gross-moic",
+          "role": "value",
+          "metric_id": "gross-moic",
+          "unit": "x",
+          "display_decimals": 2,
+          "values": [
+            1.45,
+            1.73,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "chart_id": "gross-irr-sensitivity",
+      "chart_type": "heatmap",
+      "period": "investment-life scenarios",
+      "basis": "gross-equity-return",
+      "category_ids": [
+        "exit-low",
+        "exit-base",
+        "exit-high"
+      ],
+      "category_labels": [
+        "Exit USD 700m",
+        "Exit USD 850m",
+        "Exit USD 1,000m"
+      ],
+      "series": [
+        {
+          "series_id": "holding-4",
+          "role": "row",
+          "metric_id": "gross-irr",
+          "unit": "%",
+          "display_decimals": 2,
+          "values": [
+            10.58,
+            15.69,
+            20.18
+          ]
+        },
+        {
+          "series_id": "holding-5",
+          "role": "row",
+          "metric_id": "gross-irr",
+          "unit": "%",
+          "display_decimals": 2,
+          "values": [
+            8.52,
+            12.54,
+            16.05
+          ]
+        },
+        {
+          "series_id": "holding-6",
+          "role": "row",
+          "metric_id": "gross-irr",
+          "unit": "%",
+          "display_decimals": 2,
+          "values": [
+            7.13,
+            10.46,
+            13.34
+          ]
+        }
+      ]
+    }
+  ]
+}

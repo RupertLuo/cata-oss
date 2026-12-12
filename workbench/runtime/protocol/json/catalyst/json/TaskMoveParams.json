@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TaskMoveParams",
+  "type": "object",
+  "required": [
+    "taskId"
+  ],
+  "properties": {
+    "parentTaskId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "taskId": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

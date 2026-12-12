@@ -1,0 +1,55 @@
+# Rust 构建产物
+/target/
+
+# Node.js 依赖、包管理器缓存与前端构建产物
+/node_modules/
+**/node_modules/
+**/dist/
+/.pnpm-store/
+
+# 测试与覆盖率产物
+**/coverage/
+**/playwright-report/
+**/test-results/
+
+# 本机 IDE 与操作系统元数据
+/.idea/
+/.vscode/
+.DS_Store
+
+# 本地日志与调试符号
+*.log
+*.pdb
+/report.*.json
+
+# Python 缓存
+*.pyc
+**/__pycache__/
+
+# 本地 Runtime、worktree、规划与 Agent 配置
+.runtime
+.worktrees/
+.planning/
+.superpowers/
+/AGENTS.override.md
+/.codex/
+/.qoder/
+/.claude/settings.local.json
+.claude/worktrees/
+
+# Electron vendor、安装包与本机构建产物
+/apps/desktop/vendor/
+/apps/desktop/out/
+/apps/desktop/out-startup-test/
+/apps/desktop/build/windows-native/
+/apps/desktop/build/macos-share/
+/apps/desktop/build/cata-office/
+
+# 工具生成的本地缓存
+apps/desktop/electron/graphify-out/cache/stat-index.json
+
+# Local release receipts and generated asset manifests
+/.release/
+
+# Bundle build artifact
+/*.bundle

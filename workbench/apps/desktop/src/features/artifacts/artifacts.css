@@ -1,0 +1,142 @@
+/* Boundary: Workbench Renderer artifact presentation; contains no Runtime, transport, or business workflow behavior. */
+
+.artifact-workspace {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+}
+
+.artifact-show-intermediates {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 4px 12px 12px;
+  padding: 8px 10px;
+  border: 1px dashed var(--cw-border, #e1e0d9);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cw-text-muted, #6b7280);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.artifact-show-intermediates:hover {
+  background: var(--cw-surface-muted);
+  color: var(--cw-text, #111827);
+}
+
+.artifact-list {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding-bottom: 16px;
+  overflow: auto;
+  background: var(--cw-canvas);
+}
+
+.artifact-list > header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: var(--cw-canvas);
+  border-bottom: 1px solid var(--cw-border);
+  font-size: 12px;
+}
+
+.artifact-list > header span {
+  color: var(--cw-text-muted);
+}
+
+.artifact-turn-group h3 {
+  margin: 0;
+  padding: 13px 12px 6px;
+  color: var(--cw-text-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.artifact-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 1px 6px;
+  border-radius: 8px;
+}
+
+.artifact-name,
+.artifact-download {
+  color: var(--cw-text);
+  background: transparent;
+  border: 0;
+}
+
+.artifact-name {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  text-align: left;
+}
+
+.artifact-name .file-type-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.artifact-name > span {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.artifact-name strong {
+  overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.artifact-name small {
+  color: var(--cw-text-muted);
+  font-size: 9px;
+}
+
+.artifact-download {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 7px;
+}
+
+.artifact-download:hover,
+.artifact-name:hover {
+  background: var(--cw-surface-muted);
+}
+
+:root[data-theme^="catalyst"] .artifact-row {
+  border-radius: var(--cw-radius-sm);
+}
+
+:root[data-theme^="catalyst"] .artifact-row:hover {
+  background: var(--cw-hover);
+}
+
+:root[data-theme^="catalyst"] .artifact-name {
+  border-radius: var(--cw-radius-sm);
+}
+
+.artifact-empty-message {
+  color: var(--cw-text-muted);
+  font-size: 11px;
+}

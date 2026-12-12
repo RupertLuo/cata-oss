@@ -1,0 +1,380 @@
+<!-- Boundary: Company-research HTML visual and structural template; owns presentation scaffolding, not company facts, research judgment, evidence approval, or rendering runtime. -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{report_title}}</title>
+  <style>
+    :root {
+      --navy: #0f2b4c;
+      --navy-light: #1a3d66;
+      --gold: #b8860b;
+      --gold-light: #f5f0e6;
+      --gold-bg: rgba(184, 134, 11, 0.06);
+      --text: #1a1a1a;
+      --text-secondary: #555555;
+      --text-muted: #7a7a7a;
+      --border: #d4d4d4;
+      --border-light: #e8e8e8;
+      --paper: #ffffff;
+      --paper-warm: #faf9f7;
+      --green: #2e7d32;
+      --green-bg: #e8f5e9;
+      --orange: #e65100;
+      --orange-bg: #fff3e0;
+      --red: #c62828;
+      --red-bg: #fce4ec;
+      --yellow: #9a6700;
+      --yellow-bg: #fff8e1;
+      --blue: #1565c0;
+      --blue-bg: #e3f2fd;
+      --font-report: "Times New Roman", "KaiTi", "Kaiti SC", "STKaiti", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { color-scheme: light; font-size: 15px; scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--text);
+      font-family: var(--font-report);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.8;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--navy); text-underline-offset: 3px; }
+    code { font-family: "Times New Roman", "KaiTi", "Kaiti SC", "STKaiti", serif; }
+
+    .cover { position: relative; background: var(--navy); color: #ffffff; }
+    .cover-inner { max-width: 960px; margin: 0 auto; padding: 72px 60px 56px; }
+    .cover-label {
+      margin-bottom: 28px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    .cover h1 { margin-bottom: 12px; font-size: 40px; font-weight: 700; line-height: 1.3; }
+    .cover-subtitle { margin-bottom: 48px; color: rgba(255, 255, 255, 0.68); font-size: 17px; }
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .cover-meta .label { margin-bottom: 4px; color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: 2px; }
+    .cover-meta .value { color: rgba(255, 255, 255, 0.9); font-size: 13px; }
+    .cover-bar { height: 4px; background: var(--gold); }
+
+    .content { max-width: 960px; margin: 0 auto; padding: 48px 60px 64px; }
+    .report-section { scroll-margin-top: 24px; }
+    .section-num { margin-bottom: 6px; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 3px; }
+    h2 {
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--navy);
+      color: var(--navy);
+      font-size: 24px;
+      line-height: 1.35;
+    }
+    h3 { margin: 28px 0 10px; color: var(--navy); font-size: 17px; line-height: 1.45; }
+    h4 { margin: 16px 0 8px; color: var(--navy-light); font-size: 14px; }
+    p { margin-bottom: 14px; font-size: 14px; text-align: justify; }
+    ul, ol { margin: 8px 0 14px 20px; font-size: 14px; }
+    li { margin-bottom: 5px; }
+
+    .toc { margin: 0 0 28px; padding: 20px 24px; border: 1px solid var(--border-light); border-radius: 3px; background: var(--paper-warm); }
+    .toc h2 { margin: 0 0 12px; padding: 0; border: 0; font-size: 15px; letter-spacing: 4px; }
+    .toc ol { margin: 0; padding: 0; list-style-position: inside; columns: 2; column-gap: 32px; }
+    .toc li { break-inside: avoid; margin: 4px 0; font-size: 13px; }
+    .toc a { text-decoration: none; border-bottom: 1px solid var(--border-light); }
+    .toc a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 24px 0 32px; }
+    .kpi { padding: 20px 12px; border: 1px solid var(--border-light); border-radius: 3px; background: var(--paper-warm); text-align: center; }
+    .kpi .value { color: var(--navy); font-size: 28px; font-weight: 700; line-height: 1.2; }
+    .kpi .unit { color: var(--gold); font-size: 14px; font-weight: 400; }
+    .kpi .label { margin-top: 4px; color: var(--text-muted); font-size: 11px; letter-spacing: 0.5px; }
+
+    .judgment-card { margin: 14px 0; padding: 18px 22px; border-left: 3px solid var(--gold); border-radius: 0 3px 3px 0; background: var(--paper-warm); }
+    .judgment-card .num { margin-bottom: 4px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: 3px; }
+    .judgment-card .title { margin-bottom: 8px; color: var(--navy); font-size: 15px; font-weight: 700; line-height: 1.5; }
+    .judgment-card .body { color: var(--text-secondary); font-size: 13px; line-height: 1.75; }
+    .judgment-card .body strong { color: var(--navy); }
+
+    .table-wrap { width: 100%; margin: 14px 0 20px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead { display: table-header-group; }
+    th { padding: 9px 12px; background: var(--navy); color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-align: left; }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+    tbody tr:nth-child(even) { background: var(--paper-warm); }
+    tbody tr:hover { background: var(--gold-light); }
+
+    .tag { display: inline-block; padding: 2px 8px; border: 1px solid transparent; border-radius: 2px; font-size: 10px; font-weight: 700; letter-spacing: 0.3px; white-space: nowrap; }
+    .tag-verified { border-color: #c8e6c9; background: var(--green-bg); color: var(--green); }
+    .tag-management { border-color: #ffecb3; background: var(--yellow-bg); color: var(--yellow); }
+    .tag-unverified { border-color: #f8bbd0; background: var(--red-bg); color: var(--red); }
+    .tag-inference { border-color: #bbdefb; background: var(--blue-bg); color: var(--blue); }
+    .tag-partial { border-color: #ffe0b2; background: var(--orange-bg); color: var(--orange); }
+
+    .highlight-box, .risk-box, .warning-box, .success-box { margin: 16px 0; padding: 16px 20px; border: 1px solid; border-radius: 3px; }
+    .highlight-box { border-color: rgba(184, 134, 11, 0.25); background: var(--gold-bg); }
+    .risk-box { border-color: #f8bbd0; background: var(--red-bg); }
+    .warning-box { border-color: #ffecb3; background: var(--yellow-bg); }
+    .success-box { border-color: #c8e6c9; background: var(--green-bg); }
+    .highlight-box strong { color: var(--navy); }
+    .risk-box strong { color: var(--red); }
+    .warning-box strong { color: var(--yellow); }
+    .success-box strong { color: var(--green); }
+
+    .coverage-indicator { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; vertical-align: middle; }
+    .coverage-covered { background: var(--green); }
+    .coverage-partial { background: var(--yellow); }
+    .coverage-missing { background: var(--red); }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .divider { height: 1px; margin: 36px 0; background: var(--border); }
+    .note { margin-top: 6px; color: var(--text-muted); font-size: 11px; font-style: italic; }
+    .footer { margin-top: 48px; padding-top: 20px; border-top: 2px solid var(--navy); color: var(--text-muted); font-size: 12px; }
+    .footer p { margin-bottom: 6px; font-size: 12px; }
+
+    @media (max-width: 760px) {
+      .cover-inner, .content { padding-right: 24px; padding-left: 24px; }
+      .cover-meta, .kpi-row, .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toc ol { columns: 1; }
+    }
+
+    @media (max-width: 480px) {
+      .cover h1 { font-size: 31px; }
+      .cover-meta, .kpi-row, .two-col { grid-template-columns: 1fr; }
+    }
+
+    @page { size: A4; margin: 16mm 14mm 17mm; }
+    @media print {
+      html { font-size: 12px; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .cover { min-height: 245mm; break-after: page; }
+      .cover-inner { padding-top: 42mm; }
+      .toc { break-after: page; }
+      .content { max-width: none; padding: 0; }
+      h2, h3, h4 { break-after: avoid-page; }
+      table, .table-wrap, .kpi, .judgment-card, .highlight-box, .risk-box, .warning-box, .success-box { break-inside: avoid-page; }
+      tr { break-inside: avoid-page; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Replace every authoring marker. Remove inapplicable conditional sections and matching TOC entries. -->
+  <header id="report-cover" class="cover">
+    <div class="cover-inner">
+      <div class="cover-label">Company Research Report · 公司研究报告</div>
+      <h1>{{company_name}}<br><span style="font-size: 20px; font-weight: 400; color: rgba(255,255,255,0.72);">{{company_descriptor}}</span></h1>
+      <div class="cover-subtitle">{{report_scope_line}}</div>
+      <div class="cover-meta">
+        <div><div class="label">研究时点</div><div class="value">{{as_of_date}}</div></div>
+        <div><div class="label">上市状态</div><div class="value">{{listing_status}}</div></div>
+        <div><div class="label">资料范围</div><div class="value">{{source_scope}}</div></div>
+        <div><div class="label">保密级别</div><div class="value">{{confidentiality}}</div></div>
+      </div>
+    </div>
+    <div class="cover-bar"></div>
+  </header>
+
+  <main class="content">
+    <nav class="toc" aria-label="报告目录">
+      <h2>目 录</h2>
+      <ol>
+        <li><a href="#research-scope">研究范围</a></li>
+        <li><a href="#executive-summary">核心判断</a></li>
+        <li><a href="#company-identity">公司身份与发展脉络</a></li>
+        <li><a href="#business-model">业务模式与价值链</a></li>
+        <li><a href="#operating-drivers-and-unit-economics">经营驱动与单位经济性</a></li>
+        <li><a href="#industry-and-competition">行业与竞争</a></li>
+        <li><a href="#financial-quality">财务与经营质量</a></li>
+        <li><a href="#forecast-and-scenarios">历史表现、未来预期与情景</a></li>
+        <li><a href="#governance-and-capital-structure">治理与资本结构</a></li>
+        <li><a href="#valuation-and-comparables">估值与可比对象</a></li>
+        <li><a href="#catalysts-and-risks">催化剂与风险</a></li>
+        <li><a href="#diligence-actions">待核验事项与行动</a></li>
+        <li data-conditional="private-company"><a href="#management-claims-verification">BP／管理层主张核验表</a></li>
+        <li data-conditional="private-company"><a href="#public-information-coverage">公开信息覆盖度</a></li>
+        <li data-conditional="private-company"><a href="#customer-order-and-delivery-evidence">客户、订单与交付证据</a></li>
+        <li data-conditional="private-company"><a href="#financing-cap-table-and-runway">融资、资本结构与 Runway</a></li>
+        <li data-conditional="private-company"><a href="#listed-comparable-anchors">上市可比公司锚定</a></li>
+        <li data-conditional="update-report"><a href="#thesis-delta-ledger">核心投资观点变化台账</a></li>
+        <li><a href="#sources-and-limitations">来源台账与限制</a></li>
+        <li data-conditional="explicit-market-strategy-request"><a href="#optional-market-strategy-appendix">可选市场策略附录</a></li>
+      </ol>
+    </nav>
+
+    <section id="research-scope" class="report-section">
+      <div class="section-num">SECTION 01</div>
+      <h2>研究范围</h2>
+      <div class="warning-box"><strong>资料说明：</strong>{{research_scope_notice}}</div>
+      {{research_scope_body}}
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="executive-summary" class="report-section">
+      <div class="section-num">SECTION 02</div>
+      <h2>核心判断</h2>
+      <div class="kpi-row">{{executive_kpi_cards}}</div>
+      <article class="judgment-card">
+        <div class="num">JUDGMENT 01</div>
+        <div class="title">{{primary_judgment_title}}</div>
+        <div class="body">{{primary_judgment_body}}</div>
+      </article>
+      {{additional_judgment_cards}}
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="company-identity" class="report-section">
+      <div class="section-num">SECTION 03</div>
+      <h2>公司身份与发展脉络</h2>
+      {{company_identity_body}}
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="business-model" class="report-section">
+      <div class="section-num">SECTION 04</div>
+      <h2>业务模式与价值链</h2>
+      {{business_model_body}}
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="operating-drivers-and-unit-economics" class="report-section">
+      <div class="section-num">SECTION 05</div>
+      <h2>经营驱动与单位经济性</h2>
+      {{operating_drivers_body}}
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="industry-and-competition" class="report-section">
+      <div class="section-num">SECTION 06</div>
+      <h2>行业与竞争</h2>
+      {{industry_and_competition_body}}
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="financial-quality" class="report-section">
+      <div class="section-num">SECTION 07</div>
+      <h2>财务与经营质量</h2>
+      {{financial_quality_body}}
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="forecast-and-scenarios" class="report-section">
+      <div class="section-num">SECTION 08</div>
+      <h2>历史表现、未来预期与情景</h2>
+      {{forecast_and_scenarios_body}}
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="governance-and-capital-structure" class="report-section">
+      <div class="section-num">SECTION 09</div>
+      <h2>治理与资本结构</h2>
+      {{governance_and_capital_structure_body}}
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="valuation-and-comparables" class="report-section">
+      <div class="section-num">SECTION 10</div>
+      <h2>估值与可比对象</h2>
+      {{valuation_and_comparables_body}}
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="catalysts-and-risks" class="report-section">
+      <div class="section-num">SECTION 11</div>
+      <h2>催化剂与风险</h2>
+      {{catalysts_and_risks_body}}
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="diligence-actions" class="report-section">
+      <div class="section-num">SECTION 12</div>
+      <h2>待核验事项与下一步行动</h2>
+      {{diligence_actions_body}}
+    </section>
+
+    <!-- private-company only: remove the following five sections and TOC entries when inapplicable. -->
+    <div class="divider" data-conditional="private-company"></div>
+    <section id="management-claims-verification" class="report-section" data-conditional="private-company">
+      <div class="section-num">PRIVATE COMPANY</div>
+      <h2>BP／管理层主张核验表</h2>
+      {{management_claims_verification_body}}
+    </section>
+
+    <div class="divider" data-conditional="private-company"></div>
+    <section id="public-information-coverage" class="report-section" data-conditional="private-company">
+      <div class="section-num">PRIVATE COMPANY</div>
+      <h2>公开信息覆盖度</h2>
+      {{public_information_coverage_body}}
+    </section>
+
+    <div class="divider" data-conditional="private-company"></div>
+    <section id="customer-order-and-delivery-evidence" class="report-section" data-conditional="private-company">
+      <div class="section-num">PRIVATE COMPANY</div>
+      <h2>客户、订单与交付证据</h2>
+      {{customer_order_and_delivery_evidence_body}}
+    </section>
+
+    <div class="divider" data-conditional="private-company"></div>
+    <section id="financing-cap-table-and-runway" class="report-section" data-conditional="private-company">
+      <div class="section-num">PRIVATE COMPANY</div>
+      <h2>融资、资本结构与 Runway</h2>
+      {{financing_cap_table_and_runway_body}}
+    </section>
+
+    <div class="divider" data-conditional="private-company"></div>
+    <section id="listed-comparable-anchors" class="report-section" data-conditional="private-company">
+      <div class="section-num">PRIVATE COMPANY</div>
+      <h2>上市可比公司锚定</h2>
+      {{listed_comparable_anchors_body}}
+    </section>
+
+    <!-- update-report only: remove this section and its TOC entry when inapplicable. -->
+    <div class="divider" data-conditional="update-report"></div>
+    <section id="thesis-delta-ledger" class="report-section" data-conditional="update-report">
+      <div class="section-num">UPDATE REPORT</div>
+      <h2>核心投资观点变化台账</h2>
+      {{thesis_delta_ledger_body}}
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="sources-and-limitations" class="report-section">
+      <div class="section-num">FINAL SECTION</div>
+      <h2>来源台账与限制</h2>
+      {{sources_and_limitations_body}}
+    </section>
+
+    <!-- explicit market-strategy request only: keep this appendix after the default report. -->
+    <div class="divider" data-conditional="explicit-market-strategy-request"></div>
+    <section id="optional-market-strategy-appendix" class="report-section" data-conditional="explicit-market-strategy-request">
+      <div class="section-num">OPTIONAL APPENDIX</div>
+      <h2>可选市场策略附录</h2>
+      {{optional_market_strategy_appendix_body}}
+    </section>
+
+    <footer class="footer">
+      <p>{{footer_confidentiality_notice}}</p>
+      <p>{{footer_as_of_notice}}</p>
+    </footer>
+  </main>
+</body>
+</html>

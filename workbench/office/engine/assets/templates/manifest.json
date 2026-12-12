@@ -1,0 +1,185 @@
+{
+  "manifest_version": 1,
+  "provenance": {
+    "notice": "Project-owned templates generated from Cata-office builders; Cata inventories and defaults are normalized factual observations only.",
+    "copied_cata_bytes": false
+  },
+  "compatibility_observations": {
+    "evidence": "Cata 0.0.0.260 normalized resource inventory and default-property observations",
+    "copied_bytes": false,
+    "document": {
+      "entry_count": 8,
+      "parts": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "docProps/app.xml",
+        "docProps/core.xml",
+        "docProps/meta.xml",
+        "word/_rels/document.xml.rels",
+        "word/document.xml",
+        "word/theme/theme1.xml"
+      ],
+      "defaults": {
+        "empty_paragraph_count": 1,
+        "section_properties": "empty",
+        "theme_latin_font": "Times New Roman"
+      }
+    },
+    "spreadsheet": {
+      "entry_count": 9,
+      "parts": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "docProps/app.xml",
+        "docProps/core.xml",
+        "xl/_rels/workbook.xml.rels",
+        "xl/styles.xml",
+        "xl/theme/theme1.xml",
+        "xl/workbook.xml",
+        "xl/worksheets/sheet1.xml"
+      ],
+      "defaults": {
+        "sheet_name": "Sheet1",
+        "empty_dimension": "A1",
+        "default_row_height": 16,
+        "default_font": "Aptos Narrow",
+        "default_font_points": 12
+      }
+    },
+    "presentation": {
+      "entry_count": 37,
+      "parts": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "docProps/app.xml",
+        "docProps/core.xml",
+        "docProps/thumbnail.jpeg",
+        "ppt/_rels/presentation.xml.rels",
+        "ppt/presProps.xml",
+        "ppt/presentation.xml",
+        "ppt/slideLayouts/_rels/slideLayout1.xml.rels",
+        "ppt/slideLayouts/_rels/slideLayout10.xml.rels",
+        "ppt/slideLayouts/_rels/slideLayout11.xml.rels",
+        "ppt/slideLayouts/_rels/slideLayout2.xml.rels",
+        "ppt/slideLayouts/_rels/slideLayout3.xml.rels",
+        "ppt/slideLayouts/_rels/slideLayout4.xml.rels",
+        "ppt/slideLayouts/_rels/slideLayout5.xml.rels",
+        "ppt/slideLayouts/_rels/slideLayout6.xml.rels",
+        "ppt/slideLayouts/_rels/slideLayout7.xml.rels",
+        "ppt/slideLayouts/_rels/slideLayout8.xml.rels",
+        "ppt/slideLayouts/_rels/slideLayout9.xml.rels",
+        "ppt/slideLayouts/slideLayout1.xml",
+        "ppt/slideLayouts/slideLayout10.xml",
+        "ppt/slideLayouts/slideLayout11.xml",
+        "ppt/slideLayouts/slideLayout2.xml",
+        "ppt/slideLayouts/slideLayout3.xml",
+        "ppt/slideLayouts/slideLayout4.xml",
+        "ppt/slideLayouts/slideLayout5.xml",
+        "ppt/slideLayouts/slideLayout6.xml",
+        "ppt/slideLayouts/slideLayout7.xml",
+        "ppt/slideLayouts/slideLayout8.xml",
+        "ppt/slideLayouts/slideLayout9.xml",
+        "ppt/slideMasters/_rels/slideMaster1.xml.rels",
+        "ppt/slideMasters/slideMaster1.xml",
+        "ppt/slides/_rels/slide1.xml.rels",
+        "ppt/slides/slide1.xml",
+        "ppt/tableStyles.xml",
+        "ppt/theme/theme1.xml",
+        "ppt/viewProps.xml"
+      ],
+      "defaults": {
+        "slide_emu": {
+          "width": 12192000,
+          "height": 6858000
+        },
+        "slide_count": 1,
+        "layout_count": 11,
+        "blank_layout": "slideLayout7",
+        "initial_slide_layout": "slideLayout1",
+        "initial_slide_layout_type": "title",
+        "major_latin_font": "Aptos Display",
+        "minor_latin_font": "Aptos"
+      }
+    }
+  },
+  "templates": {
+    "document": {
+      "file": "blank.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "byte_length": 2711,
+      "digest": "sha256:db7441de83ca23ac78c9674e88f062a41ab7c9b76b3a08e87aa05924407e0810",
+      "parts": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "word/_rels/document.xml.rels",
+        "word/document.xml",
+        "word/numbering.xml",
+        "word/styles.xml"
+      ],
+      "defaults": {
+        "page_twips": {
+          "width": 11906,
+          "height": 16838,
+          "margin": 1440
+        },
+        "latin_font": "Times New Roman",
+        "east_asia_font": "Microsoft YaHei",
+        "heading_color": "1F4E79",
+        "paragraph_count": 1
+      }
+    },
+    "spreadsheet": {
+      "file": "blank.xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "byte_length": 2054,
+      "digest": "sha256:e335047353408dcf37ea2042f284c1ad23d492a17d4d1fac91f116ba5e9e3191",
+      "parts": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "xl/_rels/workbook.xml.rels",
+        "xl/styles.xml",
+        "xl/workbook.xml",
+        "xl/worksheets/sheet1.xml"
+      ],
+      "defaults": {
+        "sheet_name": "Sheet1",
+        "active_cell": "A1",
+        "empty_dimension": "A1",
+        "default_row_height": 20,
+        "default_font": "Aptos",
+        "default_font_points": 11
+      }
+    },
+    "presentation": {
+      "file": "blank.pptx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "byte_length": 4482,
+      "digest": "sha256:8a16619c3e01b3f3dcdd4bf4c4d5869356422d8f2c1c45ebdd02242769f9e0a8",
+      "parts": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "ppt/_rels/presentation.xml.rels",
+        "ppt/presentation.xml",
+        "ppt/slideLayouts/_rels/slideLayout1.xml.rels",
+        "ppt/slideLayouts/slideLayout1.xml",
+        "ppt/slideMasters/_rels/slideMaster1.xml.rels",
+        "ppt/slideMasters/slideMaster1.xml",
+        "ppt/slides/_rels/slide1.xml.rels",
+        "ppt/slides/slide1.xml",
+        "ppt/theme/theme1.xml"
+      ],
+      "defaults": {
+        "slide_emu": {
+          "width": 12192000,
+          "height": 6858000
+        },
+        "layout": "blank",
+        "slide_count": 1,
+        "major_latin_font": "Aptos Display",
+        "minor_latin_font": "Aptos",
+        "east_asia_font": "Microsoft YaHei",
+        "accent_color": "1F4E79"
+      }
+    }
+  }
+}

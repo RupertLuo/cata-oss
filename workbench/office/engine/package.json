@@ -1,0 +1,32 @@
+{
+  "name": "genoffice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-native office suite (docs, sheets, slides, pdf)",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20",
+    "npm": ">=10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/genspark-ai/genoffice.git"
+  },
+  "scripts": {
+    "format": "node tools/format-changed.mjs --write",
+    "format:check": "node tools/format-changed.mjs --check",
+    "lint": "eslint .",
+    "fixtures": "pnpm --filter @genoffice/docx-engine run fixtures",
+    "test": "pnpm --filter @genoffice/i18n run test && pnpm --filter @genoffice/electron-utils run test && node tools/run-office-runtime-tests.mjs && pnpm --filter @genoffice/docx-engine run test && pnpm --filter @genoffice/file-parse run test && pnpm --filter @genoffice/pptx-engine run test && pnpm --filter @genoffice/pptx-render run test && pnpm --filter @genoffice/ai-search run test && pnpm --filter @genoffice/agent-core run test && pnpm --filter @genoffice/ai-provider run test && pnpm --filter @genoffice/project-store run test && pnpm --filter @genoffice/docs run test && pnpm --filter @genoffice/sheets run test && pnpm --filter @genoffice/slides run test && pnpm --filter @genoffice/pdf run test",
+    "typecheck": "pnpm --filter @genoffice/i18n run typecheck && pnpm --filter @genoffice/electron-utils run typecheck && pnpm --filter @genoffice/office-runtime run typecheck && pnpm --filter @genoffice/docx-engine run typecheck && pnpm --filter @genoffice/file-parse run typecheck && pnpm --filter @genoffice/pptx-engine run typecheck && pnpm --filter @genoffice/pptx-render run typecheck && pnpm --filter @genoffice/ai-search run typecheck && pnpm --filter @genoffice/agent-core run typecheck && pnpm --filter @genoffice/ai-provider run typecheck && pnpm --filter @genoffice/project-store run typecheck && pnpm --filter @genoffice/ui run typecheck && pnpm --filter @genoffice/docs run typecheck && pnpm --filter @genoffice/sheets run typecheck && pnpm --filter @genoffice/slides run typecheck && pnpm --filter @genoffice/pdf run typecheck",
+    "dev": "concurrently -k -n docs,sheets,slides,pdf -c blue,green,yellow,red \"pnpm --filter @genoffice/docs run dev:renderer\" \"pnpm --filter @genoffice/sheets run dev:renderer\" \"pnpm --filter @genoffice/slides run dev:renderer\" \"pnpm --filter @genoffice/pdf run dev:renderer\"",
+    "dev:docs": "pnpm --filter @genoffice/docs run dev",
+    "build": "pnpm --filter @genoffice/docs run build",
+    "build:all": "pnpm --filter @genoffice/docs run build && pnpm --filter @genoffice/sheets run build && pnpm --filter @genoffice/slides run build && pnpm --filter @genoffice/pdf run build",
+    "build:office-templates": "node --import tsx tools/generate-office-templates.mjs",
+    "test:e2e": "playwright test --config e2e/playwright.config.ts",
+    "compat:word:private": "node scripts/word-private-regression.mjs",
+    "test:compat:word": "node --test scripts/tests/word-private-regression.test.mjs",
+    "licenses": "node tools/check-licenses.mjs"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UpdateLifecycleStateSnapshot",
+  "type": "string",
+  "enum": [
+    "idle",
+    "checking",
+    "available",
+    "downloading",
+    "downloaded",
+    "waitingForIdle",
+    "readyToInstall",
+    "installing",
+    "failed"
+  ]
+}

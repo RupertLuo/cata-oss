@@ -1,0 +1,1034 @@
+/* Boundary: Workspace navigation component-owned presentation. */
+
+.rename-inline-error {
+  position: absolute;
+  z-index: 4;
+  top: 27px;
+  left: 24px;
+  padding: 2px 5px;
+  color: var(--cw-danger);
+  background: var(--cw-surface-elevated);
+  border: 1px solid color-mix(in srgb, var(--cw-danger) 30%, var(--cw-border));
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rail-conversation-scroll {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 0 10px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* The top fade indicates hidden content without obscuring the final visible row. */
+.rail-conversation-scroll::before {
+  content: "";
+  position: sticky;
+  z-index: 4;
+  flex: 0 0 auto;
+  height: 20px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.rail-conversation-scroll::before {
+  top: 0;
+  margin-bottom: -20px;
+  background: linear-gradient(to bottom, var(--cw-rail) 40%, transparent);
+}
+
+.rail-conversation-scroll[data-scrolled-top="true"]::before {
+  opacity: 1;
+}
+
+.rail-order-item {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.rail-order-item > * {
+  width: 100%;
+}
+
+.rail-order-item[draggable="true"],
+.project-tree-group[draggable="true"],
+.conversation-group-item[draggable="true"],
+.thread-row[draggable="true"] {
+  cursor: grab;
+}
+
+.rail-order-item[draggable="true"]:active,
+.project-tree-group[draggable="true"]:active,
+.conversation-group-item[draggable="true"]:active,
+.thread-row[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.conversation-history-section,
+.conversation-task-section,
+.rail-conversation-scroll .project-navigation {
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.conversation-history-section {
+  margin-top: 0;
+}
+
+.conversation-task-section,
+.rail-conversation-scroll .project-navigation {
+  margin-top: 12px;
+}
+
+.conversation-history-header {
+  display: flex;
+  align-items: center;
+  min-height: 31px;
+  padding: 0;
+}
+
+.rail-section-header {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 6px;
+}
+
+.conversation-history-launcher {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  height: 31px;
+  gap: 10px;
+  padding: 0 10px;
+  color:var(--cw-rail-text);
+  cursor: pointer;
+  background: transparent;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.conversation-history-launcher:hover,
+.conversation-history-toggle:hover,
+.conversation-history-more:hover {
+  background: var(--cw-rail-hover);
+}
+
+.conversation-history-launcher > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-history-toggle {
+  display: grid;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--cw-rail-text-muted);
+  cursor: pointer;
+  background: transparent;
+  border-radius: 6px;
+  place-items: center;
+}
+
+.conversation-history-list {
+  min-width: 0;
+}
+
+.conversation-history-more,
+.conversation-history-count {
+  display: flex;
+  align-items: center;
+  width: calc(100% - 28px);
+  min-height: 32px;
+  padding: 0 9px;
+  margin-left: 28px;
+  color: var(--cw-rail-text-muted);
+  background: transparent;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: left;
+}
+
+.conversation-history-more {
+  cursor: pointer;
+}
+
+.rail-section-header {
+  justify-content: space-between;
+}
+
+.rail-section-title {
+  padding: 0 6px;
+  margin: 0;
+  color: var(--cw-rail-text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.project-navigation > .rail-section-header .rail-section-title,
+.conversation-task-section > .rail-section-header .rail-section-title {
+  align-self: stretch;
+  flex: 0 0 auto;
+  padding: 0;
+}
+
+.project-navigation > .rail-section-header .rail-section-toggle,
+.conversation-task-section > .rail-section-header .rail-section-toggle {
+  width: auto;
+}
+
+.rail-section-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 100%;
+  padding: 0 6px;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 7px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+.rail-section-toggle:hover {
+  color: var(--cw-rail-text);
+  background: var(--cw-rail-hover);
+}
+
+.rail-section-chevron {
+  transition: transform 150ms ease;
+}
+
+.rail-section-chevron.is-collapsed {
+  transform: rotate(-90deg);
+}
+
+.rail-conversation-scroll .project-tree {
+  overflow: visible;
+}
+
+.project-add-control {
+  position: relative;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.project-create-backdrop {
+  align-items: center;
+  background: rgb(15 23 42 / 24%);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: fixed;
+  z-index: 100;
+}
+
+.project-create-dialog {
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--cw-shadow-float);
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  width: min(360px, calc(100vw - 32px));
+}
+
+.project-create-dialog h3,
+.project-create-dialog p { margin: 0; }
+.project-create-dialog p { color: var(--cw-text-muted); }
+.project-create-dialog .project-create-error { color: var(--cw-danger); }
+.project-create-dialog label { display: grid; gap: 6px; }
+.project-create-dialog input {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: 8px;
+  color: var(--cw-text);
+  padding: 8px 10px;
+}
+.project-create-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+.project-created-banner {
+  align-items: center;
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border-subtle);
+  border-radius: 9px;
+  box-shadow: var(--cw-shadow-float);
+  display: flex;
+  gap: 12px;
+  left: 50%;
+  max-width: min(720px, calc(100% - 48px));
+  padding: 8px 12px;
+  position: absolute;
+  top: 46px;
+  transform: translateX(-50%);
+  z-index: 80;
+}
+
+.project-created-banner span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-created-banner button {
+  background: transparent;
+  border: 0;
+  color: var(--cw-text-muted);
+}
+
+.project-tree {
+  min-height: 0;
+  padding: 2px 0 9px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.project-collapse-button {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 5px;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-align: left;
+}
+
+.project-collapse-button:focus-visible {
+  border-radius: 5px;
+  outline: 1px solid var(--cw-accent);
+  outline-offset: 2px;
+}
+
+.project-root-collapse {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.project-root-collapse > svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.project-root-collapse > .project-path-unavailable {
+  flex: 0 0 auto;
+  overflow: visible;
+  color: var(--cw-danger);
+  font-size: 9px;
+  font-weight: 560;
+}
+
+.project-tree-group {
+  position: relative;
+  margin-bottom: 2px;
+}
+
+.project-tree-label,
+.project-task-label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 34px;
+  gap: 6px;
+  color: var(--cw-rail-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.project-tree-label {
+  min-height: 30px;
+  height: 30px;
+  padding: 0 6px 0 8px;
+  color: var(--cw-rail-text);
+  border-radius: 6px;
+}
+
+.project-tree-label:hover {
+  background: var(--cw-rail-hover);
+}
+
+.project-task-label {
+  padding: 0 7px 0 25px;
+}
+
+.project-tree-label span,
+.project-task-label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-tree-label > span {
+  flex: 1;
+}
+
+.conversation-group-tree {
+  min-width: 0;
+}
+
+.conversation-group-item {
+  position: relative;
+  min-width: 0;
+  margin: 3px 0 5px;
+  outline: 0;
+}
+
+.conversation-group-item[data-group-color-slot="0"] { --group-rail: var(--cw-group-rail-0); }
+.conversation-group-item[data-group-color-slot="1"] { --group-rail: var(--cw-group-rail-1); }
+.conversation-group-item[data-group-color-slot="2"] { --group-rail: var(--cw-group-rail-2); }
+.conversation-group-item[data-group-color-slot="3"] { --group-rail: var(--cw-group-rail-3); }
+.conversation-group-item[data-group-color-slot="4"] { --group-rail: var(--cw-group-rail-4); }
+.conversation-group-item[data-group-color-slot="5"] { --group-rail: var(--cw-group-rail-5); }
+.conversation-group-item[data-group-color-slot="6"] { --group-rail: var(--cw-group-rail-6); }
+.conversation-group-item[data-group-color-slot="7"] { --group-rail: var(--cw-group-rail-7); }
+
+.conversation-group-rail {
+  margin-left: 9px;
+  padding: 0 0 3px 12px;
+  border-left: 2.5px solid var(--group-rail);
+  border-radius: 4px;
+}
+
+.conversation-group-item:focus-visible > .conversation-group-rail > .conversation-group-row {
+  box-shadow: inset 0 0 0 1px var(--cw-rail-accent);
+}
+
+.conversation-group-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  min-width: 0;
+  height: 30px;
+  color: var(--cw-rail-text-muted);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.conversation-group-rail > .conversation-group-row {
+  color: color-mix(in srgb, var(--group-rail) 62%, var(--cw-rail-text));
+  background: transparent;
+}
+
+:root[data-theme="night"] .conversation-group-rail > .conversation-group-row {
+  color: color-mix(in srgb, var(--group-rail) 46%, var(--cw-rail-text));
+}
+
+.conversation-group-count {
+  min-width: 14px;
+  padding: 0 11px 0 4px;
+  color: currentColor;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  opacity: 0.6;
+}
+
+/* The row actions only appear on hover, so they take no width until then: the
+   count keeps the same right edge as the 未分组 row instead of stopping short
+   of a strip of empty space reserved for buttons nobody can see. */
+.conversation-group-actions {
+  display: flex;
+  width: 0;
+  overflow: hidden;
+  transition: width 120ms var(--dropdown-ease);
+}
+
+/* Keep their own width so the collapsed strip clips them instead of squashing
+   the icons together. */
+.conversation-group-actions > * {
+  flex: 0 0 auto;
+}
+
+/* Same three triggers that raise .group-action-button out of opacity 0, so the
+   strip never opens onto invisible buttons. 48px is the two 24px buttons. */
+.conversation-group-row:hover .conversation-group-actions,
+.conversation-group-row:has(.group-action-button:focus-visible) .conversation-group-actions,
+.conversation-group-row:has(.group-action-button[aria-expanded="true"]) .conversation-group-actions {
+  width: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversation-group-actions {
+    transition-duration: 0ms;
+  }
+}
+
+.conversation-group-row:hover {
+  color: var(--cw-rail-text);
+  background: var(--cw-rail-hover);
+}
+
+.conversation-group-toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  font: inherit;
+}
+
+.conversation-group-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.group-toggle,
+.group-action-button,
+.thread-quick-action,
+.thread-move {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--cw-rail-text-muted);
+  cursor: pointer;
+  background: transparent;
+  border-radius: 5px;
+  place-items: center;
+}
+
+.group-toggle {
+  width: 18px;
+}
+
+.group-action-button,
+.thread-quick-action,
+.thread-move {
+  opacity: 0;
+}
+
+.conversation-group-row:hover .group-action-button,
+.project-tree-group:hover .group-action-button,
+.project-tree-label:hover .group-action-button,
+.group-action-button:focus-visible,
+.group-action-button[aria-expanded="true"],
+.group-thread-row:hover .thread-quick-action,
+.group-thread-row:hover .thread-move,
+.group-thread-row.active .thread-quick-action,
+.group-thread-row.active .thread-move,
+.group-thread-row:focus-within .thread-quick-action,
+.thread-quick-action.is-active,
+.thread-move:focus-visible,
+.thread-move[aria-expanded="true"] {
+  opacity: 1;
+  color: var(--cw-rail-text);
+}
+
+.thread-quick-action:hover:not(:disabled),
+.thread-move:hover:not(:disabled) {
+  color: var(--cw-rail-text);
+  background: var(--cw-rail-hover);
+}
+
+.thread-quick-action:disabled,
+.thread-move:disabled {
+  cursor: default;
+  opacity: 0.38;
+}
+
+.project-group-create {
+  flex: 0 0 auto;
+}
+
+.project-menu {
+  width: 154px;
+}
+
+.group-toggle-placeholder {
+  width: 18px;
+}
+
+.ungrouped-group-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.ungrouped-group {
+  --group-rail: color-mix(in srgb, var(--cw-rail-text-muted) 40%, transparent);
+}
+
+.ungrouped-group > .conversation-group-rail {
+  border-left-width: 2.5px;
+}
+
+/* Ungrouped row stays clean/flat — no baked-in gray band; only hover/active
+   provides a light highlight, matching the other navigation rows. */
+.ungrouped-group > .conversation-group-rail > .ungrouped-group-row {
+  color: var(--cw-rail-text-muted);
+  background: transparent;
+}
+
+.ungrouped-group > .conversation-group-rail > .ungrouped-group-row:hover {
+  color: var(--cw-rail-text);
+  background: var(--cw-rail-hover);
+}
+
+.conversation-group-item[data-drop-active="true"] > .conversation-group-rail > .conversation-group-row,
+.ungrouped-group[data-drop-active="true"] > .conversation-group-rail > .ungrouped-group-row {
+  outline: 2px solid color-mix(in srgb, var(--group-rail, var(--cw-accent)) 55%, transparent);
+  outline-offset: -2px;
+}
+
+.thread-row[data-reorder-active="true"] {
+  box-shadow: inset 0 2px 0 var(--cw-accent);
+}
+
+.thread-row[data-reorder-active="true"]::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: -2px;
+  left: 1px;
+  width: 7px;
+  height: 7px;
+  background: var(--cw-accent);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.group-rename-input {
+  min-width: 0;
+  height: 24px;
+  padding: 0 5px;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-accent);
+  border-radius: 5px;
+  outline: 0;
+  font-size: 11px;
+}
+
+.group-menu {
+  display: grid;
+  width: 154px;
+  padding: 4px;
+  color: var(--cw-text);
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: 7px;
+  box-shadow: var(--cw-shadow-float);
+}
+
+.group-menu.bounded-menu {
+  max-height: min(240px, calc(100vh - 16px));
+  overflow-y: auto;
+}
+
+.group-menu [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 7px;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.group-menu [role="menuitem"]:hover,
+.group-menu [role="menuitem"][data-highlighted] {
+  background: var(--cw-surface-muted);
+  outline: 0;
+}
+
+.group-menu [role="menuitem"][data-disabled] {
+  cursor: default;
+  background: transparent;
+  opacity: 0.45;
+}
+
+/* Swatches replace the menu's text rows, so this popup sizes to the strip
+   instead of keeping the 154px text column. */
+.group-color-menu {
+  display: flex;
+  width: auto;
+  padding: 7px;
+}
+
+.group-color-menu [role="menuitemradio"] {
+  display: grid;
+  padding: 0;
+  cursor: pointer;
+  place-items: center;
+}
+
+/* The current colour keeps the ring; keyboard highlight uses the menu's own
+   row highlight, so the two states stay tellable apart. */
+.group-color-menu [role="menuitemradio"][data-checked] > span {
+  box-shadow: 0 0 0 2px var(--cw-focus-ring);
+}
+
+.group-color-menu [role="menuitemradio"][data-highlighted] {
+  background: var(--cw-surface-muted);
+  border-radius: 6px;
+}
+
+.thread-action-dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(420px, calc(100vw - 40px));
+  gap: 12px;
+  padding: 18px;
+  color: var(--cw-text);
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: 12px;
+  box-shadow: var(--cw-shadow-float);
+}
+
+.thread-action-dialog h2,
+.thread-action-dialog p {
+  margin: 0;
+}
+
+.thread-action-dialog h2 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--cw-text);
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.thread-action-dialog p {
+  color: var(--cw-text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.thread-action-dialog .dialog-warning {
+  color: var(--cw-warning, #a86100);
+}
+
+.thread-action-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cw-text);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.thread-action-remember [data-catalyst-checkbox] {
+  margin: 0;
+}
+
+.thread-action-dialog .secondary-button {
+  color: var(--cw-text);
+  background: transparent;
+}
+
+.thread-action-dialog .secondary-button:hover,
+.thread-action-dialog .secondary-button:focus-visible {
+  background: var(--cw-surface-muted);
+  outline: none;
+}
+
+.group-dialog {
+  position: fixed;
+  z-index: 40;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: min(260px, calc(100vw - 24px));
+  gap: 9px;
+  padding: 13px;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: 9px;
+  box-shadow: var(--cw-shadow-float);
+  font-size: 12px;
+  transform: translate(-50%, -50%);
+}
+
+.group-dialog p {
+  margin: 0;
+  color: var(--cw-text-muted);
+}
+
+.group-dialog .group-dialog-error {
+  color: var(--cw-danger, #b42318);
+}
+
+.group-dialog label {
+  display: grid;
+  gap: 5px;
+}
+
+.group-color-picker {
+  display: flex;
+  padding: 0;
+  margin: 2px 0;
+  gap: 7px;
+  border: 0;
+}
+
+.group-color-picker legend {
+  width: 100%;
+  margin-bottom: 7px;
+  color: var(--cw-text-muted);
+}
+
+.group-color-options {
+  display: flex;
+  gap: 7px;
+}
+
+.group-color-picker label {
+  display: block;
+  cursor: pointer;
+}
+
+/* Shared by the create-group picker and the group menu's colour submenu. */
+.group-color-picker label,
+.group-color-menu [role="menuitemradio"] { --group-color-swatch: var(--cw-group-rail-0); }
+.group-color-picker label[data-color-slot="1"],
+.group-color-menu [role="menuitemradio"][data-color-slot="1"] { --group-color-swatch: var(--cw-group-rail-1); }
+.group-color-picker label[data-color-slot="2"],
+.group-color-menu [role="menuitemradio"][data-color-slot="2"] { --group-color-swatch: var(--cw-group-rail-2); }
+.group-color-picker label[data-color-slot="3"],
+.group-color-menu [role="menuitemradio"][data-color-slot="3"] { --group-color-swatch: var(--cw-group-rail-3); }
+.group-color-picker label[data-color-slot="4"],
+.group-color-menu [role="menuitemradio"][data-color-slot="4"] { --group-color-swatch: var(--cw-group-rail-4); }
+.group-color-picker label[data-color-slot="5"],
+.group-color-menu [role="menuitemradio"][data-color-slot="5"] { --group-color-swatch: var(--cw-group-rail-5); }
+.group-color-picker label[data-color-slot="6"],
+.group-color-menu [role="menuitemradio"][data-color-slot="6"] { --group-color-swatch: var(--cw-group-rail-6); }
+.group-color-picker label[data-color-slot="7"],
+.group-color-menu [role="menuitemradio"][data-color-slot="7"] { --group-color-swatch: var(--cw-group-rail-7); }
+
+.group-color-picker [data-catalyst-radio] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.group-color-picker label > span,
+.group-color-menu [role="menuitemradio"] > span {
+  display: block;
+  width: 22px;
+  height: 22px;
+  background: var(--group-color-swatch);
+  border: 2px solid var(--cw-canvas);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--cw-border-strong);
+}
+
+.group-color-picker label:has([data-catalyst-radio][data-checked]) > span {
+  box-shadow: 0 0 0 2px var(--cw-focus-ring);
+}
+
+.group-dialog input,
+.group-dialog select {
+  height: 30px;
+  padding: 0 8px;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: 6px;
+  outline: 0;
+}
+
+.group-dialog input:focus,
+.group-dialog select:focus {
+  border-color: var(--cw-accent);
+}
+
+.group-dialog-actions {
+  display: grid;
+  gap: 4px;
+}
+
+.group-dialog-actions button {
+  min-height: 30px;
+  padding: 0 8px;
+  cursor: pointer;
+  background: var(--cw-surface-muted);
+  border-radius: 6px;
+  font-size: 11px;
+  text-align: left;
+}
+
+.group-preference-warning {
+  margin: 5px 12px 7px 24px;
+  color: var(--cw-warning, #a86100);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.thread-list {
+  min-height: 0;
+  padding: 1px 0 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.thread-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px;
+  align-items: center;
+  min-height: 30px;
+  border-radius: 6px;
+}
+
+.thread-row:hover,
+.thread-row.active {
+  color: var(--cw-rail-text);
+  background: var(--cw-rail-hover);
+}
+
+.thread-row.group-thread-row {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Action icons live in an absolute right-side lane so the title uses the full
+   row width when idle; on hover the title's right edge is masked (below) so the
+   revealed icons never sit on top of the title text. */
+.thread-row-actions {
+  position: absolute;
+  right: 4px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.group-thread-row:hover .thread-row-actions,
+.group-thread-row.active .thread-row-actions,
+.group-thread-row:focus-within .thread-row-actions {
+  pointer-events: auto;
+}
+
+/* Fade the title's trailing edge only while the icons are shown, so the text
+   dissolves under the icon lane instead of colliding with it. */
+.group-thread-row:hover > button:first-child,
+.group-thread-row.active > button:first-child,
+.group-thread-row:focus-within > button:first-child {
+  mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 92px),
+    transparent calc(100% - 78px)
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 92px),
+    transparent calc(100% - 78px)
+  );
+}
+
+.conversation-group-rail .thread-row.group-thread-row > button:first-child,
+.conversation-group-rail .thread-row.group-thread-row > .thread-row-label {
+  height: 30px;
+  padding-left: 11px;
+  font-size: 13px;
+}
+
+.conversation-group-rail .thread-row.group-thread-row > button:first-child span {
+  font-size: 13px;
+}
+
+.thread-move-menu {
+  top: 31px;
+}
+
+.thread-row > button:first-child,
+.thread-row-label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 30px;
+  gap: 8px;
+  padding: 0 9px 0 26px;
+  overflow: hidden;
+  background: transparent;
+  line-height: 20px;
+  text-align: left;
+}
+
+.thread-unread-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  background: var(--cw-info, #2563eb);
+  border: 1px solid color-mix(in srgb, var(--cw-info, #2563eb) 55%, black);
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 12%);
+}
+
+/* Running indicator: sits where the unread dot would, hard against the title's
+   right edge. It retains its inline layout and visible blur at row specificity. */
+.thread-row .thread-activity-dots {
+  margin-left: auto;
+  color: var(--cw-rail-text);
+}
+
+.thread-row .cw-magnetic-dots,
+.thread-row .cw-magnetic-dots > span {
+  overflow: visible;
+  line-height: 0;
+}
+
+.thread-row .cw-magnetic-dots {
+  display: inline-flex;
+}
+
+.thread-row > button:first-child {
+  cursor: pointer;
+}
+
+.thread-row .thread-row-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 450;
+  letter-spacing: 0.002em;
+  line-height: 20px;
+}
+
+.archived-threads-list .thread-row { min-height: 40px; padding: 0 8px !important; background: var(--cw-canvas); border: 1px solid var(--cw-border); border-radius: 8px; }

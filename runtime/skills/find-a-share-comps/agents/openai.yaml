@@ -1,0 +1,6 @@
+# Boundary: UI metadata for the find-a-share-comps Skill; it owns no research or runtime logic.
+interface:
+  display_name: "A股可比公司分析"
+  short_description: "筛选并验证3–5家A股可比公司，生成Word对标报告"
+  default_prompt: "请使用 $find-a-share-comps 为目标公司筛选 A 股可比公司，并生成有来源、可验证的 Word 报告。"
+

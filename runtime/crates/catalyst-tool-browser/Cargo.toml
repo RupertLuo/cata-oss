@@ -1,0 +1,25 @@
+[package]
+name = "catalyst-tool-browser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+codex-core = { path = "../../../codex/codex-rs/core" }
+codex-extension-api = { path = "../../../codex/codex-rs/ext/extension-api" }
+codex-extension-items = { path = "../../../codex/codex-rs/ext/items" }
+codex-protocol = { path = "../../../codex/codex-rs/protocol" }
+codex-tools = { path = "../../../codex/codex-rs/tools" }
+codex-utils-absolute-path = { path = "../../../codex/codex-rs/utils/absolute-path" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+secrecy = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = "0.1"
+url = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
+wiremock = "0.6"

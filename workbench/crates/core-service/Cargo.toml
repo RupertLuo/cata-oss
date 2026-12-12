@@ -1,0 +1,66 @@
+[package]
+name = "catalyst-core-service"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[features]
+default = []
+mock-product-account = ["catalyst-local-api/mock-product-account"]
+
+[lib]
+name = "catalyst_core_service"
+path = "src/lib.rs"
+
+[[bin]]
+name = "catalyst-core-service"
+path = "src/main.rs"
+
+[dependencies]
+catalyst-codex-runtime-client = { path = "../codex-runtime-client", version = "0.1.0" }
+catalyst-local-api = { path = "../local-api", version = "0.1.0" }
+catalyst-ppt-pro = { path = "../ppt-pro", version = "0.1.0" }
+catalyst-meeting = { path = "../meeting", version = "0.1.0" }
+catalyst-protocol = { path = "../protocol", version = "0.1.0" }
+catalyst-projections = { path = "../projections", version = "0.1.0" }
+catalyst-release-runtime = { path = "../release-runtime", version = "0.1.0" }
+chrono.workspace = true
+clap.workspace = true
+base64.workspace = true
+ed25519-dalek.workspace = true
+fs2.workspace = true
+futures-util.workspace = true
+flate2 = "1"
+getrandom.workspace = true
+hex.workspace = true
+migration-support.workspace = true
+keyring = { workspace = true, features = ["crypto-rust"] }
+reqwest.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+semver.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zeroize.workspace = true
+zip.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { workspace = true, features = ["apple-native"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { workspace = true, features = ["windows-native"] }
+
+[dev-dependencies]
+axum.workspace = true
+chrono.workspace = true
+http.workspace = true
+tokio-tungstenite.workspace = true
+tempfile.workspace = true
+tower.workspace = true

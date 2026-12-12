@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 3,
+  "signingKeyId": "runtime-root",
+  "signingPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7pY8hSVTkBJmHx7dyR5Yt6Z9dlgIoZKVm8AHPlA9H5s=\n-----END PUBLIC KEY-----\n",
+  "platforms": {
+    "windows-x64": {
+      "releaseTag": "runtime-v0.1.0-dev.1", "runtimeVersion": "0.1.0-dev.1", "catalystPackageVersion": "0.1.0", "codexRevision": "b07c6f718cbcc5b99551dfa1175fb569eb0a302f", "privateSkillBundleFormat": 2, "privateProtocolVersion": 37, "protocolSchemaDigest": "5165667686fdea2393d5de44195a367eabb7b2fc83d3b9f6f2a1b7501aa19d15",
+      "sourceCommit": "2a0ebb781505a2ff31011518acebb9131a9c1ca8",
+      "archive": { "url": "http://127.0.0.1/archive", "length": 10, "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+      "manifest": { "url": "http://127.0.0.1/manifest", "length": 10, "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" },
+      "signature": { "url": "http://127.0.0.1/signature", "length": 10, "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc" }
+    },
+    "darwin-arm64": {
+      "releaseTag": "runtime-v0.1.0-dev.1", "runtimeVersion": "0.1.0-dev.1", "catalystPackageVersion": "0.1.0", "codexRevision": "b07c6f718cbcc5b99551dfa1175fb569eb0a302f", "privateSkillBundleFormat": 2, "privateProtocolVersion": 37, "protocolSchemaDigest": "5165667686fdea2393d5de44195a367eabb7b2fc83d3b9f6f2a1b7501aa19d15",
+      "sourceCommit": "840efcd5cc288e2c7361150822c75a037895ed14",
+      "archive": { "url": "http://127.0.0.1/archive", "length": 10, "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+      "manifest": { "url": "http://127.0.0.1/manifest", "length": 10, "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" },
+      "signature": { "url": "http://127.0.0.1/signature", "length": 10, "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc" }
+    },
+    "darwin-x64": {
+      "releaseTag": "runtime-v0.1.0-dev.1", "runtimeVersion": "0.1.0-dev.1", "catalystPackageVersion": "0.1.0", "codexRevision": "b07c6f718cbcc5b99551dfa1175fb569eb0a302f", "privateSkillBundleFormat": 2, "privateProtocolVersion": 37, "protocolSchemaDigest": "5165667686fdea2393d5de44195a367eabb7b2fc83d3b9f6f2a1b7501aa19d15",
+      "sourceCommit": "cccccccccccccccccccccccccccccccccccccccc",
+      "archive": { "url": "http://127.0.0.1/archive", "length": 10, "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+      "manifest": { "url": "http://127.0.0.1/manifest", "length": 10, "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" },
+      "signature": { "url": "http://127.0.0.1/signature", "length": 10, "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc" }
+    }
+  }
+}

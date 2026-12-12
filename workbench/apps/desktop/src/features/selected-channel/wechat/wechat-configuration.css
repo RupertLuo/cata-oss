@@ -1,0 +1,619 @@
+.wechat-config-backdrop {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+  position: fixed;
+  z-index: var(--catalyst-z-dialog);
+  inset: 0;
+  background: rgb(15 23 42 / 32%);
+}
+.wechat-config-drawer-viewport {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+  position: fixed;
+  z-index: var(--catalyst-z-dialog);
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+.wechat-config-drawer {
+  position: relative;
+  display: flex;
+  width: min(1120px, calc(100vw - 48px));
+  min-width: 712px;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--cw-canvas);
+  border-left: 1px solid var(--cw-border-strong);
+  box-shadow: -18px 0 52px rgb(15 23 42 / 16%);
+}
+.wechat-config-header {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 20px 9px 16px;
+  border-bottom: 1px solid var(--cw-border);
+}
+
+.wechat-link-subscription {
+  border-bottom: 1px solid var(--cw-border);
+  padding: 16px 20px;
+}
+
+.wechat-link-subscription-heading,
+.wechat-link-subscription-controls,
+.wechat-link-subscription-operations article {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.wechat-subscription-inbox {
+  border-bottom: 1px solid var(--cw-border);
+  padding: 14px 20px;
+}
+
+.wechat-self-subscriptions-confirmation {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+}
+
+.wechat-personalized-account-card .wechat-subscription-toggle.danger {
+  color: var(--cw-danger);
+  border-color: color-mix(in srgb, var(--cw-danger) 28%, var(--cw-border));
+}
+
+.wechat-subscription-inbox h3,
+.wechat-subscription-inbox p,
+.wechat-subscription-toast p {
+  margin: 0;
+}
+
+.wechat-subscription-inbox > div {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.wechat-subscription-inbox article {
+  align-items: center;
+  border: 1px solid var(--cw-border);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 10px;
+}
+
+.wechat-subscription-inbox article.unread {
+  border-color: color-mix(in srgb, var(--cw-accent) 35%, var(--cw-border));
+  background: color-mix(in srgb, var(--cw-accent) 6%, var(--cw-canvas));
+}
+
+.wechat-subscription-inbox p,
+.wechat-subscription-inbox article > span {
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+
+.wechat-subscription-toast {
+  align-items: flex-start;
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: 10px;
+  bottom: 24px;
+  box-shadow: 0 12px 36px rgb(15 23 42 / 18%);
+  display: flex;
+  gap: 10px;
+  max-width: 380px;
+  padding: 12px;
+  position: fixed;
+  right: 24px;
+  z-index: var(--catalyst-z-toast, 1000);
+}
+
+.wechat-subscription-toast.success > svg {
+  color: var(--cw-success);
+}
+
+.wechat-subscription-toast.failure > svg {
+  color: var(--cw-danger);
+}
+
+.wechat-subscription-toast > div {
+  flex: 1;
+}
+
+.wechat-subscription-toast > button {
+  background: transparent;
+  border: 0;
+  color: var(--cw-text-muted);
+  padding: 2px;
+}
+
+.wechat-link-subscription h3,
+.wechat-link-subscription p {
+  margin: 0;
+}
+
+.wechat-link-subscription-heading p,
+.wechat-link-subscription form > label,
+.wechat-link-subscription-operations span {
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+
+.wechat-link-subscription-quota {
+  background: var(--cw-surface-subtle);
+  border-radius: 999px;
+  flex: 0 0 auto;
+  padding: 4px 9px;
+}
+
+.wechat-link-subscription form {
+  margin-top: 12px;
+}
+
+.wechat-link-subscription form > label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.wechat-link-subscription-controls input {
+  flex: 1;
+  min-width: 0;
+}
+
+.wechat-link-subscription-error {
+  color: var(--cw-danger);
+  font-size: 12px;
+  margin-top: 6px !important;
+}
+
+.wechat-link-subscription-operations {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.wechat-link-subscription-operations article {
+  background: var(--cw-surface-subtle);
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+
+.wechat-config-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* This modal drawer is docked to the window's right edge, where Windows draws
+   its native min/max/close controls. Reserve that width so the drawer's own
+   close button clears the OS close button. macOS keeps its controls at the
+   top-left, so no reservation is needed there. */
+:root[data-desktop-platform="win32"] .wechat-config-header {
+  padding-right: calc(
+    20px + (100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw))
+  );
+}
+
+.wechat-config-header h2,
+.wechat-confirm-dialog h3,
+.wechat-confirm-dialog p {
+  margin: 0;
+}
+.wechat-config-header h2 {
+  font-size: 20px;
+  letter-spacing: -0.025em;
+}
+.wechat-config-close,
+.wechat-category-actions button {
+  display: grid;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  background: transparent;
+  border-radius: 6px;
+  place-items: center;
+}
+.wechat-config-close {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+  width: 34px;
+  height: 34px;
+}
+.wechat-config-close:hover,
+.wechat-category-actions button:hover:not(:disabled) {
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+}
+.wechat-config-layout {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: 184px minmax(0, 1fr);
+}
+.wechat-config-filters {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 3px;
+  padding: 18px 12px;
+  overflow-y: auto;
+  background: var(--cw-surface-subtle);
+  border-right: 1px solid var(--cw-border);
+}
+.wechat-config-filters > strong,
+.wechat-filter-caption {
+  padding: 0 9px;
+  color: var(--cw-text-muted);
+  font-size: 10px;
+  font-weight: 680;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.wechat-filter-caption {
+  margin-top: 14px;
+  margin-bottom: 4px;
+}
+.wechat-config-filters button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 9px;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  text-align: left;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.wechat-config-filters button:hover,
+.wechat-config-filters button[aria-current="page"] {
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+}
+.wechat-config-filters button[aria-current="page"] {
+  box-shadow: inset 2px 0 0 var(--cw-accent);
+  font-weight: 600;
+}
+.wechat-config-filters small {
+  color: var(--cw-text-muted);
+  font-family: var(--cw-font-mono);
+  font-size: 10px;
+}
+.wechat-config-content {
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 20px 32px;
+  overflow-y: auto;
+  background: var(--cw-surface-subtle);
+}
+.wechat-config-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 14px;
+}
+.wechat-config-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+}
+.wechat-config-toolbar-actions > span {
+  color: var(--cw-text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.wechat-config-toolbar .primary-button,
+.wechat-config-toolbar .secondary-button {
+  min-height: 34px;
+  white-space: nowrap;
+}
+.wechat-directory-search {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  color: var(--cw-text-muted);
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: var(--cw-radius-sm);
+}
+.wechat-directory-search {
+  width: min(330px, 36%);
+  padding: 0 10px;
+}
+.wechat-directory-search:focus-within,
+.wechat-category-group header input:focus {
+  border-color: var(--cw-accent);
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cw-accent) 12%, transparent);
+}
+.wechat-directory-search input {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 12px;
+}
+.wechat-category-group header input {
+  height: 32px;
+  padding: 0 9px;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: 6px;
+  outline: none;
+  font-size: 12px;
+}
+.wechat-category-board {
+  display: grid;
+  gap: 12px;
+}
+.wechat-category-group {
+  position: relative;
+  min-width: 0;
+  overflow: visible;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-sm);
+}
+.wechat-category-group > header {
+  display: flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px 7px 12px;
+  background: color-mix(in srgb, var(--cw-surface-subtle) 76%, var(--cw-canvas));
+  border-bottom: 1px solid var(--cw-border);
+}
+.wechat-category-group > header > div {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+.wechat-category-group > header svg {
+  flex: 0 0 auto;
+  color: var(--cw-text-muted);
+}
+.wechat-category-group > header strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 680;
+}
+.wechat-category-group > header small {
+  color: var(--cw-text-muted);
+  font-family: var(--cw-font-mono);
+  font-size: 10px;
+}
+.wechat-category-group header input {
+  width: 180px;
+}
+.wechat-category-actions {
+  display: flex;
+  gap: 2px;
+}
+.wechat-category-actions button {
+  width: 28px;
+  height: 28px;
+}
+.wechat-account-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+}
+.wechat-account-grid-placeholder {
+  width: 100%;
+}
+.wechat-account-card {
+  display: grid;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border);
+  border-radius: 7px;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+}
+.wechat-account-card.is-selected {
+  border-color: color-mix(in srgb, var(--cw-accent) 30%, var(--cw-border));
+  box-shadow: inset 2px 0 0 var(--cw-accent);
+}
+.wechat-account-card.is-recently-moved {
+  animation: wechat-account-moved 900ms ease-out;
+}
+@keyframes wechat-account-moved {
+  0%, 38% { background: color-mix(in srgb, var(--cw-accent) 13%, var(--cw-canvas)); }
+  100% { background: var(--cw-canvas); }
+}
+.wechat-account-icon-button {
+  display: grid;
+  width: 24px;
+  height: 28px;
+  padding: 0;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  background: transparent;
+  border-radius: 5px;
+  place-items: center;
+}
+.wechat-account-icon-button:hover:not(:disabled) {
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+}
+.wechat-account-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  color: var(--cw-accent);
+  background: color-mix(in srgb, var(--cw-accent) 9%, var(--cw-canvas));
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  place-items: center;
+}
+.wechat-account-info {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+.wechat-account-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.wechat-account-move {
+  position: relative;
+}
+.wechat-account-move-menu {
+  display: grid;
+  width: 150px;
+  max-height: 220px;
+  padding: 5px;
+  overflow-y: auto;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: 7px;
+  box-shadow: var(--cw-shadow-float);
+}
+.wechat-account-move-menu [role="menuitem"] {
+  padding: 7px 8px;
+  cursor: pointer;
+  text-align: left;
+  background: transparent;
+  border-radius: 5px;
+  font-size: 11px;
+}
+.wechat-account-move-menu [role="menuitem"]:hover,
+.wechat-account-move-menu [role="menuitem"][data-highlighted] {
+  background: var(--cw-surface-muted);
+}
+.wechat-account-card strong,
+.wechat-account-card small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wechat-account-card strong {
+  font-size: 12px;
+}
+.wechat-account-card small {
+  color: var(--cw-text-muted);
+  font-size: 10px;
+}
+.wechat-subscription-toggle {
+  min-width: 44px;
+  padding: 5px 7px;
+  color: var(--cw-accent);
+  cursor: pointer;
+  background: color-mix(in srgb, var(--cw-accent) 7%, var(--cw-canvas));
+  border: 1px solid color-mix(in srgb, var(--cw-accent) 22%, var(--cw-border));
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.wechat-subscription-toggle.is-selected {
+  color: var(--cw-text-muted);
+  background: var(--cw-surface-subtle);
+  border-color: var(--cw-border);
+}
+.wechat-group-empty {
+  grid-column: 1 / -1;
+  padding: 16px;
+  margin: 0;
+  color: var(--cw-text-muted);
+  text-align: center;
+  font-size: 11px;
+}
+.wechat-config-error {
+  position: absolute;
+  z-index: 3;
+  right: 20px;
+  bottom: 16px;
+  padding: 8px 11px;
+  margin: 0;
+  color: var(--cw-danger);
+  background: var(--cw-canvas);
+  border: 1px solid color-mix(in srgb, var(--cw-danger) 24%, var(--cw-border));
+  box-shadow: var(--cw-shadow-float);
+  font-size: 11px;
+}
+.wechat-confirm-scrim {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  background: rgb(15 23 42 / 24%);
+  place-items: center;
+}
+.wechat-confirm-dialog {
+  display: grid;
+  width: min(440px, calc(100% - 48px));
+  gap: 14px;
+  padding: 22px;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: var(--cw-radius-md);
+  box-shadow: var(--cw-shadow-float);
+}
+.wechat-confirm-dialog h3 {
+  font-size: 17px;
+}
+.wechat-confirm-dialog > p,
+.wechat-confirm-dialog label {
+  color: var(--cw-text-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.wechat-confirm-dialog label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wechat-confirm-dialog > div:last-child {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.wechat-destructive-note {
+  color: var(--cw-danger) !important;
+}
+.wechat-config-drawer button:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+
+/* These surfaces already provide a card; keep the shared failure content unframed. */
+.wechat-subscription-toast .error-notice,
+.wechat-subscription-inbox .error-notice,
+.wechat-link-subscription-operations .error-notice {
+  background: transparent;
+  border: 0;
+  padding: 0 32px 0 0;
+}
+
+.wechat-subscription-toast .error-notice-group,
+.wechat-subscription-inbox .error-notice-group,
+.wechat-link-subscription-operations .error-notice-group {
+  margin-bottom: 0;
+}
+
+.wechat-subscription-toast > div,
+.wechat-subscription-inbox article > div {
+  min-width: 0;
+}

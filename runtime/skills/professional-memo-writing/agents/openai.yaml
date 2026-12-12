@@ -1,0 +1,8 @@
+# Boundary: User-facing Skill metadata; owns display and invocation hints, not memo workflow or runtime behavior.
+interface:
+  # Intentionally different from SKILL.md frontmatter `name`: `name` is the stable machine id, while `display_name` is the Chinese user-facing label.
+  display_name: "专业备忘录与业务文档撰写"
+  short_description: "起草、改写和复核中文投行、投资、资本运作专业备忘录与业务文档"
+  default_prompt: "使用 $professional-memo-writing，默认采用深度撰写模式，基于我提供的材料生成一份中文专业备忘录或业务文档。请先识别材料用途，区分事实、假设、公开信息和待补资料；正文以分析论证为主，表格只作为辅助；如需 Word，请按正式交付格式复核。"
+policy:
+  allow_implicit_invocation: true

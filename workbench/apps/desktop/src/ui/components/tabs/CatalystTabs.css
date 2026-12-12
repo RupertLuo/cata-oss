@@ -1,0 +1,7 @@
+[data-catalyst-tabs-list] {
+  position: relative;
+}
+
+[data-catalyst-tab][data-disabled] {
+  cursor: default;
+}

@@ -1,0 +1,132 @@
+{
+  "kind": "ordinary support record from the controlled joint execution",
+  "authorization": "The recorded test reply authorizes only the controlled Runner scenario, not real-world research.",
+  "roles": [
+    {
+      "role": "Research Question",
+      "context": "agent:root/exec_question",
+      "inputs": ["accepted-plan.json", "research-report.md"],
+      "output": "A joint BLS/EIA/regulatory/company question with US versus FPL geography, 2024 and forecast periods, distinct populations, and blocking project gaps.",
+      "consumers": ["agent:root/exec_mentor", "agent:root/exec_architect"]
+    },
+    {
+      "role": "Socratic Mentor",
+      "context": "agent:root/exec_mentor",
+      "inputs": ["agent:root/exec_question#output"],
+      "output": "Challenged population equivalence, national-to-local access, and the inference from revenue growth to return; required units and actual/estimate/forecast labels.",
+      "consumers": ["agent:root/exec_architect"]
+    },
+    {
+      "role": "Research Architect",
+      "context": "agent:root/exec_architect",
+      "inputs": ["agent:root/exec_question#output", "agent:root/exec_mentor#output", "accepted-plan.json"],
+      "output": "One joint-evidence-synthesis plan with evidence-to-analysis-to-model dependencies, one owner per number, one freshness pass, research_limit 2 for research work batch 0, and blocked investment conclusions.",
+      "consumers": ["agent:root/exec_da", "controlled Runner confirmation"]
+    },
+    {
+      "role": "Devil's Advocate",
+      "context": "agent:root/exec_da",
+      "inputs": ["agent:root/exec_architect#output", "agent:root/exec_eic#final-output"],
+      "output": "Initially failed population, access, and size-equals-value claims; after targeted repairs passed at round 1/2 without softening blocked conclusions.",
+      "consumers": ["agent:root/exec_synthesis", "agent:root/exec_eic"]
+    },
+    {
+      "role": "Bibliography",
+      "context": "agent:root/exec_bibliography",
+      "inputs": ["research-report.md", "research-materials.md", "../market-research-fixture/source-record.json#sources"],
+      "output": "Returned the consumed BLS, EIA, FERC, SEC, PSC, EPA and OMB source families plus the bounded BLS design-field gap.",
+      "consumers": ["agent:root/exec_source"]
+    },
+    {
+      "role": "Source Verification",
+      "context": "agent:root/exec_source",
+      "inputs": ["research-report.md", "research-materials.md", "../market-research-fixture/source-record.json"],
+      "output": "Verified original identities and locators for BLS, EIA, FERC, SEC and PSC, and bounded what each source does not establish.",
+      "consumers": ["agent:root/exec_timeline", "agent:root/exec_rob", "agent:root/exec_analysis", "agent:root/exec_model"]
+    },
+    {
+      "role": "Timeline",
+      "context": "agent:root/exec_timeline",
+      "inputs": ["revision-history.json", "../market-research-fixture/source-record.json#regulatory_analysis"],
+      "output": "Fixed 2024 EIA and operative regulatory baselines, recorded supersession decisions, and handed the EPA pending-change dependency to Monitoring.",
+      "consumers": ["agent:root/exec_analysis", "agent:root/exec_monitor"]
+    },
+    {
+      "role": "Risk of Bias",
+      "context": "agent:root/exec_rob",
+      "inputs": ["../market-research-fixture/source-record.json#market", "../market-research-fixture/source-record.json#customer_analysis/survey_appraisal"],
+      "output": "Allowed weighted consumer-unit count and expenditure estimation, rejected WTP and account-population claims, and retained the rounding/design limits.",
+      "consumers": ["agent:root/exec_meta", "agent:root/exec_synthesis"]
+    },
+    {
+      "role": "Market Analysis",
+      "context": "agent:root/exec_analysis",
+      "inputs": ["agent:root/exec_source#output", "agent:root/exec_timeline#output", "agent:root/exec_model#feedback"],
+      "output": "Produced the EIA denominator, national/local competition and customer/technology/regulation conditions; then removed the BLS-confirmation claim and preserved unaffected HHI/CR results.",
+      "consumers": ["agent:root/exec_model", "agent:root/exec_synthesis"]
+    },
+    {
+      "role": "Market Modeling",
+      "context": "agent:root/exec_model",
+      "inputs": ["agent:root/exec_analysis#first-output", "../market-research-fixture/source-record.json", "../market-research-fixture/calculation-output.json"],
+      "output": "Produced dual TAM, FPL service baseline, forecast and return outputs; returned the consumer-unit/account conflict early and limited recalculation to affected SAM, share, timing and cash-flow dependencies.",
+      "consumers": ["agent:root/exec_analysis#repair", "agent:root/exec_synthesis"]
+    },
+    {
+      "role": "Meta-analysis",
+      "context": "agent:root/exec_meta",
+      "inputs": ["BLS survey inputs", "EIA administrative total", "agent:root/exec_rob#output"],
+      "output": "Rejected pooling different populations and error structures while retaining the separate 248848.177149m estimate and 1.8337898% gap.",
+      "consumers": ["agent:root/exec_synthesis"]
+    },
+    {
+      "role": "Synthesis",
+      "context": "agent:root/exec_synthesis",
+      "inputs": ["all prior role outputs", "agent:root/exec_da#plan-output"],
+      "output": "Integrated survey versus administrative, national versus local, and growth versus negative-return tensions with reversal conditions and core/non-core gaps.",
+      "consumers": ["agent:root/exec_compiler"]
+    },
+    {
+      "role": "Report Compiler",
+      "context": "agent:root/exec_compiler",
+      "inputs": ["agent:root/exec_synthesis#output", "research-report.md", "research-materials.md", "revision-history.json"],
+      "output": "Confirmed one readable report and a locator chain that preserves populations, labels, negative returns, reversal conditions and blocked conclusions.",
+      "consumers": ["agent:root/exec_monitor", "agent:root/exec_eic", "Paper"]
+    },
+    {
+      "role": "Monitoring",
+      "context": "agent:root/exec_monitor",
+      "inputs": ["agent:root/exec_compiler#output", "agent:root/exec_timeline#output", "../market-research-fixture/source-record.json#freshness_check"],
+      "output": "Ran pass_count 1, reopened only the EPA status-to-risk-to-scenario chain, and preserved BLS, EIA, concentration and financial arithmetic.",
+      "consumers": ["agent:root/exec_eic", "affected producers"]
+    },
+    {
+      "role": "Editor in Chief",
+      "context": "agent:root/exec_eic",
+      "inputs": ["one report version", "agent:root/exec_monitor#output", "agent:root/exec_analysis_review#output", "agent:root/exec_model_review#output", "agent:root/exec_integrity#output"],
+      "output": "Asked two concrete market questions, delegated fresh specialists, consumed their results and the EPA-locator repair, closed the major finding at round 1/2, and released the bounded report to Paper.",
+      "consumers": ["agent:root/exec_da#final-recheck", "Paper"]
+    },
+    {
+      "role": "Research Integrity",
+      "context": "agent:root/exec_integrity",
+      "inputs": ["research-report.md", "research-materials.md", "independent-review.md", "revision-history.json", "source locators"],
+      "output": "Found no fabrication or misclassification; required a query locator for the no-final-repeal claim, which was added and rechecked.",
+      "consumers": ["agent:root/exec_eic"]
+    }
+  ],
+  "independent_checks": [
+    {
+      "context": "agent:root/exec_analysis_review",
+      "excluded_producer": "agent:root/exec_analysis",
+      "input": "../market-research-fixture/source-record.json original BLS and EIA populations",
+      "output": "Different populations; EIA remains the sole share denominator; major finding closed."
+    },
+    {
+      "context": "agent:root/exec_model_review",
+      "excluded_producer": "agent:root/exec_model",
+      "input": "Original t0..5 cash flows and 8% discount rate; producer script excluded",
+      "output": "Independent NPV -4440.3169350690m USD; negative-return judgment confirmed."
+    }
+  ]
+}

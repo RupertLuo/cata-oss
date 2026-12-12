@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "persistence_revision": 8,
+  "active_session_id": "session-compatible",
+  "sessions": [
+    {
+      "id": "session-compatible",
+      "name": "估值讨论",
+      "workspace_id": "ws-project",
+      "placement_task_id": "task-parent",
+      "thread_id": "thread-compatible",
+      "thread_path": "${ROLLOUT_PATH}",
+      "entry_point": "project_conversation",
+      "messages": [],
+      "context_policy": { "mode": "workspace_all", "selected_refs": [] },
+      "created_at": "2026-06-04T00:00:00.000Z",
+      "updated_at": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "id": "session-fallback",
+      "name": "旧历史对话",
+      "workspace_id": "ws-project",
+      "placement_task_id": "",
+      "thread_id": "thread-missing",
+      "thread_path": "${MISSING_ROLLOUT_PATH}",
+      "entry_point": "global_conversation",
+      "messages": [
+        { "role": "user", "text": "脱敏问题" },
+        { "role": "assistant", "text": "脱敏回答" }
+      ],
+      "context_policy": {
+        "mode": "selected",
+        "selected_refs": [{ "file_id": "evidence-file-1", "workspace_id": "ws-project" }]
+      },
+      "created_at": "2026-06-06T00:00:00.000Z",
+      "updated_at": "2026-06-07T00:00:00.000Z"
+    },
+    {
+      "id": "session-quickstart",
+      "name": "行业研究报告撰写",
+      "workspace_id": "ws-quickstart",
+      "placement_task_id": "",
+      "thread_id": null,
+      "thread_path": null,
+      "entry_point": "quickstart",
+      "messages": [{ "role": "assistant", "text": "已生成报告" }],
+      "context_policy": { "mode": "workspace_all", "selected_refs": [] },
+      "created_at": "2026-06-08T00:00:00.000Z",
+      "updated_at": "2026-06-09T00:00:00.000Z"
+    }
+  ],
+  "saved_at": "2026-06-09T00:00:00.000Z"
+}

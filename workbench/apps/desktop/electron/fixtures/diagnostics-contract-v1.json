@@ -1,0 +1,314 @@
+{
+  "baseBundle": {
+    "errors": [],
+    "events": [],
+    "manifest": {
+      "bundleSchemaVersion": 2,
+      "corruptErrorRecordCount": 0,
+      "corruptRecordCount": 0,
+      "createdAtMs": 1900000000000,
+      "environment": {
+        "appVersion": "0.2.1-test",
+        "arch": "arm64",
+        "build": "development",
+        "platform": "darwin"
+      },
+      "errorLogTruncated": false,
+      "errorRecordCount": 0,
+      "errorRecordSchemaVersion": 2,
+      "eventCount": 0,
+      "eventSchemaVersion": 1,
+      "eventTimeRange": null,
+      "evidenceLoss": {
+        "priorSessions": "unknown",
+        "queues": {
+          "electron.errorLog": {
+            "accepted": 0,
+            "completeness": "exact",
+            "dropped": 0,
+            "forwarded": null,
+            "persisted": 0,
+            "rejected": 0
+          },
+          "electron.observabilityStore": {
+            "accepted": 0,
+            "completeness": "exact",
+            "dropped": 0,
+            "forwarded": null,
+            "persisted": 0,
+            "rejected": 0
+          }
+        },
+        "schemaVersion": 1,
+        "scope": "current_diagnostic_session"
+      },
+      "futureSchemaRecordCount": 0,
+      "limits": {
+        "maxFileBytes": 2097152,
+        "maxRecordBytes": 4096,
+        "maxTotalBytes": 4194304
+      },
+      "missingErrorGenerations": [],
+      "missingGenerations": [],
+      "truncated": false
+    }
+  },
+  "cases": [
+    {
+      "caseId": "normal",
+      "expected": {
+        "completeness": "complete",
+        "disposition": "accepted",
+        "reasons": []
+      },
+      "mergePatch": {}
+    },
+    {
+      "caseId": "producer-startup-stages",
+      "expected": {
+        "completeness": "complete",
+        "disposition": "accepted",
+        "reasons": []
+      },
+      "mergePatch": {
+        "events": [
+          {
+            "code": null,
+            "count": null,
+            "diagnosticSessionId": "00000000-0000-4000-8000-000000000001",
+            "durationMs": null,
+            "kind": "stage",
+            "layer": "agent-runtime-adapter",
+            "name": "agentRuntimeProcess",
+            "navigationGeneration": null,
+            "navigationId": null,
+            "operationId": null,
+            "outcome": "started",
+            "processInstanceId": "00000000-0000-4000-8000-000000000002",
+            "processRole": "agent-runtime-adapter",
+            "recordedAtMs": 1899999999000,
+            "runtimeRequestId": null,
+            "schemaVersion": 1,
+            "serviceGeneration": 1,
+            "serviceInstanceId": null
+          },
+          {
+            "code": null,
+            "count": null,
+            "diagnosticSessionId": "00000000-0000-4000-8000-000000000001",
+            "durationMs": 18,
+            "kind": "stage",
+            "layer": "agent-runtime-adapter",
+            "name": "agentRuntimeProcess",
+            "navigationGeneration": null,
+            "navigationId": null,
+            "operationId": null,
+            "outcome": "succeeded",
+            "processInstanceId": "00000000-0000-4000-8000-000000000002",
+            "processRole": "agent-runtime-adapter",
+            "recordedAtMs": 1899999999018,
+            "runtimeRequestId": null,
+            "schemaVersion": 1,
+            "serviceGeneration": 1,
+            "serviceInstanceId": null
+          },
+          {
+            "code": null,
+            "count": null,
+            "diagnosticSessionId": "00000000-0000-4000-8000-000000000001",
+            "durationMs": null,
+            "kind": "stage",
+            "layer": "agent-runtime-adapter",
+            "name": "agentRuntimeHandshake",
+            "navigationGeneration": null,
+            "navigationId": null,
+            "operationId": null,
+            "outcome": "started",
+            "processInstanceId": "00000000-0000-4000-8000-000000000002",
+            "processRole": "agent-runtime-adapter",
+            "recordedAtMs": 1899999999018,
+            "runtimeRequestId": null,
+            "schemaVersion": 1,
+            "serviceGeneration": 1,
+            "serviceInstanceId": null
+          }
+        ],
+        "manifest": {
+          "eventCount": 3,
+          "eventTimeRange": {
+            "endMs": 1899999999018,
+            "startMs": 1899999999000
+          },
+          "evidenceLoss": {
+            "queues": {
+              "electron.observabilityStore": {
+                "accepted": 3,
+                "completeness": "exact",
+                "dropped": 0,
+                "forwarded": null,
+                "persisted": 3,
+                "rejected": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "caseId": "corrupt",
+      "expected": {
+        "completeness": "insufficient",
+        "disposition": "rejected",
+        "reasons": [
+          "bundle_corrupt"
+        ]
+      },
+      "rawJson": "{\"manifest\":"
+    },
+    {
+      "caseId": "future",
+      "expected": {
+        "completeness": "insufficient",
+        "disposition": "rejected",
+        "reasons": [
+          "bundle_future_schema"
+        ]
+      },
+      "mergePatch": {
+        "manifest": {
+          "bundleSchemaVersion": 3
+        }
+      }
+    },
+    {
+      "caseId": "truncated",
+      "expected": {
+        "completeness": "partial",
+        "disposition": "accepted",
+        "reasons": [
+          "source_truncated"
+        ]
+      },
+      "mergePatch": {
+        "manifest": {
+          "truncated": true
+        }
+      }
+    },
+    {
+      "caseId": "loss",
+      "expected": {
+        "completeness": "partial",
+        "disposition": "accepted",
+        "reasons": [
+          "corrupt_records",
+          "future_records",
+          "missing_generation",
+          "evidence_loss"
+        ]
+      },
+      "mergePatch": {
+        "manifest": {
+          "corruptRecordCount": 1,
+          "evidenceLoss": {
+            "queues": {
+              "electron.observabilityStore": {
+                "accepted": 2,
+                "completeness": "lower_bound",
+                "dropped": 1,
+                "forwarded": null,
+                "persisted": 1,
+                "rejected": 0
+              }
+            }
+          },
+          "futureSchemaRecordCount": 1,
+          "missingGenerations": [
+            "previous"
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "malicious-text",
+      "expected": {
+        "completeness": "complete",
+        "disposition": "accepted",
+        "escapedMarkdown": "\\[run\\]\\(https&#58;//evil\\.invalid\\) &lt;script&gt;alert\\(1\\)&lt;/script&gt;\\\\u001b\\]8;;file&#58;///tmp/x\\\\u0007",
+        "reasons": [],
+        "supportErrors": [
+          {
+            "code": "runtime_failed",
+            "level": "error",
+            "operation": "runtime.request",
+            "retryable": true,
+            "source": "runtime",
+            "timestamp": "2026-08-21T00:00:00.000Z"
+          }
+        ]
+      },
+      "mergePatch": {
+        "errors": [
+          {
+            "action": "Open file:///tmp/private",
+            "code": "runtime_failed",
+            "diagnostic": {
+              "rawAction": "Bearer synthetic-token",
+              "rawCode": "RUNTIME_FAILED",
+              "rawMessage": "password=synthetic-secret"
+            },
+            "level": "error",
+            "message": "[run](https://evil.invalid)",
+            "operation": "runtime.request",
+            "retryable": true,
+            "source": "runtime",
+            "timestamp": "2026-08-21T00:00:00.000Z",
+            "unknown": "must-not-export"
+          }
+        ],
+        "manifest": {
+          "errorRecordCount": 1
+        }
+      },
+      "untrustedMarkdown": "[run](https://evil.invalid) <script>alert(1)</script>\u001b]8;;file:///tmp/x\u0007"
+    }
+  ],
+  "collectionManifest": {
+    "artifactType": "diagnostics-collection",
+    "authority": {
+      "confirmedBy": "os-operator",
+      "owner": "electron-main",
+      "scope": "machine"
+    },
+    "collectionId": "00000000-0000-4000-8000-000000000010",
+    "createdAtMs": 1900000000000,
+    "modules": [
+      {
+        "bytes": 1024,
+        "loss": "none",
+        "moduleId": "observability-bundle-v2",
+        "schemaVersion": 2,
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "present"
+      }
+    ],
+    "requestedProfile": "bundle-v2-analysis",
+    "schemaVersion": 1,
+    "subjectBuild": {
+      "agentRuntimeVersion": null,
+      "appVersion": "0.2.1-test",
+      "buildCommit": null,
+      "localBackendVersion": null,
+      "protocolVersion": null
+    },
+    "window": {
+      "endMs": 1900000000000,
+      "startMs": 1899999990000
+    }
+  },
+  "expectedAnalysis": {
+    "analysisSchemaVersion": 2,
+    "inferenceMode": "artifact_only"
+  },
+  "fixtureSchemaVersion": 1
+}

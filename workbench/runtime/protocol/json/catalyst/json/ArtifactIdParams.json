@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ArtifactIdParams",
+  "type": "object",
+  "required": [
+    "artifactId"
+  ],
+  "properties": {
+    "artifactId": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

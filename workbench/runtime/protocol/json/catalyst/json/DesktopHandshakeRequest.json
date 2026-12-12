@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DesktopHandshakeRequest",
+  "type": "object",
+  "required": [
+    "arch",
+    "capabilities",
+    "desktopVersion",
+    "platform",
+    "protocolVersion",
+    "schemaDigest"
+  ],
+  "properties": {
+    "arch": {
+      "$ref": "#/definitions/DesktopArchitecture"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "desktopVersion": {
+      "type": "string"
+    },
+    "platform": {
+      "$ref": "#/definitions/DesktopPlatform"
+    },
+    "protocolVersion": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0.0
+    },
+    "schemaDigest": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "DesktopArchitecture": {
+      "type": "string",
+      "enum": [
+        "x64",
+        "arm64"
+      ]
+    },
+    "DesktopPlatform": {
+      "type": "string",
+      "enum": [
+        "windows",
+        "macos",
+        "linux"
+      ]
+    }
+  }
+}

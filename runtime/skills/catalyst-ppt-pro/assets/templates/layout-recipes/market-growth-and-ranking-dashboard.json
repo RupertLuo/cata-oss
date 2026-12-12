@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe for market outlook and ranking evidence; excludes customer facts, source-page styling, investment conclusions, Catalyst code, and rendering coordinates.",
+  "recipe_id": "market-growth-and-ranking-dashboard",
+  "top_level_family": "hero-trend-chart-and-annotation-rail",
+  "status": "validated-forward-test",
+  "decision_job": "Test whether a market is attractive and the subject is credibly positioned by combining historical and forecast segment growth with a same-period peer ranking and market-share evidence.",
+  "trigger": {"all": ["historical-and-forecast-market-series", "two-or-more-market-segments", "three-or-more-ranked-peers"], "prefer_when": ["industry-research", "management-roadshow", "market-positioning"], "reject_when": ["market-definitions-differ", "ranking-period-does-not-match", "segment-sums-unavailable"]},
+  "selector": {"selection_priority": 112, "all": [{"path": "recipe_signals.historical_period_count", "operator": "gte", "value": 3}, {"path": "recipe_signals.forecast_period_count", "operator": "gte", "value": 2}, {"path": "recipe_signals.segment_count", "operator": "gte", "value": 2}, {"path": "recipe_signals.ranking_peer_count", "operator": "gte", "value": 3}, {"path": "recipe_signals.common_market_definition", "operator": "eq", "value": true}], "reject": [{"path": "recipe_signals.ranking_period_mismatch", "operator": "eq", "value": true}]},
+  "required_inputs": [
+    {"field": "market_definition", "type": "object", "required": true, "purpose": "Declare geography, category, currency, unit, actual/forecast boundary, and ranking period."},
+    {"field": "periods", "type": "array", "required": true, "purpose": "Declare ordered actual and forecast market totals."},
+    {"field": "segments", "type": "array", "required": true, "purpose": "Declare period-aligned segment values and historical/forecast CAGR."},
+    {"field": "rankings", "type": "array", "required": true, "purpose": "Declare ranked peers, regions, shares, and subject flag."},
+    {"field": "decision_implications", "type": "array", "required": true, "purpose": "State attractiveness, share position, and diligence implications."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace market series, segment splits, rankings, and definitions."}
+  ],
+  "evidence_contract": {"hero_evidence": "A wide stacked historical-to-forecast market chart with segment CAGR labels and a same-period peer ranking rail.", "supporting_zones": ["market-definition-and-forecast-boundary", "segment-cagr-band", "peer-ranking-rail", "decision-and-risk-strip"], "source_display": ["market-definition", "actual-versus-forecast", "currency-and-unit", "ranking-period-and-source"]},
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-market-attractiveness-and-position-title", "required": true, "capacity": {"max_chars": 50, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "historical-and-forecast-segment-market-chart", "required": true, "capacity": {"min_periods": 5, "max_periods": 10, "max_segments": 6}},
+    {"slot_id": "ranking_rail", "role": "same-period-peer-ranking", "required": true, "capacity": {"min_peers": 3, "max_peers": 7}},
+    {"slot_id": "decision", "role": "market-attractiveness-position-and-risk-summary", "required": true, "capacity": {"max_chars": 220}},
+    {"slot_id": "sources", "role": "definition-period-unit-forecast-and-ranking-sources", "required": true, "capacity": {"max_chars": 220}}
+  ],
+  "composition": {"canvas_ratio": "16:9", "reading_path": "title-to-market-definition-to-wide-growth-chart-to-segment-cagrs-to-right-ranking-rail-to-decision", "silhouette": "wide-stacked-growth-chart-with-tall-right-ranking-rail", "visual_center": "actual-to-forecast-inflection-and-subject-ranking-row", "connection_form": "common-period-market-series-plus-peer-ranking", "primary_area_share": 0.72, "secondary_area_share": 0.28, "chart_rules": ["mark-actual-forecast-boundary", "label-total-and-key-segments", "highlight-subject-row-not-entire-table", "show-one-definition-and-period"]},
+  "density_budget": {"mode": "finance-dense", "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980}, "quantified_facts": {"min": 18, "target": 30}, "min_supporting_zones": 3, "content_occupancy": {"min": 0.79, "max": 0.9}, "typography": {"title_single_line_preferred": true, "chart_label_min_px_at_1600x900": 13, "ranking_body_min_px_at_1600x900": 15}},
+  "financial_integrity_gates": [
+    {"gate_id": "period-continuity", "rule": "Periods are unique, ordered, and explicitly labelled actual or forecast."},
+    {"gate_id": "segment-total-tieout", "rule": "Segment values sum to the declared market total for every period within display tolerance."},
+    {"gate_id": "cagr-tieout", "rule": "Historical and forecast CAGRs recalculate from their declared boundary values and period counts."},
+    {"gate_id": "ranking-consistency", "rule": "Ranking order, market shares, geography, category, and ranking period are internally consistent."},
+    {"gate_id": "definition-consistency", "rule": "Chart and ranking use one market definition or visibly disclose differences."},
+    {"gate_id": "source-traceability", "rule": "Definitions, totals, segments, CAGRs, and rankings cite declared source IDs."}
+  ],
+  "fallbacks": [{"condition": "no-peer-ranking", "recipe_id": "hero-trend-chart-and-annotation-rail"}, {"condition": "no-forecast-series", "recipe_id": "competitive-landscape-and-two-axis-positioning"}, {"condition": "market-definitions-conflict", "recipe_id": "pause-for-market-definition-reconciliation"}],
+  "diversity_signature": {"silhouette": "wide-stacked-growth-chart-with-tall-ranking-rail", "reading_path": "market-outlook-left-to-right-then-ranking", "hero_evidence": "segment-market-history-and-forecast", "visual_center": "forecast-inflection-and-subject-rank", "connection_form": "shared-market-definition-and-period"},
+  "qa_checks": ["single-line-title-or-explicit-exception", "actual-forecast-boundary-visible", "segments-and-market-total-tie-out", "subject-rank-highlight-is-readable", "labels-and-ranking-body-meet-minimum-font", "definition-period-unit-and-sources-visible"]
+}

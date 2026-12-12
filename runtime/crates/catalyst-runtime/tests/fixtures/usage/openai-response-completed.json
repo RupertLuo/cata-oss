@@ -1,0 +1,13 @@
+{
+  "type": "response.completed",
+  "response": {
+    "id": "resp_openai_contract",
+    "usage": {
+      "input_tokens": 2095,
+      "input_tokens_details": { "cached_tokens": 1536 },
+      "output_tokens": 503,
+      "output_tokens_details": { "reasoning_tokens": 311 },
+      "total_tokens": 2598
+    }
+  }
+}

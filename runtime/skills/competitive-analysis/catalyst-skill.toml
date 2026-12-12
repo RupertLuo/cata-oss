@@ -1,0 +1,14 @@
+# Boundary: Optional host packaging metadata for competitive-analysis; the Skill body and runtime remain host-independent.
+schema_version = 2
+skill_id = "competitive-analysis"
+version = "1.0.5"
+required_capability = "skill.competitive-analysis"
+
+[runtime]
+files = [
+  "assets/delivery-profile.yaml",
+  "assets/html-profile.yaml",
+  "examples/format-fixture.yaml",
+  "references/frameworks.md",
+  "references/schemas.md",
+]

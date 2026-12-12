@@ -1,0 +1,12 @@
+schema_version = 2
+skill_id = "html-transfer-pptx"
+version = "2.1.1"
+required_capability = "skill.html-transfer-pptx"
+dependencies = []
+
+[runtime]
+files = [
+  "agents/openai.yaml",
+  "LICENSE",
+  "scripts/dom-to-pptx.cjs",
+]

@@ -1,0 +1,7 @@
+schema_version = 2
+skill_id = "release-scan-fixture"
+version = "1.0.0"
+required_capability = "skill.release-scan-fixture"
+
+[runtime]
+files = ["scripts/private-marker.js"]

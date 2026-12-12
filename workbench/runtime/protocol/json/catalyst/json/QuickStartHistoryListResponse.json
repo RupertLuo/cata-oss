@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "QuickStartHistoryListResponse",
+  "type": "object",
+  "required": [
+    "runs"
+  ],
+  "properties": {
+    "runs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/QuickStartHistorySnapshot"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "QuickStartHistorySnapshot": {
+      "type": "object",
+      "required": [
+        "quickstartId",
+        "status",
+        "title",
+        "updatedAt"
+      ],
+      "properties": {
+        "quickstartId": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/definitions/QuickStartHistoryStatusSnapshot"
+        },
+        "threadId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "turnId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "updatedAt": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false
+    },
+    "QuickStartHistoryStatusSnapshot": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "failed"
+      ]
+    }
+  }
+}

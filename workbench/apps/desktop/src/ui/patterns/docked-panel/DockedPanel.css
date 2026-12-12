@@ -1,0 +1,31 @@
+.catalyst-docked-layout {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.catalyst-docked-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.catalyst-docked-side-panel {
+  position: relative;
+  flex: 0 0 var(--catalyst-docked-panel-width);
+  width: var(--catalyst-docked-panel-width);
+  min-width: 0;
+  min-height: 0;
+}
+
+.catalyst-docked-resize-handle {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  width: 6px;
+  cursor: col-resize;
+  touch-action: none;
+}

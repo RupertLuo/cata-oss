@@ -1,0 +1,75 @@
+{
+  "research_batch": 0,
+  "research_rounds_used": 1,
+  "research_limit": 2,
+  "freshness_pass_count": 1,
+  "contexts": {
+    "producers": [
+      "agent:root/exec_analysis",
+      "agent:root/exec_model",
+      "agent:root/exec_synthesis",
+      "agent:root/exec_compiler"
+    ],
+    "reviewers": [
+      "agent:root/exec_eic",
+      "agent:root/exec_analysis_review",
+      "agent:root/exec_model_review",
+      "agent:root/exec_da",
+      "agent:root/exec_integrity"
+    ]
+  },
+  "freshness": {
+    "baseline": "2024 EIA data and the previously recorded regulatory status",
+    "checked_at": "2026-09-07",
+    "locator": "../market-research-fixture/source-record.json#/freshness_check",
+    "change": "The 2026-08-14 Regulatory Plan lists the EPA repeal at Final Rule Stage; no final repeal publication was identified.",
+    "affected_outputs": [
+      "EPA operative-status claim",
+      "regulatory risk",
+      "conditioned scenario interpretation"
+    ],
+    "preserved_outputs": [
+      "BLS arithmetic",
+      "2024 EIA denominator",
+      "concentration calculations"
+    ]
+  },
+  "findings": [
+    {
+      "id": "joint-finding-01",
+      "severity": "major",
+      "status": "closed",
+      "root_owner": "Market Analysis",
+      "before": "The BLS estimate independently confirms the EIA TAM.",
+      "repair": "Treat BLS as a different-population survey estimate, retain the 1.8337898% difference and its RoB/precision limits, and keep EIA as the sole share denominator.",
+      "affected_outputs": [
+        "TAM interpretation",
+        "share-denominator warrant",
+        "joint conclusion"
+      ],
+      "preserved_outputs": [
+        "EIA 2024 administrative TAM",
+        "HHI/CR4/CR8 arithmetic",
+        "financial cash-flow arithmetic"
+      ],
+      "rechecks": [
+        {
+          "context": "agent:root/exec_analysis_review",
+          "method": "Compare the original BLS and EIA unit definitions and periods.",
+          "result": "closed"
+        },
+        {
+          "context": "agent:root/exec_model_review",
+          "method": "Recompute survey TAM and its gap from original inputs without the producer script.",
+          "result": "closed"
+        }
+      ]
+    }
+  ],
+  "bounded_gaps": [
+    "BLS microdata sampling uncertainty and full design fields are unavailable in the fixed materials; this limits bottom-up precision only."
+  ],
+  "blocked_conclusions": [
+    "Investment or expansion approval without FPL residential cost/cash-flow and opportunity-specific access/investment inputs."
+  ]
+}

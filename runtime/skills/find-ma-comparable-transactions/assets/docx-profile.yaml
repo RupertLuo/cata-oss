@@ -1,0 +1,167 @@
+# Boundary: Skill-owned declarative DOCX presentation profile; not renderer implementation or business content.
+schema_version: 1
+id: find-ma-comparable-transactions
+document:
+  page:
+    size: A4
+    orientation: landscape
+    margins:
+      top: 18mm
+      right: 15mm
+      bottom: 18mm
+      left: 15mm
+tokens:
+  fonts:
+    body_cjk: KaiTi
+    heading_cjk: KaiTi
+    latin: Times New Roman
+  colors:
+    primary: "#203864"
+    secondary: "#4472C4"
+    risk: "#9C0006"
+    table_header: "#D9EAF7"
+    table_alternate: "#F3F7FB"
+styles:
+  Normal:
+    type: paragraph
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 10.5pt
+  MATransactionsBody:
+    type: paragraph
+    display_name: MATransactions Body
+    based_on: Normal
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 10.5pt
+    paragraph:
+      alignment: justify
+      first_line_indent: 2em
+      line_spacing: 1.5
+      space_before: 6pt
+      space_after: 6pt
+      widow_control: true
+  MATransactionsCoverTitle:
+    type: paragraph
+    display_name: MATransactions Cover Title
+    based_on: Title
+    next: MATransactionsBody
+    run:
+      cjk_font: "{fonts.heading_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 10.5pt
+      bold: true
+      color: "{colors.primary}"
+    paragraph:
+      alignment: center
+      first_line_indent: 0em
+      space_before: 0pt
+      space_after: 6pt
+      keep_with_next: true
+  MATransactionsCoverSubtitle:
+    type: paragraph
+    display_name: MATransactions Cover Subtitle
+    based_on: MATransactionsBody
+    next: MATransactionsBody
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 10.5pt
+      color: "{colors.secondary}"
+    paragraph:
+      alignment: center
+      first_line_indent: 0em
+      space_before: 0pt
+      space_after: 8pt
+  MATransactionsHeading1:
+    type: paragraph
+    display_name: MATransactions Heading 1
+    based_on: Heading1
+    next: MATransactionsBody
+    outline_level: 0
+    run:
+      cjk_font: "{fonts.heading_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 10.5pt
+      bold: true
+      color: "{colors.primary}"
+    paragraph:
+      space_before: 14pt
+      space_after: 8pt
+      keep_with_next: true
+  MATransactionsHeading2:
+    type: paragraph
+    display_name: MATransactions Heading 2
+    based_on: Heading2
+    next: MATransactionsBody
+    outline_level: 1
+    run:
+      cjk_font: "{fonts.heading_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 10.5pt
+      bold: true
+      color: "{colors.secondary}"
+    paragraph:
+      space_before: 10pt
+      space_after: 6pt
+      keep_with_next: true
+  MATransactionsTableCaption:
+    type: paragraph
+    display_name: MATransactions Table Caption
+    based_on: MATransactionsBody
+    next: MATransactionsBody
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 10.5pt
+      bold: true
+    paragraph:
+      alignment: center
+      first_line_indent: 0em
+      space_after: 3pt
+      keep_with_next: true
+  MATransactionsRiskHeading:
+    type: paragraph
+    display_name: MATransactions Risk Heading
+    based_on: Heading2
+    next: MATransactionsBody
+    outline_level: 1
+    run:
+      cjk_font: "{fonts.heading_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 10.5pt
+      bold: true
+      color: "{colors.risk}"
+    paragraph:
+      space_before: 10pt
+      space_after: 6pt
+      keep_with_next: true
+  MATransactionsTable:
+    type: table
+    display_name: MATransactions Table
+    run:
+      cjk_font: "{fonts.body_cjk}"
+      latin_font: "{fonts.latin}"
+      size: 10.5pt
+tables:
+  transactions:
+    style: MATransactionsTable
+    layout: autofit
+    width: 100%
+    alignment: center
+    max_columns: 8
+    column_widths: autofit_to_window
+    repeat_header: true
+    allow_row_break_across_pages: false
+    numeric_alignment: center
+    text_alignment: center
+    all_cell_text_alignment: center
+    vertical_alignment: center
+    cell_padding: 4pt
+    border: single;4;000000
+    header_fill: "{colors.table_header}"
+    header_bold: true
+    body_fill: "#FFFFFF"
+    alternate_fill: "{colors.table_alternate}"

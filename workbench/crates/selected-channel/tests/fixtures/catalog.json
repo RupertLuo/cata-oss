@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "data": [
+    {
+      "fakeid": "MzA3ODMxNTIxMA==",
+      "nickname": "太空与网络",
+      "alias": "satnetdy",
+      "head_img": "__BASE_URL__/avatar.png",
+      "category_id": 14,
+      "category_name": "军工航天",
+      "created_at": 1783780355,
+      "last_poll": 1783795918,
+      "article_count": 8,
+      "historical_count": 200,
+      "historical_rss_url": "__BASE_URL__/api/rss/MzA3ODMxNTIxMA==/history",
+      "rss_url": "__BASE_URL__/api/rss/MzA3ODMxNTIxMA=="
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProjectOpenParams",
+  "type": "object",
+  "required": [
+    "clientRequestId",
+    "id",
+    "name",
+    "root"
+  ],
+  "properties": {
+    "clientRequestId": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "root": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

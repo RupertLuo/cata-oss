@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe for a single-state ownership and subsidiary tree; excludes customer legal conclusions, source-page branding, Catalyst code, and fixed rendering coordinates.",
+  "recipe_id": "ownership-control-subsidiary-tree",
+  "top_level_family": "transaction-structure-and-sources-uses",
+  "status": "validated-forward-test",
+  "decision_job": "Make ownership, control, jurisdictions, minority interests, and subsidiary scope auditable in one legal-state tree so transaction perimeter, control concentration, and diligence gaps can be assessed.",
+  "trigger": {"all": ["single-legal-state", "three-or-more-shareholders", "four-or-more-entities", "verified-ownership-percentages"], "prefer_when": ["pre-ipo-ownership", "transaction-perimeter", "group-structure"], "reject_when": ["multiple-legal-states", "ownership-percentages-unverified", "entity-identities-ambiguous"]},
+  "selector": {"selection_priority": 116, "all": [{"path": "recipe_signals.single_state", "operator": "eq", "value": true}, {"path": "recipe_signals.shareholder_count", "operator": "gte", "value": 3}, {"path": "recipe_signals.entity_count", "operator": "gte", "value": 4}, {"path": "recipe_signals.ownership_percentages_verified", "operator": "eq", "value": true}], "reject": [{"path": "recipe_signals.multi_state_sequence", "operator": "eq", "value": true}]},
+  "required_inputs": [
+    {"field": "entities", "type": "array", "required": true, "purpose": "Declare stable entity IDs, labels, types, jurisdictions, and legal status."},
+    {"field": "ownership_edges", "type": "array", "required": true, "purpose": "Declare owner, target, percentage, voting rights, and source."},
+    {"field": "control_summary", "type": "object", "required": true, "purpose": "Declare ultimate controller, concert parties, minorities, and transaction perimeter."},
+    {"field": "jurisdictions", "type": "array", "required": true, "purpose": "Declare legal, tax, foreign-exchange, and filing implications by jurisdiction."},
+    {"field": "open_questions", "type": "array", "required": true, "purpose": "Expose incomplete ownership, nominee, VIE, pledge, or control evidence."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace entities, ownership edges, control, and jurisdictions."}
+  ],
+  "evidence_contract": {"hero_evidence": "A top-down legal ownership tree from shareholders through the subject entity to direct and indirect subsidiaries, with percentages and jurisdictions on every edge or node.", "supporting_zones": ["shareholder-and-control-band", "subject-and-subsidiary-tree", "jurisdiction-and-minority-rail", "perimeter-and-open-question-strip"], "source_display": ["as-of-date", "ownership-and-voting-basis", "jurisdiction", "registry-or-legal-source"]},
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-control-and-perimeter-title", "required": true, "capacity": {"max_chars": 52, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "single-state-ownership-and-subsidiary-tree", "required": true, "capacity": {"min_entities": 4, "max_entities": 18, "max_depth": 5}},
+    {"slot_id": "control_rail", "role": "ultimate-control-minority-and-jurisdiction-summary", "required": true, "capacity": {"max_items": 7}},
+    {"slot_id": "decision", "role": "transaction-perimeter-control-and-open-question-summary", "required": true, "capacity": {"max_chars": 240}},
+    {"slot_id": "sources", "role": "as-of-date-ownership-basis-registry-and-legal-sources", "required": true, "capacity": {"max_chars": 230}}
+  ],
+  "composition": {"canvas_ratio": "16:9", "reading_path": "title-to-shareholder-band-down-through-subject-to-subsidiary-branches-then-control-and-open-question-rail", "silhouette": "wide-top-shareholder-band-converging-to-central-subject-and-branching-subsidiary-tree", "visual_center": "subject-entity-and-ultimate-control-path", "connection_form": "directed-ownership-edges-with-percentage-and-jurisdiction", "primary_area_share": 0.76, "secondary_area_share": 0.24, "tree_rules": ["stable-entity-ids", "avoid-line-crossings", "show-direct-and-indirect-ownership", "distinguish-equity-from-voting-control", "flag-incomplete-ownership"]},
+  "density_budget": {"mode": "finance-dense", "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980}, "quantified_facts": {"min": 12, "target": 24}, "min_supporting_zones": 3, "content_occupancy": {"min": 0.76, "max": 0.88}, "typography": {"title_single_line_preferred": true, "entity_label_min_px_at_1600x900": 14, "ownership_label_min_px_at_1600x900": 13}},
+  "financial_integrity_gates": [
+    {"gate_id": "stable-entity-ids", "rule": "Every node has a unique stable entity ID, legal type, jurisdiction, and source."},
+    {"gate_id": "edge-referential-integrity", "rule": "Every ownership edge references existing owner and target entities and has a valid percentage."},
+    {"gate_id": "ownership-sum", "rule": "For each complete target, incoming declared ownership sums to 100 percent within tolerance."},
+    {"gate_id": "acyclic-ownership", "rule": "The displayed equity ownership graph is acyclic unless a verified cross-holding is explicitly disclosed."},
+    {"gate_id": "control-and-perimeter", "rule": "Ultimate control, voting differences, minorities, and transaction perimeter are stated separately from equity ownership."},
+    {"gate_id": "source-traceability", "rule": "Entities, edges, jurisdictions, control statements, and open questions cite declared source IDs."}
+  ],
+  "fallbacks": [{"condition": "multiple-legal-states", "recipe_id": "legal-entity-mutation-sequence"}, {"condition": "only-transaction-flows", "recipe_id": "transaction-structure-and-sources-uses"}, {"condition": "ownership-unverified", "recipe_id": "pause-for-legal-structure-evidence"}],
+  "diversity_signature": {"silhouette": "shareholder-band-converging-to-subject-and-branching-tree", "reading_path": "top-down-control-path-then-subsidiary-branches", "hero_evidence": "single-state-legal-ownership-tree", "visual_center": "subject-entity-and-control-path", "connection_form": "directed-percentage-ownership-edges"},
+  "qa_checks": ["single-line-title-or-explicit-exception", "ownership-lines-do-not-cross-labels", "complete-target-ownership-sums-to-100-percent", "equity-voting-and-control-are-not-conflated", "entity-and-ownership-labels-meet-minimum-font", "as-of-date-jurisdictions-open-questions-and-sources-visible"]
+}

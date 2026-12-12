@@ -1,0 +1,43 @@
+# Boundary: Skill-owned declarative HTML delivery configuration; not renderer implementation or business content.
+schema_version: 1
+id: finding-market-comparable-cases
+generation_mode: browser-native-html
+standalone_document_required: true
+entrypoint: scripts/build-html.mjs
+standalone_file: required
+required_sections:
+  - report-header
+  - executive-summary
+  - research-scope
+  - case-overview
+  - case-details
+  - project-implications
+  - source-ledger
+  - completeness-boundary
+case_presentation:
+  overview_table:
+    horizontal_scroll_when_needed: true
+    sticky_header: true
+    maximum_core_columns: 8
+  detail_cards:
+    required: true
+    preserve_case_family_fields: true
+content_integrity:
+  source_ids_resolve: required
+  html_escaping: required
+  professional_content_generated_by_renderer: forbidden
+  text_clipping: forbidden
+  overflow_hidden_may_mask_content: false
+assets:
+  external_runtime_dependencies: forbidden
+  absolute_file_urls: forbidden
+  styles: inline
+  scripts: none
+validation:
+  client_ready: required
+  browser_console_errors: 0
+  broken_resources: 0
+  required_sections_present: true
+  desktop_visual_check: required
+  narrow_viewport_visual_check: required
+  print_css_required: true

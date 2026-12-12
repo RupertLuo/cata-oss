@@ -1,0 +1,149 @@
+/* Boundary: ArchivedThreadsPage-owned presentation. */
+
+.archived-threads-page {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  width: min(820px, calc(100% - 48px));
+  padding: 24px 0;
+  margin: 0 auto;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.archived-threads-page > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.archived-threads-page h1,
+.archived-threads-page p { margin: 0; }
+.archived-threads-page h1 { font-size: 22px; }
+.archived-threads-page p { margin-top: 4px; color: var(--cw-text-muted); font-size: 13px; }
+.archived-section + .archived-section { margin-top: 12px; }
+.archived-section {
+  overflow: hidden;
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border);
+  border-radius: 10px;
+}
+.archived-section-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 50px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  color: var(--cw-text);
+  background: transparent;
+  text-align: left;
+}
+.archived-section-toggle svg { transition: transform 120ms ease; }
+.archived-section-toggle[aria-expanded="true"] svg { transform: rotate(0deg); }
+.archived-section-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.archived-section-toggle span {
+  min-width: 20px;
+  padding: 1px 6px;
+  color: var(--cw-text-muted);
+  background: var(--cw-surface-muted);
+  border-radius: 99px;
+  font-size: 11px;
+  text-align: center;
+}
+.archived-section-content { padding: 0 10px 10px; }
+.archived-threads-list { display: grid; gap: 8px; }
+.archived-threads-empty { padding: 36px; color: var(--cw-text-muted); text-align: center; }
+
+.archived-meetings-list { display: grid; gap: 8px; }
+.archived-meeting-row {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 10px 0 14px;
+  border: 1px solid var(--cw-border);
+  border-radius: 7px;
+}
+.archived-meeting-info { display: grid; min-width: 0; gap: 3px; }
+.archived-meeting-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.archived-meeting-info time { color: var(--cw-text-muted); font-size: 11px; }
+.archived-row-actions { display: flex; flex: 0 0 auto; gap: 2px; }
+.archived-row-actions button {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  color: var(--cw-text-muted);
+  background: transparent;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.archived-row-actions button:hover:not(:disabled),
+.archived-row-actions button:focus-visible { color: var(--cw-text); background: var(--cw-surface-muted); outline: none; }
+.archived-row-actions button.is-danger:hover:not(:disabled),
+.archived-row-actions button.is-danger:focus-visible { color: var(--cw-danger, #b42318); }
+.archived-row-actions button:disabled { cursor: default; opacity: 0.45; }
+
+.archived-threads-list .thread-row.group-thread-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 58px;
+  padding: 0 10px 0 4px;
+  border: 1px solid var(--cw-border);
+  border-radius: 7px;
+}
+
+.archived-threads-list .thread-row-label {
+  display: grid;
+  align-content: center;
+  height: auto;
+  min-height: 56px;
+  gap: 3px;
+  padding: 0 12px;
+  cursor: default;
+}
+
+.archived-threads-list .thread-row-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.archived-threads-list .thread-relative-time {
+  line-height: 1.2;
+}
+
+.archived-threads-list .thread-row-actions {
+  position: static;
+  display: flex;
+  gap: 2px;
+  pointer-events: auto;
+}
+
+.archived-thread-action {
+   display: inline-flex;
+   min-height: 30px;
+   align-items: center;
+   gap: 5px;
+   padding: 0 8px;
+  color: var(--cw-text-muted);
+  background: transparent;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.archived-thread-action:hover,
+.archived-thread-action:focus-visible {
+  color: var(--cw-text);
+  background: var(--cw-surface-muted);
+  outline: none;
+}
+
+.archived-thread-action.is-danger:hover,
+.archived-thread-action.is-danger:focus-visible {
+  color: var(--cw-danger, #b42318);
+}

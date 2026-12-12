@@ -1,0 +1,21 @@
+{
+  "suite": "DHKEM(X25519,HKDF-SHA256)/HKDF-SHA256/ChaCha20Poly1305",
+  "device_private_key": "QSWcrbYXf8wkIoVCbzQw4yF8xiaerHJu2rxjMrPDfF8",
+  "device_public_key": "z45ppnNQs1qv6a8I_9J7Q5Cf0KfFhmbzzC7PGd5vzxY",
+  "binding": {
+    "user_id": "ib-user-vector",
+    "device_id": "dev-node-vector",
+    "release": {
+      "skill_id": "skill.evidence-draft",
+      "version": "1.2.3",
+      "ciphertext_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "required_capability": "skill.evidence-draft"
+  },
+  "data_key": "HR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0",
+  "envelope": {
+    "suite": "DHKEM(X25519,HKDF-SHA256)/HKDF-SHA256/ChaCha20Poly1305",
+    "encapsulated_key": "gKPqe11o_EW47_Bg7fpfuZkxLuOBWNBF_s5YueTd5lQ",
+    "ciphertext": "bMXjnq-Fdn9ZI505ToFayd_jzQSw97yAeC8VZPBNDku3UbqkDYl0tl07jdTuTA_V"
+  }
+}

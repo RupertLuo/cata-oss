@@ -1,0 +1,67 @@
+{
+  "schema": "catalyst.financial-model-map.v1",
+  "model_id": "clearalign-comparable-chart-binding",
+  "as_of_date": "2026-07-21",
+  "currency": "N/A",
+  "unit": "mixed (% and x)",
+  "model_source": {
+    "location": "sources/clearalign-peer-table.xlsx",
+    "refreshed_at": "2026-07-21T19:00:00+08:00",
+    "source_ids": ["S001"]
+  },
+  "chart_manifest_path": "comparable-chart-data.example.json",
+  "sign_convention": {
+    "debt": "positive_deduction",
+    "cash": "positive_addition",
+    "non_controlling_interest": "positive_deduction",
+    "investments": "positive_addition"
+  },
+  "rounding": {"mode": "half_up"},
+  "inputs": [
+    {"input_id": "growth-alpha", "label": "Alpha Dental revenue growth", "value": 18, "fact_id": "F001", "fact_value_path": "/value/0/value", "source_ids": ["S001"], "currency": "N/A", "unit": "%", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "alpha", "entity_label": "Alpha Dental", "metric_id": "revenue-growth"},
+    {"input_id": "growth-bright", "label": "Bright Smile revenue growth", "value": 23, "fact_id": "F001", "fact_value_path": "/value/1/value", "source_ids": ["S001"], "currency": "N/A", "unit": "%", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "bright", "entity_label": "Bright Smile", "metric_id": "revenue-growth"},
+    {"input_id": "growth-ortho", "label": "Ortho Cloud revenue growth", "value": 15, "fact_id": "F001", "fact_value_path": "/value/2/value", "source_ids": ["S001"], "currency": "N/A", "unit": "%", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "ortho", "entity_label": "Ortho Cloud", "metric_id": "revenue-growth"},
+    {"input_id": "growth-medform", "label": "MedForm revenue growth", "value": 20, "fact_id": "F001", "fact_value_path": "/value/3/value", "source_ids": ["S001"], "currency": "N/A", "unit": "%", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "medform", "entity_label": "MedForm", "metric_id": "revenue-growth"},
+    {"input_id": "growth-clearalign", "label": "ClearAlign revenue growth", "value": 30, "fact_id": "F001", "fact_value_path": "/value/4/value", "source_ids": ["S001"], "currency": "N/A", "unit": "%", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "clearalign", "entity_label": "ClearAlign", "metric_id": "revenue-growth"},
+    {"input_id": "margin-alpha", "label": "Alpha Dental EBITDA margin", "value": 21, "fact_id": "F002", "fact_value_path": "/value/0/value", "source_ids": ["S001"], "currency": "N/A", "unit": "%", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "alpha", "entity_label": "Alpha Dental", "metric_id": "ebitda-margin"},
+    {"input_id": "margin-bright", "label": "Bright Smile EBITDA margin", "value": 17, "fact_id": "F002", "fact_value_path": "/value/1/value", "source_ids": ["S001"], "currency": "N/A", "unit": "%", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "bright", "entity_label": "Bright Smile", "metric_id": "ebitda-margin"},
+    {"input_id": "margin-ortho", "label": "Ortho Cloud EBITDA margin", "value": 25, "fact_id": "F002", "fact_value_path": "/value/2/value", "source_ids": ["S001"], "currency": "N/A", "unit": "%", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "ortho", "entity_label": "Ortho Cloud", "metric_id": "ebitda-margin"},
+    {"input_id": "margin-medform", "label": "MedForm EBITDA margin", "value": 19, "fact_id": "F002", "fact_value_path": "/value/3/value", "source_ids": ["S001"], "currency": "N/A", "unit": "%", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "medform", "entity_label": "MedForm", "metric_id": "ebitda-margin"},
+    {"input_id": "margin-clearalign", "label": "ClearAlign EBITDA margin", "value": 16, "fact_id": "F002", "fact_value_path": "/value/4/value", "source_ids": ["S001"], "currency": "N/A", "unit": "%", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "clearalign", "entity_label": "ClearAlign", "metric_id": "ebitda-margin"},
+    {"input_id": "ev-revenue-alpha", "label": "Alpha Dental EV/Revenue", "value": 3.2, "fact_id": "F003", "fact_value_path": "/value/0/value", "source_ids": ["S001"], "currency": "N/A", "unit": "x", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "alpha", "entity_label": "Alpha Dental", "metric_id": "ev-revenue"},
+    {"input_id": "ev-revenue-bright", "label": "Bright Smile EV/Revenue", "value": 3.8, "fact_id": "F003", "fact_value_path": "/value/1/value", "source_ids": ["S001"], "currency": "N/A", "unit": "x", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "bright", "entity_label": "Bright Smile", "metric_id": "ev-revenue"},
+    {"input_id": "ev-revenue-ortho", "label": "Ortho Cloud EV/Revenue", "value": 2.9, "fact_id": "F003", "fact_value_path": "/value/2/value", "source_ids": ["S001"], "currency": "N/A", "unit": "x", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "ortho", "entity_label": "Ortho Cloud", "metric_id": "ev-revenue"},
+    {"input_id": "ev-revenue-medform", "label": "MedForm EV/Revenue", "value": 3.5, "fact_id": "F003", "fact_value_path": "/value/3/value", "source_ids": ["S001"], "currency": "N/A", "unit": "x", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "medform", "entity_label": "MedForm", "metric_id": "ev-revenue"},
+    {"input_id": "ev-revenue-clearalign", "label": "ClearAlign EV/Revenue", "value": 4.1, "fact_id": "F003", "fact_value_path": "/value/4/value", "source_ids": ["S001"], "currency": "N/A", "unit": "x", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "clearalign", "entity_label": "ClearAlign", "metric_id": "ev-revenue"},
+    {"input_id": "ev-ebitda-alpha", "label": "Alpha Dental EV/EBITDA", "value": 15.2, "fact_id": "F004", "fact_value_path": "/value/0/value", "source_ids": ["S001"], "currency": "N/A", "unit": "x", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "alpha", "entity_label": "Alpha Dental", "metric_id": "ev-ebitda"},
+    {"input_id": "ev-ebitda-bright", "label": "Bright Smile EV/EBITDA", "value": 22.4, "fact_id": "F004", "fact_value_path": "/value/1/value", "source_ids": ["S001"], "currency": "N/A", "unit": "x", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "bright", "entity_label": "Bright Smile", "metric_id": "ev-ebitda"},
+    {"input_id": "ev-ebitda-ortho", "label": "Ortho Cloud EV/EBITDA", "value": 11.6, "fact_id": "F004", "fact_value_path": "/value/2/value", "source_ids": ["S001"], "currency": "N/A", "unit": "x", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "ortho", "entity_label": "Ortho Cloud", "metric_id": "ev-ebitda"},
+    {"input_id": "ev-ebitda-medform", "label": "MedForm EV/EBITDA", "value": 18.4, "fact_id": "F004", "fact_value_path": "/value/3/value", "source_ids": ["S001"], "currency": "N/A", "unit": "x", "period": "2027E", "basis": "scenario-adjusted", "entity_id": "medform", "entity_label": "MedForm", "metric_id": "ev-ebitda"}
+  ],
+  "checks": [
+    {"check_id": "peer-growth-median", "operation": "median", "formula": "median(18%, 23%, 15%, 20%)", "input_ids": ["growth-alpha", "growth-bright", "growth-ortho", "growth-medform"], "population": {"included_entity_ids": ["alpha", "bright", "ortho", "medform"], "excluded_entity_ids": ["clearalign"]}, "required_period": "2027E", "required_basis": "scenario-adjusted", "required_unit": "%", "expected": 19.0, "actual": 19.0, "display_decimals": 1, "tolerance": {"absolute": 0.05, "relative": 0}, "critical": true, "status": "passed"},
+    {"check_id": "peer-growth-mean", "operation": "mean", "formula": "mean(18%, 23%, 15%, 20%)", "input_ids": ["growth-alpha", "growth-bright", "growth-ortho", "growth-medform"], "population": {"included_entity_ids": ["alpha", "bright", "ortho", "medform"], "excluded_entity_ids": ["clearalign"]}, "required_period": "2027E", "required_basis": "scenario-adjusted", "required_unit": "%", "expected": 19.0, "actual": 19.0, "display_decimals": 1, "tolerance": {"absolute": 0.05, "relative": 0}, "critical": false, "status": "passed"},
+    {"check_id": "peer-margin-median", "operation": "median", "formula": "median(21%, 17%, 25%, 19%)", "input_ids": ["margin-alpha", "margin-bright", "margin-ortho", "margin-medform"], "population": {"included_entity_ids": ["alpha", "bright", "ortho", "medform"], "excluded_entity_ids": ["clearalign"]}, "required_period": "2027E", "required_basis": "scenario-adjusted", "required_unit": "%", "expected": 20.0, "actual": 20.0, "display_decimals": 1, "tolerance": {"absolute": 0.05, "relative": 0}, "critical": true, "status": "passed"},
+    {"check_id": "peer-margin-mean", "operation": "mean", "formula": "mean(21%, 17%, 25%, 19%)", "input_ids": ["margin-alpha", "margin-bright", "margin-ortho", "margin-medform"], "population": {"included_entity_ids": ["alpha", "bright", "ortho", "medform"], "excluded_entity_ids": ["clearalign"]}, "required_period": "2027E", "required_basis": "scenario-adjusted", "required_unit": "%", "expected": 20.5, "actual": 20.5, "display_decimals": 1, "tolerance": {"absolute": 0.05, "relative": 0}, "critical": false, "status": "passed"},
+    {"check_id": "peer-ev-revenue-median", "operation": "median", "formula": "median(3.2x, 3.8x, 2.9x, 3.5x)", "input_ids": ["ev-revenue-alpha", "ev-revenue-bright", "ev-revenue-ortho", "ev-revenue-medform"], "population": {"included_entity_ids": ["alpha", "bright", "ortho", "medform"], "excluded_entity_ids": ["clearalign"]}, "required_period": "2027E", "required_basis": "scenario-adjusted", "required_unit": "x", "expected": 3.4, "actual": 3.4, "display_decimals": 1, "tolerance": {"absolute": 0.05, "relative": 0}, "critical": true, "status": "passed"},
+    {"check_id": "peer-ev-revenue-mean", "operation": "mean", "formula": "mean(3.2x, 3.8x, 2.9x, 3.5x)", "input_ids": ["ev-revenue-alpha", "ev-revenue-bright", "ev-revenue-ortho", "ev-revenue-medform"], "population": {"included_entity_ids": ["alpha", "bright", "ortho", "medform"], "excluded_entity_ids": ["clearalign"]}, "required_period": "2027E", "required_basis": "scenario-adjusted", "required_unit": "x", "expected": 3.4, "actual": 3.4, "display_decimals": 1, "tolerance": {"absolute": 0.05, "relative": 0}, "critical": false, "status": "passed"},
+    {"check_id": "peer-ev-ebitda-median", "operation": "median", "formula": "median(15.2x, 22.4x, 11.6x, 18.4x)", "input_ids": ["ev-ebitda-alpha", "ev-ebitda-bright", "ev-ebitda-ortho", "ev-ebitda-medform"], "population": {"included_entity_ids": ["alpha", "bright", "ortho", "medform"], "excluded_entity_ids": ["clearalign"]}, "required_period": "2027E", "required_basis": "scenario-adjusted", "required_unit": "x", "expected": 16.8, "actual": 16.8, "display_decimals": 1, "tolerance": {"absolute": 0.05, "relative": 0}, "critical": true, "status": "passed"},
+    {"check_id": "peer-ev-ebitda-mean", "operation": "mean", "formula": "mean(15.2x, 22.4x, 11.6x, 18.4x)", "input_ids": ["ev-ebitda-alpha", "ev-ebitda-bright", "ev-ebitda-ortho", "ev-ebitda-medform"], "population": {"included_entity_ids": ["alpha", "bright", "ortho", "medform"], "excluded_entity_ids": ["clearalign"]}, "required_period": "2027E", "required_basis": "scenario-adjusted", "required_unit": "x", "expected": 16.9, "actual": 16.9, "display_decimals": 1, "tolerance": {"absolute": 0.05, "relative": 0}, "critical": false, "status": "passed"}
+  ],
+  "chart_bindings": [
+    {
+      "chart_id": "peer-positioning-bubble",
+      "chart_type": "bubble",
+      "period": "2027E",
+      "basis": "scenario-adjusted",
+      "category_ids": ["alpha", "bright", "ortho", "medform", "clearalign"],
+      "category_labels": ["Alpha Dental", "Bright Smile", "Ortho Cloud", "MedForm", "ClearAlign"],
+      "series": [
+        {"series_id": "growth-x", "role": "x", "metric_id": "revenue-growth", "unit": "%", "display_decimals": 1, "input_ids": ["growth-alpha", "growth-bright", "growth-ortho", "growth-medform", "growth-clearalign"]},
+        {"series_id": "margin-y", "role": "y", "metric_id": "ebitda-margin", "unit": "%", "display_decimals": 1, "input_ids": ["margin-alpha", "margin-bright", "margin-ortho", "margin-medform", "margin-clearalign"]},
+        {"series_id": "ev-revenue-size", "role": "size", "metric_id": "ev-revenue", "unit": "x", "display_decimals": 1, "input_ids": ["ev-revenue-alpha", "ev-revenue-bright", "ev-revenue-ortho", "ev-revenue-medform", "ev-revenue-clearalign"]}
+      ],
+      "source_range": {"fact_ids": ["F001", "F002", "F003"], "source_ids": ["S001"]}
+    }
+  ]
+}

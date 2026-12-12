@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "platform": "windows-x64",
+  "node": {
+    "version": "24.14.0",
+    "url": "https://nodejs.org/dist/v24.14.0/node-v24.14.0-win-x64.zip",
+    "sha256": "313fa40c0d7b18575821de8cb17483031fe07d95de5994f6f435f3b345f85c66",
+    "archive_root": "node-v24.14.0-win-x64"
+  },
+  "pandoc": {
+    "version": "3.10",
+    "url": "https://github.com/jgm/pandoc/releases/download/3.10/pandoc-3.10-windows-x86_64.zip",
+    "sha256": "bb808d00fd58762299d64582a9b4c3e4b106cd929e62c5f19bcdcb496f1e54ae",
+    "archive_root": "pandoc-3.10",
+    "license_url": "https://raw.githubusercontent.com/jgm/pandoc/3.10/COPYING.md",
+    "license_sha256": "9d56cac92294e206af026a5502bee0fed77200b08b51ec28aa63c9efda4dcfdd",
+    "copyright_url": "https://raw.githubusercontent.com/jgm/pandoc/3.10/COPYRIGHT",
+    "copyright_sha256": "842e33ef01625e93f85bebb8bac83aa570186b7aa77a09971257cc29f8f60740"
+  }
+}

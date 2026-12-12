@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe for total and segment growth analysis; excludes customer financials, forecasts, accounting advice, Catalyst code, and source-page styling.",
+  "recipe_id": "segment-growth-small-multiples",
+  "top_level_family": "hero-trend-chart-and-annotation-rail",
+  "status": "validated-forward-test",
+  "decision_job": "Explain consolidated growth quality by reconciling total revenue to three to five segment series, their CAGRs, mix shifts, and evidence-backed operating drivers on common periods.",
+  "trigger": {"all": ["three-or-more-common-periods", "three-or-more-revenue-segments", "segment-values-reconcile-to-total"], "prefer_when": ["company-research", "roadshow-financial-overview", "segment-growth-quality"], "reject_when": ["segments-overlap", "periods-or-currency-differ", "segment-total-gap-unexplained"]},
+  "selector": {"selection_priority": 114, "all": [{"path": "recipe_signals.period_count", "operator": "gte", "value": 3}, {"path": "recipe_signals.segment_count", "operator": "gte", "value": 3}, {"path": "recipe_signals.common_periods", "operator": "eq", "value": true}, {"path": "recipe_signals.segment_total_reconciliation", "operator": "eq", "value": true}], "reject": [{"path": "recipe_signals.overlapping_segments", "operator": "eq", "value": true}]},
+  "required_inputs": [
+    {"field": "periods", "type": "array", "required": true, "purpose": "Declare ordered periods, currency, and unit."},
+    {"field": "total_revenue", "type": "array", "required": true, "purpose": "Declare consolidated revenue by period and total CAGR."},
+    {"field": "segments", "type": "array", "required": true, "purpose": "Declare segment revenue series, CAGR, lifecycle, and sources."},
+    {"field": "mix_metrics", "type": "array", "required": true, "purpose": "Declare period segment mix and growth contribution."},
+    {"field": "growth_drivers", "type": "array", "required": true, "purpose": "Map each segment to sourced demand, customer, capacity, price, or volume drivers."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace consolidated and segment financials and growth drivers."}
+  ],
+  "evidence_contract": {"hero_evidence": "A consolidated revenue trend above aligned segment small multiples, each carrying values, CAGR, mix shift, and driver labels.", "supporting_zones": ["consolidated-growth-hero", "segment-small-multiples", "mix-and-contribution-band", "growth-driver-rail"], "source_display": ["period-currency-unit", "reported-or-forecast-status", "segment-definition", "driver-source"]},
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-consolidated-and-segment-growth-title", "required": true, "capacity": {"max_chars": 50, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "consolidated-revenue-trend", "required": true, "capacity": {"min_periods": 3, "max_periods": 6}},
+    {"slot_id": "segment_grid", "role": "aligned-segment-small-multiples", "required": true, "capacity": {"min_segments": 3, "max_segments": 5}},
+    {"slot_id": "decision", "role": "growth-quality-mix-and-driver-summary", "required": true, "capacity": {"max_chars": 230}},
+    {"slot_id": "sources", "role": "period-currency-segment-definition-and-sources", "required": true, "capacity": {"max_chars": 210}}
+  ],
+  "composition": {"canvas_ratio": "16:9", "reading_path": "title-to-consolidated-trend-to-segment-small-multiples-to-mix-contribution-and-driver-summary", "silhouette": "wide-top-total-trend-over-three-to-five-equal-segment-panels", "visual_center": "fastest-growing-segment-and-contribution-to-total", "connection_form": "common-period-spine-and-total-to-segment-reconciliation", "primary_area_share": 0.75, "secondary_area_share": 0.25, "chart_rules": ["same-period-order-across-all-panels", "avoid-comparing-slope-on-incompatible-scales", "show-cagr-with-boundary-periods", "display-segment-total-reconciliation"]},
+  "density_budget": {"mode": "finance-dense", "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980}, "quantified_facts": {"min": 18, "target": 30}, "min_supporting_zones": 3, "content_occupancy": {"min": 0.8, "max": 0.9}, "typography": {"title_single_line_preferred": true, "chart_label_min_px_at_1600x900": 13, "driver_text_min_px_at_1600x900": 14}},
+  "financial_integrity_gates": [
+    {"gate_id": "common-period-currency-unit", "rule": "Total and segment series use identical periods, currency, and unit or disclose conversion."},
+    {"gate_id": "segment-total-tieout", "rule": "Segment revenue sums to consolidated revenue for every period within display tolerance."},
+    {"gate_id": "cagr-tieout", "rule": "Displayed total and segment CAGRs recalculate from declared start, end, and period count."},
+    {"gate_id": "mix-tieout", "rule": "Segment mix sums to 100 percent and growth contributions reconcile to total change."},
+    {"gate_id": "driver-segment-link", "rule": "Every displayed growth driver references one or more declared segments and periods."},
+    {"gate_id": "source-traceability", "rule": "Total, segment, mix, CAGR, and driver values cite declared source IDs."}
+  ],
+  "fallbacks": [{"condition": "fewer-than-three-segments", "recipe_id": "hero-trend-chart-and-annotation-rail"}, {"condition": "segment-values-do-not-tie", "recipe_id": "full-width-analytic-matrix"}, {"condition": "period-or-currency-conflict", "recipe_id": "pause-for-financial-reconciliation"}],
+  "diversity_signature": {"silhouette": "wide-total-trend-over-equal-segment-panels", "reading_path": "total-growth-down-to-segment-contribution", "hero_evidence": "consolidated-and-segment-revenue-series", "visual_center": "fastest-growing-segment-panel", "connection_form": "common-period-and-reconciliation-spine"},
+  "qa_checks": ["single-line-title-or-explicit-exception", "all-panels-use-common-period-order", "segment-values-tie-to-total", "cagr-and-mix-recalculate", "chart-labels-and-driver-text-meet-minimum-font", "currency-unit-period-and-sources-visible"]
+}

@@ -1,0 +1,311 @@
+{
+  "_boundary": "Skill-owned compiled Documents presentation profile; generated from docx-profile.yaml and contains no runtime or business prose.",
+  "schema_version": 1,
+  "id": "find-a-share-comps",
+  "document": {
+    "page": {
+      "size": "A4",
+      "orientation": "portrait",
+      "margins": {
+        "top": "25.4mm",
+        "right": "25.4mm",
+        "bottom": "25.4mm",
+        "left": "25.4mm"
+      }
+    },
+    "cover": {
+      "leading_paragraph_styles": [
+        "AShareCompsCoverTitle",
+        "AShareCompsCoverSubtitle",
+        "AShareCompsCoverDate"
+      ],
+      "page_break_after": true
+    }
+  },
+  "tokens": {
+    "fonts": {
+      "body_cjk": "KaiTi",
+      "heading_cjk": "KaiTi",
+      "latin": "Times New Roman"
+    },
+    "colors": {
+      "cover": "#17365D",
+      "heading": "#1F4E79",
+      "table_header": "#1F4E79",
+      "table_alternate": "#F2F2F2",
+      "table_source": "#666666"
+    }
+  },
+  "styles": {
+    "Normal": {
+      "type": "paragraph",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}"
+      }
+    },
+    "AShareCompsBody": {
+      "type": "paragraph",
+      "based_on": "Normal",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "12pt"
+      },
+      "paragraph": {
+        "alignment": "justify",
+        "first_line_indent": "2em",
+        "line_spacing": 1.5,
+        "space_before": "6pt",
+        "space_after": "6pt",
+        "widow_control": true
+      }
+    },
+    "AShareCompsCoverTitle": {
+      "type": "paragraph",
+      "based_on": "Normal",
+      "next": "AShareCompsBody",
+      "run": {
+        "cjk_font": "{fonts.heading_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "24pt",
+        "bold": true,
+        "color": "{colors.cover}"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "space_before": "120pt",
+        "space_after": "10pt",
+        "keep_with_next": true
+      }
+    },
+    "AShareCompsCoverSubtitle": {
+      "type": "paragraph",
+      "based_on": "Normal",
+      "next": "AShareCompsCoverDate",
+      "run": {
+        "cjk_font": "{fonts.heading_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "16pt",
+        "bold": true,
+        "color": "{colors.heading}"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "space_before": "16pt",
+        "space_after": "42pt",
+        "keep_with_next": true
+      }
+    },
+    "AShareCompsCoverDate": {
+      "type": "paragraph",
+      "based_on": "Normal",
+      "next": "AShareCompsBody",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "12pt",
+        "color": "{colors.table_source}"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "space_after": "12pt",
+        "keep_with_next": true
+      }
+    },
+    "AShareCompsTitle": {
+      "type": "paragraph",
+      "based_on": "Title",
+      "next": "AShareCompsHeaderMeta",
+      "run": {
+        "cjk_font": "{fonts.heading_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "22pt",
+        "bold": true,
+        "color": "{colors.heading}"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "space_after": "18pt",
+        "keep_with_next": true
+      }
+    },
+    "AShareCompsHeaderMeta": {
+      "type": "paragraph",
+      "based_on": "Normal",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "11pt"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "line_spacing": 1.3,
+        "space_after": "6pt",
+        "widow_control": true
+      }
+    },
+    "AShareCompsHeading1": {
+      "type": "paragraph",
+      "based_on": "Heading1",
+      "next": "AShareCompsBody",
+      "outline_level": 0,
+      "run": {
+        "cjk_font": "{fonts.heading_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "14pt",
+        "bold": true,
+        "color": "{colors.heading}"
+      },
+      "paragraph": {
+        "space_before": "14pt",
+        "space_after": "8pt",
+        "keep_with_next": true
+      }
+    },
+    "AShareCompsHeading2": {
+      "type": "paragraph",
+      "based_on": "Heading2",
+      "next": "AShareCompsBody",
+      "outline_level": 1,
+      "run": {
+        "cjk_font": "{fonts.heading_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "13pt",
+        "bold": true,
+        "color": "{colors.heading}"
+      },
+      "paragraph": {
+        "space_before": "10pt",
+        "space_after": "6pt",
+        "keep_with_next": true
+      }
+    },
+    "AShareCompsTableCaption": {
+      "type": "paragraph",
+      "based_on": "AShareCompsBody",
+      "next": "AShareCompsBody",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "9.5pt",
+        "bold": true,
+        "color": "{colors.heading}"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "first_line_indent": "0em",
+        "space_before": "4.75pt",
+        "space_after": "4.75pt",
+        "keep_with_next": true
+      }
+    },
+    "AShareCompsTableSource": {
+      "type": "paragraph",
+      "based_on": "Normal",
+      "next": "AShareCompsBody",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "8.5pt",
+        "color": "{colors.table_source}"
+      },
+      "paragraph": {
+        "alignment": "left",
+        "first_line_indent": "0em",
+        "space_before": "2pt",
+        "space_after": "6pt"
+      }
+    },
+    "AShareCompsFooter": {
+      "type": "paragraph",
+      "based_on": "Normal",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "9pt"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "line_spacing": 1,
+        "space_after": "0pt",
+        "keep_lines": true,
+        "widow_control": true
+      }
+    },
+    "AShareCompsTable": {
+      "type": "table",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "10.5pt"
+      }
+    },
+    "AShareCompsTableHeader": {
+      "type": "paragraph",
+      "based_on": "Normal",
+      "next": "AShareCompsTableHeader",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "10.5pt",
+        "bold": true,
+        "color": "#FFFFFF"
+      },
+      "paragraph": {
+        "alignment": "center",
+        "first_line_indent": "0em",
+        "line_spacing": 1,
+        "space_before": "0pt",
+        "space_after": "0pt"
+      }
+    },
+    "AShareCompsTableBody": {
+      "type": "paragraph",
+      "based_on": "Normal",
+      "next": "AShareCompsTableBody",
+      "run": {
+        "cjk_font": "{fonts.body_cjk}",
+        "latin_font": "{fonts.latin}",
+        "size": "10.5pt"
+      },
+      "paragraph": {
+        "first_line_indent": "0em",
+        "line_spacing": 1,
+        "space_before": "0pt",
+        "space_after": "0pt"
+      }
+    }
+  },
+  "tables": {
+    "professional": {
+      "style": "AShareCompsTable",
+      "layout": "fixed",
+      "width": "158.75mm",
+      "max_columns": 6,
+      "column_widths": "content",
+      "repeat_header": true,
+      "allow_row_break_across_pages": false,
+      "row_height": {
+        "minimum": "0.7cm",
+        "rule": "at_least"
+      },
+      "numeric_alignment": "center",
+      "text_alignment": "left",
+      "vertical_alignment": "center",
+      "cell_padding": {
+        "top": "4pt",
+        "right": "5pt",
+        "bottom": "4pt",
+        "left": "5pt"
+      },
+      "border": "single;4;B4C6D7",
+      "header_fill": "{colors.table_header}",
+      "header_color": "#FFFFFF",
+      "header_bold": true,
+      "body_fill": "#FFFFFF",
+      "alternate_fill": "{colors.table_alternate}"
+    }
+  },
+  "_source_sha256": "9146fe7e6e77831671ef5dd2ff665357f204008ec9052c2d9111490af8a2c438"
+}

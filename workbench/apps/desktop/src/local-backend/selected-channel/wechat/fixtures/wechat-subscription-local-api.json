@@ -1,0 +1,41 @@
+{
+  "operations": {
+    "data": [
+      {
+        "operationId": "wsi_abcdefghijklmnop",
+        "state": "queued",
+        "source": null,
+        "quota": { "used": 1, "limit": 20 },
+        "message": "已加入队列，通常需要 1–2 分钟",
+        "retryAfterSeconds": 3,
+        "error": null,
+        "createdAtMs": 1788393600000,
+        "updatedAtMs": 1788393600000
+      }
+    ]
+  },
+  "quota": { "used": 1, "limit": 20 },
+  "notifications": {
+    "data": [
+      {
+        "notificationId": "wxn_abcdefghijklmnop",
+        "operationId": "wsi_abcdefghijklmnop",
+        "eventType": "subscription_succeeded",
+        "title": "关注成功",
+        "message": "测试公众号已加入订阅",
+        "source": {
+          "sourceId": "wxs_abcdefghijklmnop",
+          "displayName": "测试公众号",
+          "state": "active"
+        },
+        "error": null,
+        "createdAtMs": 1788393720000,
+        "seenAtMs": null
+      }
+    ]
+  },
+  "toastReceipt": {
+    "notificationId": "wxn_abcdefghijklmnop",
+    "claimed": true
+  }
+}

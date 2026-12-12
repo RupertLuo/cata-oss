@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SearchService",
+  "type": "object",
+  "required": [
+    "credentialStatus",
+    "displayName",
+    "id"
+  ],
+  "properties": {
+    "credentialStatus": {
+      "$ref": "#/definitions/CredentialStatus"
+    },
+    "displayName": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "definitions": {
+    "CredentialStatus": {
+      "type": "string",
+      "enum": [
+        "missing",
+        "verified",
+        "unverified",
+        "managed",
+        "environmentOverride"
+      ]
+    }
+  }
+}

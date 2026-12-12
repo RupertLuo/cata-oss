@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "workflowCommit": "d8572f8ca26643a425bb5288b1a5234dab45ab2a",
+  "bundledSource": {
+    "sourceCommit": "c652ee96608432014c364e0b61144b0a2519fe45",
+    "codexRevision": "e30f508d8b353ab5a5760e47ad42570597ce2507",
+    "privateProtocolVersion": 41,
+    "protocolSchemaDigest": "eba405fa5cdb69e254f09187d33275f57670bc69b10ff6d3b9b92cd1e3608a7a"
+  },
+  "lockDigest": "e367496fac120c3e28aaf7d3a9c242d134a362f620616704c57a46e745c58cf0",
+  "platforms": {
+    "darwin-arm64": {
+      "schemaVersion": 1,
+      "platform": "darwin-arm64",
+      "components": [
+        {
+          "name": "funasr",
+          "contentId": "21a6405a30c7be61f6b838e52bb5150e87801308a7dcea46f682eac48b7a4af3",
+          "inputFingerprint": "d72f6e1f572efc9a19bc9a15e914e56d977bbf07ca786f8ae29014f26fca2acb",
+          "sourceIdentity": "039c8c1549b7167778f8c6c5ebd3124720a6bb0bcb9619692afdc0e3a4bb3018"
+        }
+      ]
+    },
+    "windows-x64": {
+      "schemaVersion": 1,
+      "platform": "windows-x64",
+      "components": [
+        {
+          "name": "funasr",
+          "contentId": "ed40290302a6eeb5fec550d3d1252279e8f0dd268f46818636d0af2ee5cfd0aa",
+          "inputFingerprint": "565d40c88c8ee27f38ffd424080860786d69089c00e7e6ab6cbe0c1f5f291966",
+          "sourceIdentity": "260d790b6a96d6208b00775bd5461584935ed3090b379cfccf8338c68fbb9cb0"
+        }
+      ]
+    }
+  },
+  "signatures": {
+    "darwin-arm64": {
+      "funasr": {
+        "kind": "data-only",
+        "verified": true
+      }
+    },
+    "windows-x64": {
+      "funasr": {
+        "kind": "data-only",
+        "verified": true
+      }
+    }
+  }
+}

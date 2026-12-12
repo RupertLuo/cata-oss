@@ -1,0 +1,12 @@
+Cata Open-Source Edition
+Copyright 2026 Catalyst Software
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-Party Attributions:
+- `codex/` includes components derived from OpenAI Codex under the Apache License,
+  Version 2.0. See `codex/LICENSE` and `codex/NOTICE`.
+- `funasr/` integrates third-party audio, ASR, ONNX, and WebRTC components.
+  See `funasr/licenses/THIRD_PARTY_NOTICES.md`.
+- Rust crates and npm packages retain their respective open-source licenses as
+  declared in `Cargo.lock` and `pnpm-lock.yaml`.

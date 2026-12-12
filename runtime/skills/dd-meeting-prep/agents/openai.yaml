@@ -1,0 +1,7 @@
+# Boundary: UI metadata for the dd-meeting-prep private Skill; not interview logic or document generation.
+interface:
+  display_name: "管理层访谈提纲生成"
+  short_description: "结合项目材料和公开信息准备管理层访谈问题、追问路径与红旗探查点，默认交付 Word"
+  default_prompt: "使用 $dd-meeting-prep，结合我提供的项目背景、材料和可核验公开信息，准备管理层访谈提纲。请明确会议目标、议程、问题卡、回答者、预期证据、追问触发器、待核实事项和会后动作；我未指定格式时，生成并校验可直接交付的 Word。"
+policy:
+  allow_implicit_invocation: true

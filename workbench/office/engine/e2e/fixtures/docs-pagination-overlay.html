@@ -1,0 +1,257 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/apps/docs/src/renderer/styles.css" />
+    <style>
+      :root {
+        --page-bg: white;
+        --surface: white;
+        --canvas: #888;
+        --page-w: 816px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      .editor-scroll {
+        width: 1100px;
+        overflow: auto;
+        padding: 20px;
+        background: #ddd;
+      }
+      .doc-zoom {
+        width: fit-content;
+        margin: 0 auto;
+        zoom: 0.8;
+      }
+      .page-wrap {
+        position: relative;
+        width: 816px;
+        min-height: 2400px;
+      }
+      .doc-page {
+        position: relative;
+        width: 816px;
+        min-height: 2200px;
+        padding: 96px;
+        background: white;
+      }
+      table {
+        width: 280px;
+        margin-left: 180px;
+        border-collapse: collapse;
+      }
+      td {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="editor-scroll" id="scroller">
+        <div class="doc-zoom">
+          <div class="page-wrap" id="wrap">
+            <div class="doc-page ProseMirror" id="paper">
+              <p id="inline-anchor"><span>Inline boundary text</span></p>
+              <p id="justify-anchor" style="text-align: justify; width: 624px">
+                <span id="justify-text">较好，面积和驱动可能更高；</span>
+              </p>
+              <table id="source-table">
+                <thead>
+                  <tr id="header-row">
+                    <td id="header-cell" rowspan="0" colspan="3">
+                      <p data-style="report-header">Evidence boundary</p>
+                    </td>
+                  </tr>
+                </thead>
+                <tbody id="table-body">
+                  <tr id="content-row">
+                    <td id="narrow-cell" style="width: 80px">C13–C16</td>
+                    <td id="middle-cell" style="width: 100px">Evidence</td>
+                    <td id="body-cell" style="width: 100px">
+                      <p id="anchor"><span id="print-body-text">Visible report body</span></p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module">
+      import {
+        clearPageGapOverlays,
+        inlineGapMargins,
+        makeGapEl,
+        normalizePageGapBands,
+        renderPageGapOverlay,
+      } from '/apps/docs/src/renderer/editor/pagination-gaps.ts'
+      import { docStyleCss } from '/apps/docs/src/renderer/doc-style-css.ts'
+      import { cloneLeadingTableHeaders } from '/apps/docs/src/renderer/editor/table-page-header.ts'
+
+      const documentStyles = document.createElement('style')
+      documentStyles.textContent = docStyleCss({
+        blocks: [],
+        styles: new Map([
+          [
+            'report-header',
+            {
+              styleId: 'report-header',
+              type: 'paragraph',
+              display: {
+                font: 'Kaiti SC',
+                sizeHalfPoints: 22,
+                spaceBeforeTwips: 0,
+                spaceAfterTwips: 0,
+              },
+            },
+          ],
+        ]),
+        headingStyleIds: new Map(),
+      })
+      document.head.append(documentStyles)
+
+      const metrics = {
+        bodyRemainder: 240,
+        blankPageHeights: [800, 900],
+        marginBottom: 160,
+        marginTop: 96,
+        marginLeft: 96,
+        marginRight: 96,
+      }
+      const paper = document.querySelector('#paper')
+      let marker
+
+      window.mountOverlayFixture = (kind) => {
+        clearPageGapOverlays(paper)
+        marker?.remove()
+        marker = makeGapEl(metrics, kind)
+        marker.id = 'marker'
+        if (kind === 'table') {
+          document
+            .querySelector('#table-body')
+            .insertBefore(marker, document.querySelector('#content-row'))
+        } else {
+          document.querySelector('#anchor').append(marker)
+        }
+        const beforeScrollWidth = document.querySelector('#scroller').scrollWidth
+        const notes = document.createElement('div')
+        notes.className = 'page-gap-notes'
+        notes.style.left = '96px'
+        notes.style.width = '624px'
+        notes.textContent = 'previous notes'
+        const footer = document.createElement('div')
+        footer.className = 'page-hf page-hf-footer'
+        footer.style.bottom = '124px'
+        footer.textContent = 'previous footer'
+        const header = document.createElement('div')
+        header.className = 'page-hf page-hf-header'
+        header.style.top = '48px'
+        header.textContent = 'next header'
+        renderPageGapOverlay(paper, marker, metrics, notes, [footer, header])
+        return beforeScrollWidth
+      }
+      window.mountInlineGapFixture = () => {
+        clearPageGapOverlays(paper)
+        marker?.remove()
+        const anchor = document.querySelector('#inline-anchor')
+        const scale = paper.getBoundingClientRect().width / paper.offsetWidth
+        const beforeScrollWidth = document.querySelector('#scroller').scrollWidth
+        const horizontal = inlineGapMargins(
+          metrics,
+          anchor.getBoundingClientRect(),
+          paper.getBoundingClientRect(),
+          scale,
+        )
+        marker = makeGapEl({ ...metrics, ...horizontal }, 'inline')
+        marker.id = 'marker'
+        anchor.append(marker)
+        return beforeScrollWidth
+      }
+      window.mountJustifiedInlineGapFixture = () => {
+        const anchor = document.querySelector('#justify-anchor')
+        const text = document.querySelector('#justify-text')
+        text.querySelector('.page-gap-inline-boundary, .page-gap-inline')?.remove()
+        const range = document.createRange()
+        range.selectNodeContents(text.firstChild)
+        const availableWidth = anchor.getBoundingClientRect().width
+        const baselineLineWidth = range.getBoundingClientRect().width
+        marker = makeGapEl(metrics, 'inline')
+        marker.id = 'justify-marker'
+        text.append(marker)
+        return {
+          lineWidth: range.getBoundingClientRect().width,
+          baselineLineWidth,
+          availableWidth,
+          gapHeight: anchor.querySelector('.page-gap-inline').getBoundingClientRect().height,
+        }
+      }
+      window.clearOverlayFixture = () => {
+        clearPageGapOverlays(paper)
+        marker?.remove()
+      }
+      window.mountTableHeaderFixture = () => {
+        clearPageGapOverlays(paper)
+        marker?.remove()
+        const sourceHeader = document.querySelector('#header-row')
+        const scale = paper.getBoundingClientRect().width / paper.offsetWidth
+        const headerHeight = sourceHeader.getBoundingClientRect().height / scale
+        marker = makeGapEl(metrics, 'table', headerHeight)
+        marker.id = 'marker'
+        document
+          .querySelector('#table-body')
+          .insertBefore(marker, document.querySelector('#content-row'))
+        const beforeScrollWidth = document.querySelector('#scroller').scrollWidth
+        const tableHeader = cloneLeadingTableHeaders(document.querySelector('#source-table'), 1)
+        tableHeader.style.height = `${headerHeight}px`
+        renderPageGapOverlay(paper, marker, metrics, undefined, undefined, tableHeader)
+        return beforeScrollWidth
+      }
+      window.measureFarOverlayAlignment = (zoom) => {
+        const zoomRoot = document.createElement('div')
+        zoomRoot.className = 'doc-zoom far-zoom'
+        zoomRoot.style.zoom = String(zoom)
+        const wrap = document.createElement('div')
+        wrap.className = 'page-wrap'
+        wrap.style.position = 'relative'
+        wrap.style.width = '793.725px'
+        wrap.style.height = '121000px'
+        const farPaper = document.createElement('div')
+        farPaper.className = 'doc-page'
+        farPaper.style.position = 'relative'
+        farPaper.style.width = '793.725px'
+        farPaper.style.height = '121000px'
+        farPaper.style.padding = '0'
+        const farMarker = document.createElement('span')
+        farMarker.className = 'page-gap page-gap-inline page-gap-cut'
+        farMarker.dataset.pageGapOverlayId = `far-${zoom}`
+        farMarker.style.position = 'absolute'
+        farMarker.style.top = '120000px'
+        farMarker.style.left = '100px'
+        farMarker.style.width = '1px'
+        farMarker.style.height = '100px'
+        farPaper.appendChild(farMarker)
+        wrap.appendChild(farPaper)
+        zoomRoot.appendChild(wrap)
+        document.body.appendChild(zoomRoot)
+        const overlay = renderPageGapOverlay(farPaper, farMarker, metrics)
+        const initial = {
+          markerTop: farMarker.getBoundingClientRect().top,
+          overlayTop: overlay.getBoundingClientRect().top,
+        }
+        normalizePageGapBands(farPaper, [1056])
+        const normalized = {
+          markerTop: farMarker.getBoundingClientRect().top,
+          overlayTop: overlay.getBoundingClientRect().top,
+        }
+        zoomRoot.remove()
+        return { initial, normalized }
+      }
+      window.overlayFixtureReady = true
+    </script>
+  </body>
+</html>

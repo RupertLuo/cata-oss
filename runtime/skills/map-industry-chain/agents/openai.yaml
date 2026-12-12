@@ -1,0 +1,6 @@
+interface:
+  display_name: "产业链分析"
+  short_description: "梳理产业链并交付可核验 Word"
+  default_prompt: "使用 $map-industry-chain 分析指定行业；明确地域和产品边界，梳理上中下游与细分环节，列示有来源的代表公司，并通过 Documents 交付一份完成 artifact-bound 结构校验、内容/来源检查、图示关系检查和最终哈希绑定的横向 Word。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,14 @@
+/.deps/
+/.worktrees/
+/venv-models/
+/models/
+/models-reference/
+/out/
+/artifacts/
+/dist/
+/target/
+/vcpkg_installed/
+__pycache__/
+.venv-models/
+output/
+deps.lock.json

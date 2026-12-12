@@ -1,0 +1,84 @@
+[workspace]
+members = [
+    "crates/catalyst-app-server",
+    "crates/catalyst-app-server-protocol",
+    "crates/catalyst-auth-protocol",
+    "crates/catalyst-auth-client",
+    "crates/catalyst-codex",
+    "crates/catalyst-runtime",
+    "crates/catalyst-anthropic-adapter",
+    "crates/catalyst-credentials",
+    "crates/catalyst-desktop-core",
+    "crates/catalyst-migration",
+    "crates/catalyst-package-catalog",
+    "crates/catalyst-tool-image-gen",
+    "crates/catalyst-tool-market-data",
+    "crates/catalyst-document-runtime",
+    "crates/catalyst-private-skills",
+    "crates/catalyst-provider-core",
+    "crates/catalyst-providers",
+    "crates/catalyst-tool-browser",
+    "crates/catalyst-tool-search",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+license = "LicenseRef-Proprietary"
+version = "0.1.0"
+
+[profile.ci-test]
+# Match the pinned Codex CI profile: retain useful line information without
+# producing the very large full-debug Windows test artifacts.
+inherits = "test"
+debug = "limited"
+opt-level = 0
+
+# Compile the compression + crypto crates optimized, even in debug. These
+# dominate the cost of packing private Skills from source at dev startup: zstd
+# runs at level 9 and zstd-sys is C, so at debug opt-level 0 packing the full
+# skills/ tree takes minutes and the app-server appears to hang on launch.
+# Optimizing just these keeps local compile fast (workspace crates stay at
+# opt-level 0) while packing runs at release speed. debug_assertions stays on,
+# so the dev-only source-loading path is still compiled in. One-time cost.
+[profile.dev.package.zstd]
+opt-level = 3
+[profile.dev.package.zstd-safe]
+opt-level = 3
+[profile.dev.package.zstd-sys]
+opt-level = 3
+[profile.dev.package.chacha20poly1305]
+opt-level = 3
+[profile.dev.package.chacha20]
+opt-level = 3
+[profile.dev.package.poly1305]
+opt-level = 3
+[profile.dev.package.aead]
+opt-level = 3
+[profile.dev.package.hpke]
+opt-level = 3
+[profile.dev.package.x25519-dalek]
+opt-level = 3
+[profile.dev.package.curve25519-dalek]
+opt-level = 3
+[profile.dev.package.sha2]
+opt-level = 3
+# The packer crate itself: its archive/encrypt loop moves large asset bytes, so
+# at opt-level 0 it dominates dev startup packing. Optimizing this one workspace
+# crate is cheap to compile and keeps startup well under the core-service 30s
+# handshake timeout even on a cold file cache.
+[profile.dev.package.catalyst-private-skills]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[patch.crates-io]
+crossterm = { git = "https://github.com/openai-oss-forks/crossterm", rev = "45fecb9508105988f42fe6ff0441783ed3717f92" }
+tokio-tungstenite = { git = "https://github.com/openai-oss-forks/tokio-tungstenite", rev = "0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186" }
+tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev = "4fffad30fe373adbdcffab9545e9e9bf4f2fc19f" }
+
+[patch."ssh://git@github.com/openai-oss-forks/tungstenite-rs.git"]
+tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev = "4fffad30fe373adbdcffab9545e9e9bf4f2fc19f" }

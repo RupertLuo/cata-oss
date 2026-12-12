@@ -1,0 +1,22 @@
+{
+  "models_dir": "../models",
+  "output_dir": "../artifacts",
+  "threads": 4,
+  "stream": {
+    "capture_ms": 20,
+    "feed_ms": 50,
+    "chunk_size": [5, 10, 5]
+  },
+  "speaker": {
+    "enabled": true,
+    "threshold": 0.55,
+    "min_ms": 1000,
+    "max_speakers": 8,
+    "merge_gap_ms": 800
+  },
+  "aec": {
+    "enabled": true,
+    "initial_delay_ms": 50,
+    "diagnostics": false
+  }
+}

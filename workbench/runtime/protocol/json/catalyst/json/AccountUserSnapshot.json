@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AccountUserSnapshot",
+  "type": "object",
+  "required": [
+    "email",
+    "id",
+    "name",
+    "role"
+  ],
+  "properties": {
+    "email": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "role": {
+      "$ref": "#/definitions/AccountRoleSnapshot"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "AccountRoleSnapshot": {
+      "type": "string",
+      "enum": [
+        "user",
+        "developer",
+        "admin"
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "kind": "controlled Issue 71 Paper planning execution over actual reviewed fixtures",
+  "recorded_from": "five live role-specific subagent contexts executed in Intake to Challenge order",
+  "executions": [
+    {
+      "case": "mixed",
+      "input_root": "deep-research/examples/academic-market-joint-fixture",
+      "roles": [
+        {
+          "role": "Intake",
+          "context": "agent:root/intake_execution",
+          "inputs": ["accepted-plan.json", "research-report.md", "research-materials.md", "independent-review.md", "revision-history.json"],
+          "output": "Inherited researcher/strategy-reviewer use, United States versus FPL geography, 2024 baseline, 2025-2029 financial and 2025-2030 market periods, public-source authorization and the explicit exclusion of investment approval without project inputs; did not reopen configuration.",
+          "consumers": ["agent:root/literature_execution", "agent:root/structure_execution"]
+        },
+        {
+          "role": "Literature Strategist",
+          "context": "agent:root/literature_execution",
+          "inputs": ["agent:root/intake_execution#output", "research-report.md", "research-materials.md", "../market-research-fixture/source-record.json"],
+          "output": "Positioned BLS as a different-population survey estimate, EIA 244,367m USD as the administrative denominator, FERC/PSC as local-access authorities and company inputs as proxies; bounded the contribution to three evidence tensions.",
+          "consumers": ["agent:root/structure_execution", "agent:root/argument_execution"]
+        },
+        {
+          "role": "Structure Architect",
+          "context": "agent:root/structure_execution",
+          "inputs": ["agent:root/intake_execution#output", "agent:root/literature_execution#output", "paper_structure_patterns.md", "market_report_structure_guide.md", "research-report.md", "../market-research-fixture/research-report.md"],
+          "output": "PASS: produced one five-chapter problem-driven outline with chapter-level opposition, limits, reusable material and writing work, plus explicit placement for all 13 applicable Market responsibilities, integrated summary, references and three appendices without organizational owners.",
+          "consumers": ["agent:root/argument_execution", "agent:root/challenge_execution", "Draft Writer"]
+        },
+        {
+          "role": "Argument Builder",
+          "context": "agent:root/argument_execution",
+          "inputs": ["agent:root/literature_execution#output", "agent:root/structure_execution#output", "research-report.md", "independent-review.md", "../market-research-fixture/calculation-output.json"],
+          "output": "PASS: built three locator-backed CER/Toulmin chains for survey/admin non-equivalence, national/local competition and growth/value separation, including NPV -4,440.3169m USD, exact JSON/source locators, qualifiers and strongest counterarguments.",
+          "consumers": ["agent:root/challenge_execution", "Draft Writer"]
+        },
+        {
+          "role": "Socratic Challenger",
+          "context": "agent:root/challenge_execution",
+          "inputs": ["accepted-plan.json", "mixed-writing-plan.md", "mixed-argument-blueprint.md", "research-report.md", "independent-review.md"],
+          "output": "PASS after recheck: closed the scope expansion, proxy/scenario mislabel and missing evidence locator; verified all 13 Market responsibilities and retained the excluded investment-approval boundary without a new confirmation or research return.",
+          "consumers": ["Draft Writer"],
+          "finding_ids": ["paper-scope-01", "paper-label-02", "paper-locator-03"],
+          "recheck": "PASS"
+        }
+      ]
+    },
+    {
+      "case": "pure_academic",
+      "input_root": "deep-research/examples/academic-review-fixture",
+      "roles": [
+        {
+          "role": "Intake",
+          "context": "agent:root/intake_execution",
+          "inputs": ["research-materials.md#已接受问题与回复", "research-report.md", "source-record.json", "calculation-output.json", "independent-review.md"],
+          "output": "Inherited the approved two-row metafor calculation-reproduction question at commit 7f9160cbd7b3fca64d76bab67e90ebbb7d8ae319 and excluded systematic-review or clinical-effectiveness claims.",
+          "consumers": ["agent:root/literature_execution", "agent:root/structure_execution"]
+        },
+        {
+          "role": "Literature Strategist",
+          "context": "agent:root/literature_execution",
+          "inputs": ["agent:root/intake_execution#output", "research-report.md", "research-materials.md", "source-record.json"],
+          "output": "Judged locked README data/direction/results plus R/escalc.r formula adequate for method reproduction, but Aronson 1948 and Ferguson & Simes 1949 counts inadequate for RoB, GRADE or clinical positioning.",
+          "consumers": ["agent:root/structure_execution", "agent:root/argument_execution"]
+        },
+        {
+          "role": "Structure Architect",
+          "context": "agent:root/structure_execution",
+          "inputs": ["agent:root/intake_execution#output", "agent:root/literature_execution#output", "paper_structure_patterns.md", "research-report.md"],
+          "output": "PASS: selected a four-section computational-method pattern with section-level opposition, limits, reusable material and writing work plus a calculation appendix and requirement map; no Market chapters were added.",
+          "consumers": ["agent:root/argument_execution", "agent:root/challenge_execution", "Draft Writer"]
+        },
+        {
+          "role": "Argument Builder",
+          "context": "agent:root/argument_execution",
+          "inputs": ["agent:root/literature_execution#output", "agent:root/structure_execution#output", "research-report.md", "calculation-output.json", "independent-review.md"],
+          "output": "PASS: built the complete CER/Toulmin reproducibility chain from yi -0.8893113339202054 and -1.5853886572014306 to the bounded mechanical common effect log RR -1.3250034422448758, with reversed mapping and incomplete evidence as counterarguments.",
+          "consumers": ["agent:root/challenge_execution", "Draft Writer"]
+        },
+        {
+          "role": "Socratic Challenger",
+          "context": "agent:root/challenge_execution",
+          "inputs": ["research-materials.md#已接受问题与回复", "pure-academic-writing-plan.md", "pure-academic-argument-blueprint.md", "research-report.md", "independent-review.md"],
+          "output": "PASS: challenged the clinical inference, verified that the plan rejects it while fully answering the accepted reproduction question, and required no new research or user confirmation.",
+          "consumers": ["Draft Writer"],
+          "finding_ids": ["academic-scope-01"],
+          "recheck": "PASS"
+        }
+      ]
+    }
+  ]
+}

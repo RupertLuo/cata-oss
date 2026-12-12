@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "python_minimum": "3.10",
+  "packages": [
+    {
+      "distribution": "python-pptx",
+      "minimum": "0.6.21",
+      "imports": [
+        "pptx"
+      ]
+    },
+    {
+      "distribution": "XlsxWriter",
+      "minimum": "3.0.0",
+      "imports": [
+        "xlsxwriter"
+      ]
+    },
+    {
+      "distribution": "openpyxl",
+      "minimum": "3.1.0",
+      "imports": [
+        "openpyxl"
+      ]
+    },
+    {
+      "distribution": "Pillow",
+      "minimum": "9.0.0",
+      "imports": [
+        "PIL"
+      ]
+    },
+    {
+      "distribution": "PyYAML",
+      "minimum": "6.0",
+      "imports": [
+        "yaml"
+      ]
+    },
+    {
+      "distribution": "Flask",
+      "minimum": "3.0.0",
+      "imports": [
+        "flask"
+      ]
+    },
+    {
+      "distribution": "skia-pathops",
+      "minimum": "0.9.2",
+      "imports": [
+        "pathops"
+      ]
+    },
+    {
+      "distribution": "uharfbuzz",
+      "minimum": "0.50.0",
+      "imports": [
+        "uharfbuzz"
+      ]
+    }
+  ]
+}

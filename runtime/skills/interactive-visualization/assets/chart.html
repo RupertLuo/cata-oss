@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--cata-bg:#fff;--cata-text:#262626;--cata-muted:#777;--cata-line:#e5e5e5;--cata-accent:#467f89}@media(prefers-color-scheme:dark){:root{--cata-bg:#1a1a1a;--cata-text:#ececec;--cata-muted:#aaa;--cata-line:#424242;--cata-accent:#80b7c0}}
+*{box-sizing:border-box}body{margin:0;padding:18px;font:13px/1.6 system-ui,-apple-system,sans-serif;background:var(--cata-bg);color:var(--cata-text)}h1{font-size:17px;font-weight:600;line-height:1.4;margin:0 0 4px}h2{font-size:13px;margin:12px 0 6px}p{margin:6px 0}.muted,small{color:var(--cata-muted)}nav{display:flex;gap:4px;align-items:center;border-bottom:1px solid var(--cata-line);margin:12px 0}button,select,input{font:inherit;color:inherit;background:var(--cata-bg);border:1px solid var(--cata-line);border-radius:5px;padding:4px 9px}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cata-accent);outline-offset:2px}nav button{border:0;border-radius:0;padding:7px 10px}nav button[aria-selected=true]{border-bottom:2px solid var(--cata-accent)}nav select{margin-left:auto;max-width:50%}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--cata-line);font-weight:400}th{font-size:12px;color:var(--cata-muted)}th:first-child,td:first-child{text-align:left}td small{display:block;font-size:10px}.bars{display:grid;gap:12px;margin:18px 0}.bar-row{display:grid;grid-template-columns:minmax(65px,1fr) minmax(80px,4fr) minmax(55px,1fr);gap:12px;align-items:center}.bar-track{position:relative;height:18px;border-left:1px solid var(--cata-line)}.bar-fill{position:absolute;top:0;height:18px;background:var(--cata-accent);border-radius:2px}.bar-value{text-align:right;font-variant-numeric:tabular-nums}.assumption{display:grid;grid-template-columns:minmax(0,1fr) 100px;align-items:center;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--cata-line)}.assumption label{min-width:0;overflow-wrap:anywhere}.assumption label span{display:block;font-weight:500}.assumption label small{display:block;font-size:11px}.assumption input{width:100%;min-width:0}.assumption details{grid-column:1/-1;min-width:0;font-size:11px;overflow-wrap:anywhere}.assumption summary{width:fit-content;color:var(--cata-muted);cursor:pointer}.assumption details p{margin:4px 0}.source{border-bottom:1px solid var(--cata-line);padding:8px 0;overflow-wrap:anywhere}.source p{margin:2px 0}.source small{display:block}.status{font-size:11px;margin-top:12px}.followup{margin-top:12px}svg{width:100%;height:300px;color:var(--cata-muted)}svg text{font:11px system-ui;fill:currentColor}svg circle{fill:var(--cata-accent)}[hidden]{display:none!important}@media(max-width:480px){body{padding:12px}.bar-row{gap:7px;grid-template-columns:65px minmax(65px,1fr) 55px}th,td{padding:6px}nav select{font-size:12px;max-width:38%}}
+
+/* Container width governs layout; labels keep their font size in narrow previews. */
+body{overflow-wrap:anywhere}nav{flex-wrap:wrap}nav select{min-width:0}.bar-row>span{min-width:0;overflow-wrap:anywhere}.bar-row{grid-template-columns:minmax(0,1fr) minmax(65px,4fr) minmax(0,1fr)}.bar-value{overflow-wrap:anywhere}.scatter-legend{display:grid;gap:4px;padding-left:20px}.chart-scatter{height:300px}
+@media(max-width:480px){nav select{margin-left:0;max-width:100%;flex:1 1 100%}.bar-row{grid-template-columns:minmax(0,1fr) minmax(65px,2fr) minmax(0,1fr)}}
+</style></head><body>
+<h1 id="title"></h1><div id="context" class="muted"></div>
+<p id="adjustments" class="muted" role="status" hidden></p>
+<nav aria-label="数据视图"><button role="tab" aria-selected="true" data-tab="chart">图表</button><button role="tab" aria-selected="false" data-tab="table">底表</button><button role="tab" aria-selected="false" data-tab="sources">来源</button><select id="metric" aria-label="指标"></select></nav>
+<section id="chart" aria-label="图表"></section><section id="table" class="table-wrap" aria-label="底表" hidden></section><section id="sources" aria-label="来源" hidden></section>
+<section id="assumptions" hidden><h2>情景假设</h2><div id="inputs"></div><button id="reset">重置假设</button><button id="followup" class="followup">按当前条件继续分析</button><p id="followup-status" class="status" role="status" hidden></p></section>
+<p class="status muted" id="coverage"></p><p class="status muted">— 表示缺失值；计算值随假设重算。底表下载请使用对话中的表格文件。</p>
+<script type="application/json" id="dataset">__FINANCIAL_DATA__</script>
+<script>
+let lastHeight=0,resizeFrame=0;
+function reportHeight(){const height=Math.max(240,Math.min(720,document.body.scrollHeight+20));if(height!==lastHeight){lastHeight=height;window.cataVisualization?.resize(height);}}
+const initial=JSON.parse(document.getElementById('dataset').textContent),data=structuredClone(initial),cells=new Map();
+const kinds={fact:'事实',calculation:'计算',assumption:'假设'},basis={consolidated:'合并口径',standalone:'单体口径',notApplicable:'不适用合并口径'};
+const el=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
+const currencyNames={CNY:'人民币',USD:'美元',EUR:'欧元',HKD:'港元',JPY:'日元',GBP:'英镑'};
+const currencyLabel=code=>currencyNames[code]??code;
+const numberFormat=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:6}),axisFormat=new Intl.NumberFormat('zh-CN',{notation:'compact',maximumSignificantDigits:3});
+const format=value=>value===null?'—':numberFormat.format(value);
+const assumptionValue=value=>value===null?'—':String(value);
+const sourcesById=new Map(data.sources.map(source=>[source.id,source]));
+data.rows.forEach(row=>Object.values(row.cells).forEach(cell=>cells.set(cell.id,cell)));
+document.getElementById('title').textContent=data.title;document.getElementById('context').textContent=`截至 ${data.asOf}${data.basis==='notApplicable'?'':' · '+basis[data.basis]}`;
+document.getElementById('coverage').textContent=`${data.coverage==='partial'?'部分样本':'当前样本完整'} · ${data.coverageNote}`;
+const metric=document.getElementById('metric');data.columns.forEach(column=>{const option=el('option',`${column.label} · ${column.unit}${column.currency?' '+currencyLabel(column.currency):''}`);option.value=column.id;metric.append(option);});
+function evaluate(){const cache=new Map();function value(id){if(cache.has(id))return cache.get(id);const cell=cells.get(id);let result=cell.kind==='calculation'?formula(cell.formula):cell.value;if(result!==null&&!Number.isFinite(result))result=null;cache.set(id,result);return result;}function formula(node){if('ref'in node)return value(node.ref);if('constant'in node)return node.constant;const[a,b]=node.args.map(formula);if(a===null||b===null||(node.op==='divide'&&b===0))return null;return{add:()=>a+b,subtract:()=>a-b,multiply:()=>a*b,divide:()=>a/b}[node.op]();}cells.forEach((_cell,id)=>value(id));return cache;}
+function table(values){const table=el('table'),head=el('tr');head.append(el('th','项目 / 期间'));data.columns.forEach(column=>head.append(el('th',`${column.label} (${column.unit}${column.currency?' '+currencyLabel(column.currency):''})`)));table.append(head);data.rows.forEach(row=>{const tr=el('tr');tr.append(el('td',`${row.label} · ${row.period}`));data.columns.forEach(column=>{const cell=row.cells[column.id],td=el('td',format(values.get(cell.id)));td.dataset.cellId=cell.id;td.append(el('small',kinds[cell.kind]));td.title=(cell.sourceRefs??[]).map(id=>sourcesById.get(id)?.title).join('；')||cell.reason||'根据底表计算';tr.append(td);});table.append(tr);});return table;}
+function columnLabel(id){const column=data.columns.find(c=>c.id===id);return [column.label,column.unit,currencyLabel(column.currency)].filter(Boolean).join(" · ");}
+let latestValues,tableDirty=true;
+function refreshTable(){if(tableDirty&&latestValues){document.getElementById('table').replaceChildren(table(latestValues));tableDirty=false;}}
+function render(){const changed=assumptions.filter(({cell,original})=>original.value!==cells.get(cell.id).value).map(entry=>`${assumptionLabel(entry)}：${assumptionValue(entry.original.value)} → ${assumptionValue(cells.get(entry.cell.id).value)}`);const adjustment=document.getElementById('adjustments');adjustment.hidden=changed.length===0;adjustment.textContent=changed.length?`当前临时调整：${changed.join('；')}。下载文件保留生成时数据。`:'';const values=evaluate();latestValues=values;tableDirty=true;if(!document.getElementById('table').hidden)refreshTable();const chart=document.getElementById('chart');chart.replaceChildren();const kind=data.chart?.kind??'bar';metric.hidden=kind==='scatter'||kind==='sensitivity';if(kind==='sensitivity'){chart.append(table(values));return;}if(kind==='scatter'){
+const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+const width=Math.max(240,chart.clientWidth),left=58,right=width-26,ticks=width<420?2:4;
+svg.classList.add('chart-scatter');svg.setAttribute('viewBox',`0 0 ${width} 300`);svg.setAttribute('role','img');
+const x=data.chart.xColumn,y=data.chart.yColumn;
+svg.setAttribute('aria-label',`${columnLabel(x)}与${columnLabel(y)}散点图`);
+const points=data.rows.map(row=>({row,x:values.get(row.cells[x].id),y:values.get(row.cells[y].id)})).filter(point=>point.x!==null&&point.y!==null);
+if(!points.length){chart.append(el('p','没有同时包含横轴和纵轴数据的样本，请查看底表中的缺失值。'));return;}
+const xs=points.map(p=>p.x),ys=points.map(p=>p.y),xmin=Math.min(0,...xs),xmax=Math.max(1,...xs),ymin=Math.min(0,...ys),ymax=Math.max(1,...ys);
+const sx=value=>left+(value-xmin)/(xmax-xmin)*(right-left),sy=value=>255-(value-ymin)/(ymax-ymin)*215;
+function node(tag,attrs,text){const item=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([key,value])=>item.setAttribute(key,String(value)));if(text!==undefined)item.textContent=text;svg.append(item);return item;}
+const axis=value=>axisFormat.format(value);
+for(let tick=0;tick<=ticks;tick++){
+ const xv=xmin+(xmax-xmin)*tick/ticks,yv=ymin+(ymax-ymin)*tick/ticks;
+ node('line',{x1:left,y1:sy(yv),x2:right,y2:sy(yv),stroke:'var(--cata-line)'});
+ node('text',{x:left-8,y:sy(yv)+4,'text-anchor':'end'},axis(yv));
+ node('text',{x:sx(xv),y:277,'text-anchor':'middle'},axis(xv));
+}
+node('line',{x1:left,y1:40,x2:left,y2:255,stroke:'var(--cata-muted)'});
+node('line',{x1:left,y1:255,x2:right,y2:255,stroke:'var(--cata-muted)'});
+for(const point of points){
+ const circle=node('circle',{cx:sx(point.x),cy:sy(point.y),r:5,tabindex:0,'aria-label':`${point.row.label}：${format(point.x)}，${format(point.y)}`});
+ const title=document.createElementNS(ns,'title');title.textContent=`${point.row.label}: ${format(point.x)}, ${format(point.y)}`;circle.append(title);
+
+}
+chart.append(svg);if(points.length<=8){const legend=el('ul');legend.className='scatter-legend';points.forEach(point=>legend.append(el('li',`${point.row.label}：${format(point.x)}，${format(point.y)}`)));chart.append(legend);}chart.append(el('p',`横轴：${columnLabel(x)}；纵轴：${columnLabel(y)}。缺失点未绘制。`));reportHeight();return;}
+
+const rows=data.rows.map(row=>({row,value:values.get(row.cells[metric.value].id)}));let cumulative=0;const bars=rows.map(point=>{const start=kind==='bridge'?cumulative:0;const end=start===null||point.value===null?null:start+point.value;if(kind==='bridge')cumulative=end;return{...point,start,end};});const low=Math.min(0,...bars.flatMap(p=>p.end===null?[]:[p.start,p.end])),high=Math.max(1,...bars.flatMap(p=>p.end===null?[]:[p.start,p.end])),span=high-low;const container=el('div');container.className='bars';for(const point of bars){const row=el('div');row.className='bar-row';row.append(el('span',point.row.label));const track=el('div');track.className='bar-track';if(point.end!==null){const fill=el('div');fill.className='bar-fill';fill.style.left=`${(Math.min(point.start,point.end)-low)/span*100}%`;fill.style.width=`${Math.abs(point.end-point.start)/span*100}%`;track.append(fill);}else track.append(el('small',point.value===null?'缺失':'累计值不可得'));row.append(track);const text=el('span',format(point.value));text.className='bar-value';row.append(text);container.append(row);}chart.append(container);reportHeight();}
+data.sources.forEach(source=>{const item=el('article');item.className='source';item.append(el('strong',source.title),el('p',typeof source.locator==='string'?source.locator:JSON.stringify(source.locator)),el('small',`获取时间：${source.retrievedAt}`));if(source.quote)item.append(el('p',source.quote));document.getElementById('sources').append(item);});
+const assumptions=data.rows.flatMap((row,index)=>data.columns.filter(column=>row.cells[column.id].kind==='assumption').map(column=>({row,column,cell:row.cells[column.id],original:initial.rows[index].cells[column.id]})));
+function assumptionLabel({row,column}){return `${row.label} · ${row.period} · ${columnLabel(column.id)}`;}
+document.getElementById('assumptions').hidden=assumptions.length===0;
+assumptions.forEach((entry,index)=>{
+ const {row,column,cell}=entry,group=el('div');group.className='assumption';
+ const label=el('label');label.htmlFor=`assumption-${index}`;
+ label.append(el('span',`${row.label} · ${column.label}`),el('small',[row.period,column.unit,currencyLabel(column.currency)].filter(Boolean).join(' · ')));
+ const input=el('input');input.id=label.htmlFor;input.type='number';input.step='any';input.value=cell.value??'';input.dataset.cellId=cell.id;input.setAttribute('aria-label',assumptionLabel(entry));
+ const update=()=>{const next=input.value===''?null:Number(input.value),value=next!==null&&!Number.isFinite(next)?null:next;if(cells.get(cell.id).value===value)return;cells.get(cell.id).value=value;document.getElementById('followup-status').hidden=true;render();};
+ input.addEventListener('input',update);input.addEventListener('change',update);
+ const details=el('details');details.append(el('summary','口径说明'),el('p',cell.reason));
+ group.append(label,input,details);document.getElementById('inputs').append(group);
+});
+document.getElementById('reset').onclick=()=>{assumptions.forEach(({cell,original})=>{cells.get(cell.id).value=original.value;document.querySelector(`input[data-cell-id="${CSS.escape(cell.id)}"]`).value=original.value??'';});document.getElementById('followup-status').hidden=true;render();};
+document.getElementById('followup').onclick=()=>{
+ const summary=`请基于 ${data.title} 继续分析。当前情景假设（不修改原始文件）：\n`+assumptions.map(entry=>`${assumptionLabel(entry)}：${assumptionValue(cells.get(entry.cell.id).value)}`).join('；\n');
+ const status=document.getElementById('followup-status');
+ if(summary.length>4000){status.textContent='当前条件较多，无法完整加入对话草稿。请分组分析后重试。';status.hidden=false;return;}
+ status.hidden=true;window.cataVisualization?.proposeFollowup(summary);
+};
+document.querySelectorAll('[data-tab]').forEach(button=>button.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(other=>other.setAttribute('aria-selected',String(other===button)));['chart','table','sources'].forEach(id=>document.getElementById(id).hidden=id!==button.dataset.tab);if(button.dataset.tab==='table')refreshTable();reportHeight();});metric.onchange=render;render();
+let lastWidth=document.body.clientWidth;
+const resizeObserver=new ResizeObserver(()=>{const width=document.body.clientWidth;if(width===lastWidth)return;lastWidth=width;cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{if(data.chart?.kind==='scatter')render();reportHeight();});});
+resizeObserver.observe(document.body);window.addEventListener('pagehide',()=>{resizeObserver.disconnect();cancelAnimationFrame(resizeFrame);},{once:true});
+</script></body></html>

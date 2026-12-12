@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe for liquidity, leverage, and operating-cash quality; excludes customer financials, credit advice, Catalyst code, source branding, and fixed coordinates.",
+  "recipe_id": "liquidity-and-cash-conversion-dashboard",
+  "top_level_family": "financial-trend-and-driver-bridge",
+  "status": "validated-forward-test",
+  "decision_job": "Assess funding resilience and cash quality by pairing leverage and liquidity ratios with liquid assets, operating cash flow, working-capital drivers, thresholds, and explicit deterioration or covenant warnings.",
+  "trigger": {"all": ["three-or-more-common-periods", "liquidity-and-leverage-ratios", "liquid-assets-and-operating-cash-flow"], "prefer_when": ["company-research", "credit-review", "roadshow-cash-quality"], "reject_when": ["ratio-definitions-unknown", "cash-classification-inconsistent", "periods-or-currency-conflict"]},
+  "selector": {"selection_priority": 111, "all": [{"path": "recipe_signals.period_count", "operator": "gte", "value": 3}, {"path": "recipe_signals.liquidity_ratio_available", "operator": "eq", "value": true}, {"path": "recipe_signals.leverage_ratio_available", "operator": "eq", "value": true}, {"path": "recipe_signals.operating_cash_flow_available", "operator": "eq", "value": true}, {"path": "recipe_signals.working_capital_drivers_available", "operator": "eq", "value": true}], "reject": [{"path": "recipe_signals.ratio_definition_unresolved", "operator": "eq", "value": true}]},
+  "required_inputs": [
+    {"field": "periods", "type": "array", "required": true, "purpose": "Declare leverage, liquidity, liquid assets, operating cash flow, currency, unit, and periods."},
+    {"field": "ratio_definitions", "type": "array", "required": true, "purpose": "Declare numerators, denominators, and scope for each ratio."},
+    {"field": "working_capital_drivers", "type": "array", "required": true, "purpose": "Declare receivable, inventory, payable, prepayment, and contract-balance drivers."},
+    {"field": "thresholds", "type": "array", "required": true, "purpose": "Declare covenant, policy, or analyst warning thresholds and sources."},
+    {"field": "decision_implications", "type": "array", "required": true, "purpose": "State resilience, deterioration, funding need, and diligence focus."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace ratios, liquid assets, cash flow, drivers, and thresholds."}
+  ],
+  "evidence_contract": {"hero_evidence": "Two synchronized panels: leverage versus liquidity ratios above liquid assets versus operating cash flow, with working-capital explanations and thresholds.", "supporting_zones": ["leverage-liquidity-ratio-panel", "liquid-assets-and-ocf-panel", "working-capital-driver-rail", "threshold-and-funding-decision"], "source_display": ["period-currency-unit", "ratio-definition", "cash-classification", "threshold-source"]},
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-liquidity-and-cash-quality-title", "required": true, "capacity": {"max_chars": 52, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "leverage-liquidity-and-cash-dashboard", "required": true, "capacity": {"min_periods": 3, "max_periods": 6}},
+    {"slot_id": "driver_rail", "role": "working-capital-and-threshold-explanations", "required": true, "capacity": {"max_items": 7}},
+    {"slot_id": "decision", "role": "resilience-funding-and-diligence-summary", "required": true, "capacity": {"max_chars": 230}},
+    {"slot_id": "sources", "role": "period-currency-ratio-cash-and-threshold-sources", "required": true, "capacity": {"max_chars": 220}}
+  ],
+  "composition": {"canvas_ratio": "16:9", "reading_path": "title-to-top-ratio-panel-to-bottom-cash-panel-to-working-capital-and-threshold-rail", "silhouette": "two-wide-synchronized-financial-panels-with-right-driver-rail", "visual_center": "ratio-deterioration-versus-cash-recovery", "connection_form": "shared-period-spine-and-working-capital-explanation", "primary_area_share": 0.74, "secondary_area_share": 0.26, "chart_rules": ["do-not-combine-unrelated-ratio-scales-without-labels", "show-zero-line-for-cash-flow", "show-thresholds-only-when-sourced", "connect-cash-movement-to-working-capital-drivers"]},
+  "density_budget": {"mode": "finance-dense", "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980}, "quantified_facts": {"min": 16, "target": 28}, "min_supporting_zones": 3, "content_occupancy": {"min": 0.78, "max": 0.89}, "typography": {"title_single_line_preferred": true, "chart_label_min_px_at_1600x900": 13, "driver_text_min_px_at_1600x900": 14}},
+  "financial_integrity_gates": [
+    {"gate_id": "ratio-definition-and-tieout", "rule": "Every displayed ratio declares numerator and denominator and recalculates from the period values."},
+    {"gate_id": "period-currency-unit-consistency", "rule": "Ratios, liquid assets, and cash flow use common periods, currency, and unit."},
+    {"gate_id": "cash-classification", "rule": "Liquid assets and operating cash flow definitions exclude or disclose restricted, fair-value, and non-operating items."},
+    {"gate_id": "working-capital-link", "rule": "Each cash-quality explanation references a declared working-capital driver and period."},
+    {"gate_id": "threshold-source", "rule": "Covenant, policy, and warning thresholds are sourced and not invented."},
+    {"gate_id": "source-traceability", "rule": "Ratios, cash values, drivers, classifications, and thresholds cite declared source IDs."}
+  ],
+  "fallbacks": [{"condition": "no-working-capital-drivers", "recipe_id": "financial-trend-and-driver-bridge"}, {"condition": "ratio-definitions-missing", "recipe_id": "full-width-analytic-matrix"}, {"condition": "cash-classification-inconsistent", "recipe_id": "pause-for-cash-reconciliation"}],
+  "diversity_signature": {"silhouette": "two-wide-financial-panels-with-right-driver-rail", "reading_path": "ratio-deterioration-down-to-cash-quality-then-drivers", "hero_evidence": "liquidity-leverage-and-operating-cash-series", "visual_center": "cash-recovery-versus-liquidity-decline", "connection_form": "shared-period-and-working-capital-causality"},
+  "qa_checks": ["single-line-title-or-explicit-exception", "ratios-recalculate-from-visible-definitions", "cash-zero-line-and-scales-are-clear", "working-capital-drivers-link-to-periods", "chart-labels-and-driver-text-meet-minimum-font", "currency-unit-thresholds-and-sources-visible"]
+}

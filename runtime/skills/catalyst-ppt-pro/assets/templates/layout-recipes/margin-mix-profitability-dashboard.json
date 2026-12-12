@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "boundary": "Standalone Skill layout recipe for gross-profit composition and segment margins; excludes customer financials, accounting opinions, Catalyst code, source branding, and fixed coordinates.",
+  "recipe_id": "margin-mix-profitability-dashboard",
+  "top_level_family": "financial-trend-and-driver-bridge",
+  "status": "validated-forward-test",
+  "decision_job": "Assess profitability quality by reconciling total gross profit and margin to segment gross-profit contributions, segment margin trajectories, mix shifts, and sourced price, cost, scale, or ramp drivers.",
+  "trigger": {"all": ["three-or-more-common-periods", "two-or-more-profit-segments", "total-and-segment-gross-profit-available"], "prefer_when": ["company-research", "roadshow-profitability", "margin-quality-review"], "reject_when": ["segment-gross-profit-does-not-reconcile", "margin-denominators-differ", "periods-or-currency-conflict"]},
+  "selector": {"selection_priority": 113, "all": [{"path": "recipe_signals.period_count", "operator": "gte", "value": 3}, {"path": "recipe_signals.segment_count", "operator": "gte", "value": 2}, {"path": "recipe_signals.segment_gross_profit_available", "operator": "eq", "value": true}, {"path": "recipe_signals.segment_margin_available", "operator": "eq", "value": true}, {"path": "recipe_signals.common_periods", "operator": "eq", "value": true}], "reject": [{"path": "recipe_signals.unreconciled_gross_profit", "operator": "eq", "value": true}]},
+  "required_inputs": [
+    {"field": "periods", "type": "array", "required": true, "purpose": "Declare period revenue, gross profit, gross margin, currency, and unit."},
+    {"field": "segment_gross_profit", "type": "array", "required": true, "purpose": "Declare segment gross-profit values by period."},
+    {"field": "segment_margins", "type": "array", "required": true, "purpose": "Declare segment margins and their revenue denominators by period."},
+    {"field": "margin_drivers", "type": "array", "required": true, "purpose": "Declare price, volume, mix, cost, utilization, ramp, or one-off drivers."},
+    {"field": "decision_implications", "type": "array", "required": true, "purpose": "State margin quality, sustainability, and diligence focus."},
+    {"field": "source_ids", "type": "array", "required": true, "purpose": "Trace period and segment profit, margins, denominators, and drivers."}
+  ],
+  "evidence_contract": {"hero_evidence": "A total gross-profit composition chart with total margin overlay paired with segment margin trajectories and a causal driver strip.", "supporting_zones": ["gross-profit-mix-hero", "segment-margin-panel", "price-cost-scale-driver-strip", "profitability-quality-decision"], "source_display": ["period-currency-unit", "margin-denominator", "segment-definition", "driver-source"]},
+  "slot_contract": [
+    {"slot_id": "title", "role": "single-line-margin-quality-title", "required": true, "capacity": {"max_chars": 52, "single_line_preferred": true}},
+    {"slot_id": "hero", "role": "gross-profit-composition-and-total-margin", "required": true, "capacity": {"min_periods": 3, "max_periods": 6, "max_segments": 5}},
+    {"slot_id": "segment_margin_panel", "role": "segment-margin-trajectories", "required": true, "capacity": {"min_segments": 2, "max_segments": 5}},
+    {"slot_id": "decision", "role": "margin-sustainability-and-diligence-summary", "required": true, "capacity": {"max_chars": 230}},
+    {"slot_id": "sources", "role": "period-currency-denominator-and-driver-sources", "required": true, "capacity": {"max_chars": 220}}
+  ],
+  "composition": {"canvas_ratio": "16:9", "reading_path": "title-to-total-gross-profit-mix-to-segment-margin-trajectories-to-driver-strip-and-quality-call", "silhouette": "left-stacked-profit-bars-facing-right-margin-lines-over-driver-strip", "visual_center": "mix-shift-and-segment-margin-divergence", "connection_form": "shared-period-axis-and-profit-margin-reconciliation", "primary_area_share": 0.74, "secondary_area_share": 0.26, "chart_rules": ["show-total-margin-over-segment-profit-composition", "use-same-period-order", "label-negative-segment-profit-explicitly", "separate-mix-from-unit-margin-effects"]},
+  "density_budget": {"mode": "finance-dense", "visible_chars": {"min": 600, "target_min": 700, "target_max": 900, "max": 980}, "quantified_facts": {"min": 18, "target": 30}, "min_supporting_zones": 3, "content_occupancy": {"min": 0.79, "max": 0.9}, "typography": {"title_single_line_preferred": true, "chart_label_min_px_at_1600x900": 13, "driver_text_min_px_at_1600x900": 14}},
+  "financial_integrity_gates": [
+    {"gate_id": "gross-profit-sum", "rule": "Segment gross profit sums to declared total gross profit for every period."},
+    {"gate_id": "total-margin-tieout", "rule": "Total gross margin equals total gross profit divided by revenue."},
+    {"gate_id": "segment-margin-tieout", "rule": "Every segment margin equals segment gross profit divided by its declared segment revenue denominator."},
+    {"gate_id": "period-currency-consistency", "rule": "Total and segment series use common periods, currency, and unit."},
+    {"gate_id": "driver-classification", "rule": "Margin drivers distinguish price, cost, volume, mix, utilization, ramp, and one-off effects."},
+    {"gate_id": "source-traceability", "rule": "Profit values, revenues, margins, and drivers cite declared source IDs."}
+  ],
+  "fallbacks": [{"condition": "no-segment-margin", "recipe_id": "financial-trend-and-driver-bridge"}, {"condition": "segment-profit-does-not-tie", "recipe_id": "full-width-analytic-matrix"}, {"condition": "margin-denominator-unknown", "recipe_id": "pause-for-margin-reconciliation"}],
+  "diversity_signature": {"silhouette": "stacked-profit-bars-facing-margin-lines-over-driver-strip", "reading_path": "profit-mix-left-to-margin-divergence-right", "hero_evidence": "total-and-segment-gross-profit-quality", "visual_center": "segment-margin-divergence", "connection_form": "shared-period-profit-and-margin-reconciliation"},
+  "qa_checks": ["single-line-title-or-explicit-exception", "segment-profit-sums-to-total", "total-and-segment-margins-recalculate", "negative-values-and-denominators-are-clear", "chart-labels-and-driver-text-meet-minimum-font", "period-currency-unit-and-sources-visible"]
+}

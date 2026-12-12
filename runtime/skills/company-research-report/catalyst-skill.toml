@@ -1,0 +1,28 @@
+# Boundary: Optional host packaging metadata for company-research-report; the Skill body and runtime remain host-independent.
+schema_version = 2
+skill_id = "company-research-report"
+version = "3.2.2"
+required_capability = "skill.company-research-report"
+dependencies = ["documents"]
+
+[runtime]
+files = [
+  "agents/openai.yaml",
+  "assets/delivery-profile.yaml",
+  "assets/documents-profile.json",
+  "assets/docx-profile.yaml",
+  "assets/html-profile.yaml",
+  "examples/format-fixture.md",
+  "examples/format-fixture.yaml",
+  "references/content_approval_contract.md",
+  "references/html_delivery_format.md",
+  "references/optional_market_strategy_appendix.md",
+  "references/report_structure_and_quality.md",
+  "references/research_depth_and_coverage.md",
+  "references/source_and_evidence_rules.md",
+  "references/word_delivery_format.md",
+  "references/workflow.md",
+  "scripts/artifact_evidence_validator.py",
+  "scripts/workflow.mjs",
+  "templates/report.html",
+]

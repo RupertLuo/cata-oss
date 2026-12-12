@@ -1,0 +1,27 @@
+body {
+  overflow: auto;
+}
+main {
+  max-width: 816px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+.preview-heading {
+  font-size: 13px;
+  color: var(--cw-text-muted);
+  margin-bottom: 40px;
+}
+.preview-heading small {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+}
+.conversation-timeline {
+  padding: 0;
+}
+html,
+body,
+#root {
+  min-width: 0;
+  min-height: 100%;
+}

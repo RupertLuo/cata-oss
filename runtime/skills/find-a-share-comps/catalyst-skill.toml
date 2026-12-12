@@ -1,0 +1,19 @@
+# Boundary: Catalyst private-Skill packaging metadata for find-a-share-comps; the synchronized Skill body remains authoritative.
+schema_version = 2
+skill_id = "find-a-share-comps"
+version = "1.1.1"
+required_capability = "skill.find-a-share-comps"
+dependencies = []
+
+[runtime]
+files = [
+  "agents/openai.yaml",
+  "assets/documents-profile.json",
+  "assets/docx-profile.yaml",
+  "examples/format-fixture.md",
+  "references/comparable-methodology.md",
+  "references/fact_review_contract.md",
+  "references/word_delivery_format.md",
+  "scripts/markdown-table-matrix.mjs",
+  "scripts/verify-content-approval.mjs",
+]

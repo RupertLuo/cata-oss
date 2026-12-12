@@ -1,0 +1,245 @@
+/* Boundary: ImageAnnotationDialog-owned presentation. */
+
+.image-annotation-backdrop {
+  position: fixed;
+  z-index: var(--catalyst-z-dialog);
+  inset: 0;
+  display: grid;
+  padding: 28px;
+  background: rgb(21 31 44 / 52%);
+  backdrop-filter: blur(10px);
+  place-items: center;
+}
+
+.image-annotation-dialog {
+  display: grid;
+  grid-template-rows: 56px minmax(0, 1fr) 134px;
+  width: min(1180px, calc(100vw - 64px));
+  height: min(820px, calc(100vh - 64px));
+  overflow: hidden;
+  background: var(--cw-surface-subtle);
+  border: 1px solid var(--cw-border);
+  border-radius: 20px;
+  box-shadow: 0 30px 90px rgb(10 20 33 / 28%);
+}
+
+.image-annotation-dialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 0 20px;
+  background: var(--cw-surface-elevated);
+  border-bottom: 1px solid var(--cw-border);
+}
+
+.image-annotation-dialog > header > span {
+  display: grid;
+  gap: 2px;
+}
+
+.image-annotation-dialog > header strong { font-size: 14px; }
+.image-annotation-dialog > header small { color: var(--cw-text-muted); font-size: 11px; }
+.image-annotation-dialog > header > div { display: flex; gap: 7px; }
+
+.image-annotation-dialog button {
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-border);
+}
+
+.image-annotation-dialog > header button {
+  display: grid;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 9px;
+  place-items: center;
+}
+
+.image-annotation-dialog button:hover { background: var(--cw-surface-hover); }
+
+.image-annotation-body {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr) 220px;
+  min-height: 0;
+}
+
+.image-annotation-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 9px;
+  background: var(--cw-surface-elevated);
+  border-right: 1px solid var(--cw-border);
+}
+
+.image-annotation-tools > button {
+  display: grid;
+  width: 46px;
+  min-height: 46px;
+  gap: 1px;
+  padding: 5px 2px;
+  background: transparent;
+  border-color: transparent;
+  border-radius: 10px;
+  place-items: center;
+}
+
+.image-annotation-tools > button small { font-size: 9px; font-weight: 600; }
+.image-annotation-tools > button[aria-pressed="true"] {
+  color: var(--cw-accent);
+  background: var(--cw-accent-soft);
+  border-color: var(--cw-border-strong);
+}
+
+.image-annotation-stage {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  padding: 22px;
+  overflow: hidden;
+  background-color: var(--cw-canvas);
+  background-image:
+    linear-gradient(45deg, var(--cw-border) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--cw-border) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--cw-border) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--cw-border) 75%);
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  background-size: 20px 20px;
+  place-items: center;
+}
+
+.image-annotation-canvas-wrap {
+  position: relative;
+  display: grid;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  background: var(--cw-surface-elevated);
+  border-radius: 12px;
+  box-shadow: var(--cw-shadow-float);
+  place-items: center;
+}
+
+.image-annotation-canvas-wrap > img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 300px);
+  object-fit: contain;
+}
+
+.image-annotation-canvas-wrap > canvas {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.image-annotation-options {
+  padding: 17px 15px;
+  overflow: auto;
+  background: var(--cw-surface-elevated);
+  border-left: 1px solid var(--cw-border);
+}
+
+.image-annotation-options h3 {
+  margin: 0 0 10px;
+  color: var(--cw-text-muted);
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+
+.image-annotation-operation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 21px;
+}
+
+.image-annotation-operation-grid button {
+  min-height: 34px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.image-annotation-operation-grid button[aria-pressed="true"] {
+  color: var(--cw-accent);
+  background: var(--cw-accent-soft);
+  border-color: var(--cw-border-strong);
+}
+
+.image-annotation-colors { display: flex; gap: 9px; margin-bottom: 21px; }
+.image-annotation-colors button {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 3px solid var(--cw-surface-elevated);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--cw-border-strong);
+}
+.image-annotation-colors button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--cw-accent); }
+.image-annotation-options > p {
+  padding: 10px;
+  margin: 0;
+  color: var(--cw-text-muted);
+  background: var(--cw-surface-subtle);
+  border-radius: 9px;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.image-annotation-dialog > footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  padding: 12px 16px;
+  background: var(--cw-surface-elevated);
+  border-top: 1px solid var(--cw-border);
+}
+
+.image-annotation-dialog > footer label { display: grid; gap: 5px; }
+.image-annotation-dialog > footer label > span { color: var(--cw-text-muted); font-size: 11px; }
+.image-annotation-dialog > footer textarea {
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 12px;
+  resize: none;
+  color: var(--cw-text);
+  background: var(--cw-canvas);
+  border: 1px solid var(--cw-border-strong);
+  border-radius: 11px;
+  outline: 0;
+  font: inherit;
+  font-size: 13px;
+}
+
+.image-annotation-dialog > footer > button {
+  align-self: end;
+  height: 42px;
+  padding: 0 17px;
+  color: white;
+  background: var(--cw-accent);
+  border: 0;
+  border-radius: 11px;
+  font-weight: 600;
+}
+
+.image-annotation-dialog > footer > button:disabled { cursor: default; opacity: .55; }
+.image-annotation-dialog > footer > p { grid-column: 1 / -1; margin: 0; color: var(--cw-danger); font-size: 11px; }
+
+@media (max-width: 680px) {
+  .image-annotation-backdrop { padding: 10px; }
+  .image-annotation-dialog {
+    grid-template-rows: 56px minmax(0, 1fr) 150px;
+    width: calc(100vw - 20px);
+    height: calc(100vh - 20px);
+  }
+  .image-annotation-body { grid-template-columns: 56px minmax(0, 1fr); }
+  .image-annotation-options { display: none; }
+}

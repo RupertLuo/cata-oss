@@ -1,0 +1,7 @@
+/* Deliverables the agent cites as local paths. Distinguished from web links so a click
+   reads as "open this file here" rather than "leave the app". */
+.message-file-link {
+  cursor: pointer;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}

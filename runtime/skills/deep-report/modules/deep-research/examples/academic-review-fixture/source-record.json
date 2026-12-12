@@ -1,0 +1,69 @@
+{
+  "schema": "academic-method-case/1",
+  "source": {
+    "repository": "wviechtb/metafor",
+    "commit": "7f9160cbd7b3fca64d76bab67e90ebbb7d8ae319",
+    "version": "5.1-17",
+    "retrieved_at": "2026-09-07",
+    "read_scope": "Complete README plus DESCRIPTION and R/escalc.r implementation",
+    "locators": {
+      "data": "README.md#L69-L70",
+      "field_direction": "README.md#L85-L98",
+      "displayed_results": "README.md#L111-L112",
+      "formula": "R/escalc.r#L329-L354"
+    },
+    "market_context": {
+      "product": "metafor meta-analysis package for R",
+      "license": "GPL (>=2)",
+      "runtime": "R (>= 4.0.0)",
+      "locators": {
+        "package_identity_and_title": "DESCRIPTION#L1-L4",
+        "runtime_and_depends": "DESCRIPTION#L6",
+        "imports": "DESCRIPTION#L7",
+        "license": "DESCRIPTION#L10",
+        "distribution": "DESCRIPTION#L16",
+        "fixed_original": "https://github.com/wviechtb/metafor/blob/7f9160cbd7b3fca64d76bab67e90ebbb7d8ae319/DESCRIPTION"
+      },
+      "distribution": [
+        "metafor project website",
+        "GitHub repository",
+        "package documentation website"
+      ],
+      "depends": ["R (>= 4.0.0)", "methods", "Matrix", "metadat", "numDeriv"],
+      "imports": ["stats", "utils", "graphics", "grDevices", "nlme", "mathjaxr", "pbapply", "digest"],
+      "unsupported_inputs": [
+        "adoption or installed-base series",
+        "market share",
+        "price or willingness to pay",
+        "workflow cost",
+        "competitor comparison on compatible evidence"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "study": "Aronson, 1948",
+      "a": 4,
+      "b": 119,
+      "c": 11,
+      "d": 128,
+      "outcome": "tuberculosis cases",
+      "scale": "log risk ratio",
+      "comparison": "BCG versus control",
+      "expected_yi_4dp": -0.8893,
+      "expected_vi_4dp": 0.3256
+    },
+    {
+      "study": "Ferguson & Simes, 1949",
+      "a": 6,
+      "b": 300,
+      "c": 29,
+      "d": 274,
+      "outcome": "tuberculosis cases",
+      "scale": "log risk ratio",
+      "comparison": "BCG versus control",
+      "expected_yi_4dp": -1.5854,
+      "expected_vi_4dp": 0.1946
+    }
+  ]
+}

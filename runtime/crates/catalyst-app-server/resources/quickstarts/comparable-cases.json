@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "comparable-cases",
+  "version": "1.1.0",
+  "label": "案例检索",
+  "description": "从公开公告、交易所审核动态和用户材料中查找可比案例，形成证据表。",
+  "promptTemplate": "请按以下检索方向开展案例检索并形成可核验的证据表：{{searchDirection}}。",
+  "inputFields": [
+    {
+      "id": "searchDirection",
+      "label": "检索方向",
+      "kind": "select",
+      "required": true,
+      "helpText": "选择最接近本次问题的入口；不属于可比公司或处理先例的案例检索，统一走案例统计。",
+      "defaultValue": "case-statistics",
+      "options": [
+        { "value": "comparable-companies", "label": "可比公司", "description": "上市可比公司筛选、市场法估值样本、估值口径对照和剔除理由。" },
+        { "value": "precedents", "label": "处理先例", "description": "借鉴别人怎么处理、披露、回复问询、解释口径或组织论述。" },
+        { "value": "case-statistics", "label": "案例统计", "description": "审核进度、监管或交易案例、全市场清单、样本数量和时间区间统计。" }
+      ]
+    }
+  ],
+  "atomicSkill": { "skillId": "finding-market-comparable-cases" },
+  "allowedArtifactKinds": ["document", "table"],
+  "outputFormat": "Word"
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "market-research",
+  "version": "1.1.0",
+  "label": "行业研究报告撰写",
+  "description": "生成客观、专业、可复核、可转化为投资动作的行业研究报告。",
+  "promptTemplate": "请按以下设定撰写行业研究报告。\n报告形态：{{reportForm}}\n阅读用户背景：{{readerBackground}}\n研究边界：{{researchBoundary}}",
+  "inputFields": [
+    {
+      "id": "reportForm",
+      "label": "报告形态",
+      "kind": "select",
+      "required": true,
+      "helpText": "决定报告组织方式、篇幅和重点。",
+      "defaultValue": "industry-deep-dive",
+      "options": [
+        { "value": "industry-deep-dive", "label": "行业深度报告", "description": "完整呈现行业现实、产业结构、竞争格局、机会约束、估值、尽调和跟踪框架。" },
+        { "value": "alpha-map", "label": "Alpha机会地图", "description": "强调可研究环节、潜在项目线索、标的筛选标准、约束因素和红旗事项。" },
+        { "value": "one-page", "label": "一页通览", "description": "压缩为核心判断、关键图表、结论边界、主要风险和下一步动作。" }
+      ]
+    },
+    {
+      "id": "readerBackground",
+      "label": "阅读用户背景",
+      "kind": "select",
+      "required": true,
+      "helpText": "控制解释密度、术语处理和附件生成。",
+      "defaultValue": "professional",
+      "options": [
+        { "value": "beginner", "label": "行业初学者", "description": "正文降低黑话密度，附件增加行业基础知识和核心术语释义。" },
+        { "value": "professional", "label": "专业读者", "description": "直接进入行业判断、产业结构、竞争格局、估值和跟踪。" }
+      ]
+    },
+    {
+      "id": "researchBoundary",
+      "label": "研究边界",
+      "kind": "select",
+      "required": true,
+      "helpText": "限定市场范围、数据口径和公司样本。",
+      "defaultValue": "china",
+      "options": [
+        { "value": "china", "label": "中国市场", "description": "强调国内政策、客户、供应链、国产替代、A 股可比和本地数据。" },
+        { "value": "global", "label": "全球市场", "description": "强调全球需求、技术路线、头部公司、供应链分工和区域差异。" },
+        { "value": "china-us", "label": "中美市场比较", "description": "强调技术差距、政策限制、供应链安全、国产替代和估值差异。" },
+        { "value": "custom", "label": "用户自定义", "description": "按用户输入的地域、时间范围、产业链环节或投资阶段确定边界。" }
+      ]
+    }
+  ],
+  "atomicSkill": { "skillId": "market-research-report" },
+  "allowedArtifactKinds": ["document", "table"],
+  "outputFormat": "Word"
+}
