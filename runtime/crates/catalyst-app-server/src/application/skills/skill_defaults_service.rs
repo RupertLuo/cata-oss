@@ -5,7 +5,7 @@ use catalyst_desktop_core::application::ports::thread_skill_defaults_repository:
 use catalyst_desktop_core::domain::capabilities::{PackageCatalog, PackageKind};
 use catalyst_desktop_core::domain::placements::ThreadId;
 use catalyst_desktop_core::domain::skills::AtomicSkillRef;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
 #[derive(Clone, Debug)]
@@ -65,9 +65,14 @@ impl SkillDefaultsService {
         &self,
         thread_id: String,
     ) -> Result<ThreadSkillDefaultsSnapshot, SkillDefaultsError> {
-        self.repository
+        let mut snapshot = self
+            .repository
             .read(&ThreadId::new(thread_id))
-            .map_err(SkillDefaultsError::Repository)
+            .map_err(SkillDefaultsError::Repository)?;
+        if let Ok(releases) = self.releases.as_ref() {
+            snapshot.skills = reconcile_stored_defaults(snapshot.skills, releases);
+        }
+        Ok(snapshot)
     }
     pub(crate) async fn update(
         &self,
@@ -82,8 +87,7 @@ impl SkillDefaultsService {
         let selected = requested
             .iter()
             .map(|skill| {
-                releases
-                    .get(&(skill.id.clone(), skill.version.clone()))
+                resolve_default_release(releases, &skill.id, &skill.version)
                     .cloned()
                     .ok_or(SkillDefaultsError::Catalog)
             })
@@ -120,17 +124,57 @@ impl SkillDefaultsService {
     }
 }
 
+fn resolve_default_release<'a>(
+    releases: &'a BTreeMap<(String, String), DefaultSkillRelease>,
+    skill_id: &str,
+    version: &str,
+) -> Option<&'a DefaultSkillRelease> {
+    releases
+        .get(&(skill_id.to_string(), version.to_string()))
+        .or_else(|| {
+            releases
+                .iter()
+                .find(|((id, _), _)| id == skill_id)
+                .map(|(_, release)| release)
+        })
+}
+
+fn reconcile_stored_defaults(
+    skills: Vec<AtomicSkillRef>,
+    releases: &BTreeMap<(String, String), DefaultSkillRelease>,
+) -> Vec<AtomicSkillRef> {
+    let mut reconciled = Vec::new();
+    let mut seen_ids = BTreeSet::new();
+    for skill in skills {
+        let Some(release) = resolve_default_release(releases, &skill.skill_id, &skill.version)
+        else {
+            continue;
+        };
+        if seen_ids.insert(release.atomic.skill_id.clone()) {
+            reconciled.push(release.atomic.clone());
+        }
+    }
+    reconciled
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::sync::Mutex;
-    struct Repository(Arc<Mutex<Vec<&'static str>>>);
+    struct Repository {
+        log: Arc<Mutex<Vec<&'static str>>>,
+        stored: Vec<AtomicSkillRef>,
+    }
     impl ThreadSkillDefaultsRepository for Repository {
         fn read(
             &self,
-            _: &ThreadId,
+            thread_id: &ThreadId,
         ) -> Result<ThreadSkillDefaultsSnapshot, ThreadSkillDefaultsRepositoryError> {
-            unreachable!()
+            Ok(ThreadSkillDefaultsSnapshot {
+                thread_id: thread_id.clone(),
+                revision: 1,
+                skills: self.stored.clone(),
+            })
         }
         fn replace(
             &self,
@@ -139,7 +183,7 @@ mod tests {
             skills: &[AtomicSkillRef],
             _: i64,
         ) -> Result<ThreadSkillDefaultsSnapshot, ThreadSkillDefaultsRepositoryError> {
-            self.0.lock().unwrap().push("write");
+            self.log.lock().unwrap().push("write");
             if expected_revision != 0 {
                 return Err(ThreadSkillDefaultsRepositoryError::StaleRevision {
                     current_revision: 0,
@@ -191,7 +235,10 @@ mod tests {
         )]));
         (
             SkillDefaultsService::new(
-                Arc::new(Repository(Arc::clone(&log))),
+                Arc::new(Repository {
+                    log: Arc::clone(&log),
+                    stored: vec![],
+                }),
                 releases,
                 Some(Arc::new(Access {
                     log: Arc::clone(&log),
@@ -252,6 +299,57 @@ mod tests {
                 }
             ))
         ));
+        assert_eq!(*log.lock().unwrap(), ["ensure", "prewarm", "write"]);
+    }
+    #[test]
+    fn read_reconciles_legacy_versions_and_drops_retired_skills() {
+        let log = Arc::new(Mutex::new(vec![]));
+        let digest = "b".repeat(64);
+        let identity = SkillReleaseIdentity {
+            skill_id: "alpha".into(),
+            version: "1.0.5".into(),
+            ciphertext_sha256: digest.clone(),
+        };
+        let atomic = AtomicSkillRef::new(&identity.skill_id, &identity.version, &digest).unwrap();
+        let releases = Ok(BTreeMap::from([(
+            ("alpha".into(), "1.0.5".into()),
+            DefaultSkillRelease {
+                atomic: atomic.clone(),
+                identity,
+            },
+        )]));
+        let old_digest = "c".repeat(64);
+        let service = SkillDefaultsService::new(
+            Arc::new(Repository {
+                log,
+                stored: vec![
+                    AtomicSkillRef::new("alpha", "1.0.4+release.17", &old_digest).unwrap(),
+                    AtomicSkillRef::new("retired-skill", "0.3.5", &old_digest).unwrap(),
+                ],
+            }),
+            releases,
+            None,
+        );
+
+        let snapshot = service.read("thread".into()).unwrap();
+        assert_eq!(snapshot.skills, vec![atomic]);
+    }
+    #[tokio::test]
+    async fn update_reconciles_stale_version_for_known_skill() {
+        let (service, log) = fixture(false);
+        let result = service
+            .update(
+                "thread".into(),
+                0,
+                vec![SkillReference {
+                    id: "alpha".into(),
+                    version: "0.9.0+release.12".into(),
+                }],
+            )
+            .await
+            .unwrap();
+        assert_eq!(result.skills.len(), 1);
+        assert_eq!(result.skills[0].version, "1");
         assert_eq!(*log.lock().unwrap(), ["ensure", "prewarm", "write"]);
     }
 }

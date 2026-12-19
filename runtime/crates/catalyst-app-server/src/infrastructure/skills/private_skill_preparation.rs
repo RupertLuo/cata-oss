@@ -103,22 +103,23 @@ impl ProductSkillPreparer {
             skills
         };
 
+        let available_by_id = skills
+            .iter()
+            .map(|skill| (skill.id.clone(), skill.clone()))
+            .collect::<BTreeMap<_, _>>();
         let policy_catalog =
             CapabilityPolicyCatalog::new_with_plugins(skills, self.requested.plugins.clone())
                 .map_err(map_resolver_error)?;
-        let requested_skills = self.requested_skill_refs()?;
+        let requested_skills = self.requested_skill_refs(&available_by_id)?;
         let requested_skill_keys = requested_skills
             .iter()
             .map(|skill| (skill.id.clone(), skill.version.clone()))
             .collect::<BTreeSet<_>>();
         let mut explicit_skills = requested_skills;
-        explicit_skills.extend(
-            thread_defaults
-                .iter()
-                .map(|skill| SkillReleaseRef::new(&skill.skill_id, &skill.version))
-                .collect::<Result<Vec<_>, _>>()
-                .map_err(|_| TurnPreflightError::SkillsUnavailable)?,
-        );
+        explicit_skills.extend(reconcile_thread_default_skills(
+            &thread_defaults,
+            &available_by_id,
+        ));
         let selection = TurnCapabilitySelection {
             explicit_skills,
             external_roots: vec![],
@@ -169,16 +170,67 @@ impl ProductSkillPreparer {
         ))
     }
 
-    fn requested_skill_refs(&self) -> Result<Vec<SkillReleaseRef>, TurnPreflightError> {
-        self.requested
-            .explicit_skills
-            .iter()
-            .map(|requested| {
-                SkillReleaseRef::new(&requested.id, &requested.version)
-                    .map_err(|_| TurnPreflightError::SkillsUnavailable)
-            })
-            .collect()
+    fn requested_skill_refs(
+        &self,
+        available_by_id: &BTreeMap<String, SkillReleaseRef>,
+    ) -> Result<Vec<SkillReleaseRef>, TurnPreflightError> {
+        reconcile_requested_skills(&self.requested.explicit_skills, available_by_id)
     }
+}
+
+fn reconcile_requested_skills(
+    requested: &[crate::application::turns::SkillSelection],
+    available_by_id: &BTreeMap<String, SkillReleaseRef>,
+) -> Result<Vec<SkillReleaseRef>, TurnPreflightError> {
+    requested
+        .iter()
+        .map(|skill| {
+            let parsed = SkillReleaseRef::new(&skill.id, &skill.version)
+                .map_err(|_| TurnPreflightError::SkillsUnavailable)?;
+            if let Some(current) = available_by_id.get(&parsed.id)
+                && current.version != parsed.version
+            {
+                tracing::info!(
+                    skill_id = %parsed.id,
+                    requested_version = %parsed.version,
+                    resolved_version = %current.version,
+                    "reconciled stale explicit skill version to active catalog release"
+                );
+                return Ok(current.clone());
+            }
+            Ok(parsed)
+        })
+        .collect()
+}
+
+fn reconcile_thread_default_skills(
+    thread_defaults: &[AtomicSkillRef],
+    available_by_id: &BTreeMap<String, SkillReleaseRef>,
+) -> Vec<SkillReleaseRef> {
+    let mut reconciled = Vec::new();
+    let mut seen_ids = BTreeSet::new();
+    for skill in thread_defaults {
+        let Some(current) = available_by_id.get(&skill.skill_id) else {
+            tracing::warn!(
+                skill_id = %skill.skill_id,
+                stored_version = %skill.version,
+                "ignoring retired or unavailable thread default skill during turn preflight"
+            );
+            continue;
+        };
+        if current.version != skill.version {
+            tracing::info!(
+                skill_id = %skill.skill_id,
+                stored_version = %skill.version,
+                resolved_version = %current.version,
+                "migrated legacy thread default skill version to active catalog release"
+            );
+        }
+        if seen_ids.insert(current.id.clone()) {
+            reconciled.push(current.clone());
+        }
+    }
+    reconciled
 }
 
 #[cfg(debug_assertions)]
@@ -407,7 +459,12 @@ mod tests {
         PrivateSkillReleaseMetadata, PublicSkillMetadata, ReleaseIdentity,
     };
 
-    use super::{presentation_draft, resolve_release_sets, should_clear_e2e_skill_catalog};
+    use super::{
+        presentation_draft, reconcile_requested_skills, reconcile_thread_default_skills,
+        resolve_release_sets, should_clear_e2e_skill_catalog,
+    };
+    use crate::application::turns::SkillSelection;
+    use catalyst_desktop_core::domain::skills::AtomicSkillRef;
 
     fn release(id: &str) -> PrivateSkillReleaseMetadata {
         PrivateSkillReleaseMetadata {
@@ -521,6 +578,65 @@ mod tests {
         assert_eq!(
             draft.selected_skills[0].source,
             TurnPresentationSkillSource::QuickStart
+        );
+    }
+
+    #[test]
+    fn thread_default_skills_migrate_legacy_versions_and_skip_retired_skills() {
+        let available = BTreeMap::from([
+            (
+                "competitive-analysis".to_string(),
+                SkillReleaseRef::new("competitive-analysis", "1.0.5").unwrap(),
+            ),
+            (
+                "catalyst-ppt-pro".to_string(),
+                SkillReleaseRef::new("catalyst-ppt-pro", "1.0.1").unwrap(),
+            ),
+        ]);
+        let digest = "a".repeat(64);
+        let stored_defaults = vec![
+            AtomicSkillRef::new("competitive-analysis", "1.0.4+release.17", &digest).unwrap(),
+            AtomicSkillRef::new("catalyst-ppt-lite", "0.3.5", &digest).unwrap(),
+            AtomicSkillRef::new("officecli-financial-model", "1.0.143+release.37", &digest)
+                .unwrap(),
+            AtomicSkillRef::new("catalyst-ppt-pro", "1.0.0+release.20", &digest).unwrap(),
+            AtomicSkillRef::new("catalyst-ppt-pro", "1.0.1+release.34", &digest).unwrap(),
+        ];
+
+        let reconciled = reconcile_thread_default_skills(&stored_defaults, &available);
+        assert_eq!(
+            reconciled,
+            vec![
+                SkillReleaseRef::new("competitive-analysis", "1.0.5").unwrap(),
+                SkillReleaseRef::new("catalyst-ppt-pro", "1.0.1").unwrap(),
+            ]
+        );
+    }
+
+    #[test]
+    fn requested_skills_reconcile_stale_versions_but_keep_unknown_ids_for_rejection() {
+        let available = BTreeMap::from([(
+            "competitive-analysis".to_string(),
+            SkillReleaseRef::new("competitive-analysis", "1.0.5").unwrap(),
+        )]);
+        let requested = vec![
+            SkillSelection {
+                id: "competitive-analysis".to_string(),
+                version: "1.0.4+release.17".to_string(),
+            },
+            SkillSelection {
+                id: "retired-skill".to_string(),
+                version: "0.1.0".to_string(),
+            },
+        ];
+
+        let reconciled = reconcile_requested_skills(&requested, &available).unwrap();
+        assert_eq!(
+            reconciled,
+            vec![
+                SkillReleaseRef::new("competitive-analysis", "1.0.5").unwrap(),
+                SkillReleaseRef::new("retired-skill", "0.1.0").unwrap(),
+            ]
         );
     }
 }
